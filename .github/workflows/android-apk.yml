@@ -67,7 +67,7 @@ jobs:
           for i, line in enumerate(lines):
               stripped = line.strip()
               if stripped.startswith("versionCode "):
-                  lines[i] = re.sub(r"\d+", "2", line, count=1)
+                  lines[i] = re.sub(r"\d+", "3", line, count=1)
                   code_count += 1
               elif stripped.startswith("versionName "):
                   indent = line[:len(line) - len(line.lstrip())]
