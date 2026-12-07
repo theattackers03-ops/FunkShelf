@@ -13,4 +13,8 @@ jobs:
         with:
           node-version: 24
       - run: npm install
-      - run: npm run build
+      - name: Build web assets
+        env:
+          VITE_SUPABASE_URL: https://ydwrsqhmervtmyiykesf.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_JrELecZ8RyjQ8HUEV-ZDdQ_kRtPnTbZ
+        run: npm run build
