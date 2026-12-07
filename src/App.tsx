@@ -45,11 +45,13 @@ export default function App(){
   const results=await Promise.all([
    supabase.from("mod_submissions").select("*").in("status",["pending","changes_requested"]).order("created_at",{ascending:false}).limit(50),
    supabase.from("app_feedback").select("*").in("status",["open","in_review"]).order("created_at",{ascending:false}).limit(50),
-   supabase.from("tiktok_follow_verifications").select("*").eq("status","pending").order("submitted_at",{ascending:false}).limit(50),\n   supabase.from("mods").select("id,title,game_version").eq("status","approved").eq("is_archived",false).order("created_at",{ascending:false}).limit(100)
+   supabase.from("tiktok_follow_verifications").select("*").eq("status","pending").order("submitted_at",{ascending:false}).limit(50),
+   supabase.from("mods").select("id,title,game_version").eq("status","approved").eq("is_archived",false).order("created_at",{ascending:false}).limit(100)
   ]);
   if(results[0].data)setAdminSubmissions(results[0].data);
   if(results[1].data)setAdminFeedback(results[1].data);
-  if(results[2].data)setAdminTikTok(results[2].data);\n  if(results[3].data)setAdminMods(results[3].data);
+  if(results[2].data)setAdminTikTok(results[2].data);
+  if(results[3].data)setAdminMods(results[3].data);
  }
  async function reviewSubmission(id:string,status:"rejected"|"changes_requested"){
   if(!supabase||!user)return;
@@ -63,7 +65,11 @@ export default function App(){
   const {error}=await supabase.from("tiktok_follow_verifications").update({status,moderator_note:note,reviewed_at:new Date().toISOString()}).eq("user_id",userId);
   if(error){setNotice(error.message);return;}setNotice(status==="approved"?"تم التحقق. يمكن للمستخدم استلام 20 توكن.":"تم رفض طلب التحقق.");await loadAdminQueue();
  }
- async function archiveMod(id:string){\n  if(!supabase)return;const {error}=await supabase.from("mods").update({is_archived:true,archived_at:new Date().toISOString()}).eq("id",id);\n  if(error){setNotice(error.message);return;}setNotice("تمت أرشفة المود مع الاحتفاظ بسجله القديم.");await loadAdminQueue();await loadMods();\n }\n async function reviewFeedback(id:string,status:"resolved"|"closed"){
+ async function archiveMod(id:string){
+  if(!supabase)return;const {error}=await supabase.from("mods").update({is_archived:true,archived_at:new Date().toISOString()}).eq("id",id);
+  if(error){setNotice(error.message);return;}setNotice("تمت أرشفة المود مع الاحتفاظ بسجله القديم.");await loadAdminQueue();await loadMods();
+ }
+ async function reviewFeedback(id:string,status:"resolved"|"closed"){
   if(!supabase)return;
   const {error}=await supabase.from("app_feedback").update({status}).eq("id",id);
   if(error){setNotice(error.message);return;}setNotice("تم تحديث حالة الملاحظة.");await loadAdminQueue();
