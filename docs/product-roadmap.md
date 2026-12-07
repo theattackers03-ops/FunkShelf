@@ -16,26 +16,26 @@ This document tracks the complete scope agreed with the project team. A feature 
 | Native Android app identity | In progress | Package ID set to `com.funkshelf.app`. Create final launcher icon assets and configure adaptive/legacy icons. |
 | Mod catalog | Partial | Approved, non-archived Supabase records only. Add real catalog management and tested metadata. |
 | Search and filters | Partial | Search is local-catalog-only. Add robust category/version/platform filters. |
-| In-app mod downloads | Not implemented | Store authorized ZIP packages in private Supabase Storage; issue signed/time-limited download URLs and record actual app-initiated downloads. |
+| In-app mod downloads | Partial | Private `mod-packages` bucket and approval-only download RLS exist. Signed URLs and native FileTransfer-to-cache/share flow are coded; needs a moderator-uploaded authorized ZIP and Android device test. |
 | Import/install into FNF | Not implemented | Research current Android FNF import paths and implement SAF/native file handling; test with FNF 0.8.8 before promising automatic installation. |
 | User accounts | Partial | Supabase sign-in/sign-up UI exists. Add password reset, email verification UX, profile and session tests. |
-| Download history | Schema only | Add authenticated history UI and write rows only when app starts a controlled download. |
-| Favorites | Not implemented | Add favorites table, RLS and UI. |
-| Mod submissions | Partial | Pending submission form/schema exist. Add submission status page, moderator notes and admin review UI. |
-| Admin dashboard | Not implemented | Admin-only screens for mod review/publishing/archive, feedback and TikTok proof review. |
+| Download history | Partial | Account UI reads the latest 30 records; download action writes a row after the file download/share flow. Verify end-to-end on Android. |
+| Favorites | Partial | `user_favorites` table, ownership RLS, card heart action, Favorites filter and account list are implemented; test with multiple accounts. |
+| Mod submissions | Partial | Submission form captures game version, engine, platform and redistribution details; account view shows status/notes; admin can request changes or reject. Test moderation flow. |
+| Admin dashboard | Partial | Admin-only queue for submissions, feedback and TikTok verification; authorized ZIP publishing and manual archiving are coded. Assign trusted admin app_metadata roles and test every action. |
 | Ratings and reviews | Partial | Feedback form exists. Add rating summary and safe review display/moderation. |
 | Bug reports | Partial | Feedback form/schema exists. Add report status and admin triage. |
-| Theme | Partial | Dark/light toggle exists. Add System option and persist per user/device. |
+| Theme | Partial | System/Light/Dark cycling and local persistence are implemented; verify OS theme-change behavior on Android. |
 | Arabic and English | Not implemented | Add translation dictionaries, language selector and complete RTL layout for Arabic. |
 | Push notifications | Not implemented | Add permission explanation, subscription management and notifications for new mods, updates and announcements. |
 | App updates | Partial | PWA service worker remains for browser builds. Native APK update flow must use signed, same-package releases or a trusted app distribution channel; test data preservation. |
-| User-selectable app icons | Partial | 16 square icon concepts seeded into catalog. Create separate square assets; implement native Android launcher aliases and verify on supported launchers. |
+| User-selectable app icons | Partial | 16 square shop tiles and ownership/selection records are present. They are still gradient + glyph UI tiles, not final image assets; native launcher alias switching is not implemented. |
 | Icon submissions | Not implemented | User upload, pending review, admin approval/rejection, then availability in icon store. |
-| FS token wallet | Database/UI partial | Wallet, transaction ledger, 16 icon catalog entries, daily reward and purchase RPCs created. Verify daily reward with two users and concurrency tests. |
+| FS token wallet | Database/UI partial | Wallet, ledger, 16 catalog entries, daily reward, icon purchase and TikTok reward RPCs exist. Test wallet and purchase flows on real accounts. |
 | Daily login reward | Implemented in database, needs app test | +2 tokens once per UTC calendar day, protected by unique idempotency key. Consider local timezone definition before launch. |
-| TikTok follow reward | Partial | Submission and admin review state exist. +20 reward can only be claimed after admin approval; screenshot is not cryptographic proof. Do not claim automatic AI verification until a trusted verification source exists. |
+| TikTok follow reward | Partial | Private proof-image upload, admin review and +20-after-approval claim exist. Add the official TikTok account link and test screenshot review; no automatic platform verification is claimed. |
 | Icon price | Implemented in catalog/RPC | Every icon is exactly 5 tokens; purchase is atomic and ownership is recorded. |
-| Archive old game-version catalog | Schema only | Admin archive workflow; never hard-delete records referenced by download history. |
+| Archive old game-version catalog | Partial | Admin can archive approved mods; records remain in the database and disappear only from the active catalog. Test history preservation. |
 
 ## Release and security rules
 - Never expose Supabase service-role keys in the app.
