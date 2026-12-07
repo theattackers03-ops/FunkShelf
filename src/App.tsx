@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ArrowDownToLine, Search, Sun, Moon, X, Gamepad2, Sparkles, Upload, UserRound, Star, Bug, ChevronRight, LogOut, RefreshCw, Instagram, Coins, Store, Headphones, Crown, Flame, Ghost, Heart, Skull, Disc3, Radio, Trophy, Rocket, Zap, Shield, Music2, Mail, Orbit, Atom, Gem, MoonStar, SunMedium, Cat, Bird, PawPrint, WandSparkles, Target, Medal, Award, BookOpen, Monitor, Cpu, Bot, Guitar, Drum, Piano, Mic2, Camera, Palette, Code2, Puzzle, PartyPopper, Snowflake, Infinity, Diamond, Swords } from "lucide-react";
+import { ArrowDownToLine, Search, Sun, Moon, X, Gamepad2, Sparkles, Upload, UserRound, Star, Bug, ChevronRight, LogOut, RefreshCw, Instagram, Coins, Store, Heart, Music2, Mail } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { Capacitor, registerPlugin } from "@capacitor/core";
 import { App as CapacitorApp } from "@capacitor/app";
