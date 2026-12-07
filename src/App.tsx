@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ArrowDownToLine, Search, Sun, Moon, X, Gamepad2, Sparkles, Upload, UserRound, Star, Bug, ChevronRight, LogOut, RefreshCw, Instagram, Coins, Store, Headphones, Crown, Flame, Ghost, Heart, Skull, Disc3, Radio, Trophy, Rocket, Zap, Shield, Music2, Mail } from "lucide-react";
+import { ArrowDownToLine, Search, Sun, Moon, X, Gamepad2, Sparkles, Upload, UserRound, Star, Bug, ChevronRight, LogOut, RefreshCw, Instagram, Coins, Store, Headphones, Crown, Flame, Ghost, Heart, Skull, Disc3, Radio, Trophy, Rocket, Zap, Shield, Music2, Mail, Orbit, Atom, Gem, MoonStar, SunMedium, Cat, Bird, PawPrint, WandSparkles, Target, Medal, Award, BookOpen, Monitor, Cpu, Bot, Guitar, Drum, Piano, Mic2, Camera, Palette, Code2, Puzzle, PartyPopper, Snowflake, Infinity, Diamond, Swords } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { Capacitor } from "@capacitor/core";
 import { App as CapacitorApp } from "@capacitor/app";
@@ -11,7 +11,7 @@ import { Share } from "@capacitor/share";
 type Mod = {id:string;title:string;creator:string;category:string;description:string;image:string;downloads:string;tag:string;storagePath:string|null};
 
 const categories=["All Mods","Favorites","Featured","Crossover","Story","Horror","Original"];
-const iconGlyphs:any={Sparkles,Gamepad2,Headphones,Crown,Flame,Ghost,Star,Heart,Skull,Disc3,Radio,Trophy,Rocket,Zap,Shield,Music2};
+const iconGlyphs:any={Sparkles,Gamepad2,Headphones,Crown,Flame,Ghost,Star,Heart,Skull,Disc3,Radio,Trophy,Rocket,Zap,Shield,Music2,Orbit,Atom,Gem,MoonStar,SunMedium,Cat,Bird,PawPrint,WandSparkles,Target,Medal,Award,BookOpen,Monitor,Cpu,Bot,Guitar,Drum,Piano,Mic2,Camera,Palette,Code2,Puzzle,PartyPopper,Snowflake,Infinity,Diamond,Swords};
 export default function App(){
  const [themeMode,setThemeMode]=useState<"system"|"light"|"dark">(()=>{const saved=localStorage.getItem("fs-theme");return saved==="light"||saved==="dark"?saved:"system";}); const [dark,setDark]=useState(()=>{const saved=localStorage.getItem("fs-theme");return saved==="dark"||(saved!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);});
  const [query,setQuery]=useState(""); const [category,setCategory]=useState("All Mods"); const [mods,setMods]=useState<Mod[]>([]);
