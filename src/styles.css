@@ -32,3 +32,5 @@
 .account-list{display:flex;flex-direction:column;gap:8px;margin:10px 0 18px}.account-list>div{display:flex;flex-direction:column;gap:3px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.account-list small{color:var(--muted);font-size:11px}.account-list .text-btn{align-self:flex-start}
 
 .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.admin-actions button{font-size:11px;padding:8px 10px}.permission-check{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:8px;font-size:12px!important}.permission-check input{width:auto!important;margin-top:2px}
+
+.footer-links a{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}.footer-links a:hover{color:var(--lime)}.footer-links a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
