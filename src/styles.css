@@ -200,3 +200,9 @@ html{overflow-y:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:520px){.cosmetic-grid{gap:8px}.cosmetic-card{padding:8px}.cosmetic-preview{min-height:88px}.profile-preview{min-height:135px}}
 
 .launcher-note{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:11px;line-height:1.6;color:var(--muted)}
+
+/* Illustrated rhythm-game launcher artwork */
+.shop-icon-art{padding:0;overflow:hidden;aspect-ratio:1/1;border-radius:14px;background:#171022}
+.shop-icon-art img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+.profile-upload-hint{display:block;color:var(--muted);font-size:10px}
+.profile-avatar img{display:block}
