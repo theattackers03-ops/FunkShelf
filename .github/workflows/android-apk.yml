@@ -106,3 +106,11 @@ jobs:
           name: FunkShelf-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Back up the stable Android debug signing key
+        uses: actions/upload-artifact@v4
+        with:
+          name: FunkShelf-debug-signing-key-backup-${{ github.run_number }}
+          path: ~/.android/debug.keystore
+          if-no-files-found: error
+          retention-days: 90
