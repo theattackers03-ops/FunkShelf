@@ -61,7 +61,7 @@ jobs:
           s = p.read_text()
           intent = '''\n                <intent-filter>\n                    <action android:name="android.intent.action.VIEW" />\n                    <category android:name="android.intent.category.DEFAULT" />\n                    <category android:name="android.intent.category.BROWSABLE" />\n                    <data android:scheme="com.funkshelf.app" android:host="auth" android:path="/callback" />\n                </intent-filter>'''
           if 'android:scheme="com.funkshelf.app"' not in s:
-              s, n = re.subn(r'(</activity>)', intent + r'\n            \\1', s, count=1)
+              s, n = re.subn(r'(</activity>)', lambda m: intent + '\n            ' + m.group(1), s, count=1)
               if n != 1:
                   raise SystemExit("Could not find Android activity to register OAuth callback")
               p.write_text(s)
