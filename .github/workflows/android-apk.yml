@@ -52,6 +52,21 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Register OAuth deep link
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          intent = '''\n                <intent-filter>\n                    <action android:name="android.intent.action.VIEW" />\n                    <category android:name="android.intent.category.DEFAULT" />\n                    <category android:name="android.intent.category.BROWSABLE" />\n                    <data android:scheme="com.funkshelf.app" android:host="auth" android:path="/callback" />\n                </intent-filter>'''
+          if 'android:scheme="com.funkshelf.app"' not in s:
+              s, n = re.subn(r'(</activity>)', intent + r'\n            \\1', s, count=1)
+              if n != 1:
+                  raise SystemExit("Could not find Android activity to register OAuth callback")
+              p.write_text(s)
+          PY
+
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
