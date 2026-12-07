@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+APP_ID = "com.funkshelf.app"
+ICONS = [
+("fs-neon","Sparkles"),("fs-gamepad","Gamepad2"),("fs-headphones","Headphones"),("fs-crown","Crown"),
+("fs-flame","Flame"),("fs-ghost","Ghost"),("fs-star","Star"),("fs-heart","Heart"),
+("fs-skull","Skull"),("fs-disc","Disc3"),("fs-radio","Radio"),("fs-trophy","Trophy"),
+("fs-rocket","Rocket"),("fs-zap","Zap"),("fs-shield","Shield"),("fs-music","Music2"),
+("fs-orbit","Orbit"),("fs-atom","Atom"),("fs-gem","Gem"),("fs-moonstar","MoonStar"),
+("fs-sunrise","SunMedium"),("fs-cat","Cat"),("fs-bird","Bird"),("fs-paw","PawPrint"),
+("fs-wand","WandSparkles"),("fs-target","Target"),("fs-medal","Medal"),("fs-award","Award"),
+("fs-book","BookOpen"),("fs-monitor","Monitor"),("fs-cpu","Cpu"),("fs-bot","Bot"),
+("fs-guitar","Guitar"),("fs-drum","Drum"),("fs-piano","Piano"),("fs-mic","Mic2"),
+("fs-camera","Camera"),("fs-palette","Palette"),("fs-code","Code2"),("fs-puzzle","Puzzle"),
+("fs-party","PartyPopper"),("fs-snowflake","Snowflake"),("fs-infinity","Infinity"),("fs-diamond","Diamond"),
+("fs-swords","Swords"),("fs-pulse","Orbit"),("fs-nebula","Sparkles"),("fs-aurora","Orbit")
+]
+PALETTES = ["#6D28D9","#0E7490","#BE185D","#7C2D12","#1D4ED8","#111827","#9333EA","#DB2777",
+"#334155","#0369A1","#0F766E","#A16207","#C026D3","#B91C1C","#1E40AF","#7E22CE",
+"#312E81","#075985","#7C3AED","#1E293B","#EA580C","#581C87","#0284C7","#92400E",
+"#A21CAF","#991B1B","#A16207","#4338CA","#713F12","#164E63","#065F46","#475569",
+"#9A3412","#7F1D1D","#1F2937","#9D174D","#1E3A8A","#6B21A8","#14532D","#4C1D95",
+"#BE123C","#155E75","#3730A3","#0F766E","#7F1D1D","#0C4A6E","#581C87","#047857"]
+# Simple, bold white silhouettes designed for square launcher artwork.
+GLYPHS = {
+"Sparkles":"M54 12 L62 42 L92 54 L62 66 L54 96 L46 66 L16 54 L46 42 Z M82 12 L87 27 L102 32 L87 37 L82 52 L77 37 L62 32 L77 27 Z",
+"Gamepad2":"M26 40 Q18 40 14 52 L8 76 Q5 91 18 91 Q25 91 33 79 L75 79 Q83 91 91 91 Q104 91 100 76 L94 52 Q90 40 82 40 Z M30 49 V69 M19 59 H41 M72 54 H73 M84 65 H85",
+"Headphones":"M18 58 V48 C18 22 36 10 54 10 C72 10 90 22 90 48 V58 M18 55 H30 V88 H20 Q14 88 14 80 V64 Q14 55 18 55 M90 55 H78 V88 H88 Q94 88 94 80 V64 Q94 55 90 55",
+"Crown":"M12 78 L18 32 L40 54 L54 18 L68 54 L90 32 L96 78 Z M16 86 H92 V94 H16 Z",
+"Flame":"M56 8 C62 31 91 37 86 68 C83 91 67 101 49 96 C22 89 16 65 32 44 C34 62 45 64 48 50 C51 35 44 23 56 8 Z",
+"Ghost":"M20 88 V47 C20 25 35 12 54 12 C73 12 88 25 88 47 V92 L72 80 L56 92 L40 80 Z M39 49 H40 M67 49 H68",
+"Star":"M54 8 L66 40 L100 42 L74 64 L82 97 L54 79 L26 97 L34 64 L8 42 L42 40 Z",
+"Heart":"M54 92 L16 56 C-2 30 28 8 54 34 C80 8 110 30 92 56 Z",
+"Skull":"M54 12 C28 12 17 30 19 55 C20 70 30 77 38 80 V94 H70 V80 C79 76 89 68 89 54 C91 30 79 12 54 12 Z M37 48 A7 7 0 1 0 37 62 A7 7 0 1 0 37 48 M71 48 A7 7 0 1 0 71 62 A7 7 0 1 0 71 48",
+"Disc3":"M54 10 A44 44 0 1 0 54 98 A44 44 0 1 0 54 10 M54 43 A11 11 0 1 0 54 65 A11 11 0 1 0 54 43",
+"Radio":"M16 30 H92 V88 H16 Z M24 20 L82 8 M28 44 H80 M28 56 H80 M28 68 H60",
+"Trophy":"M28 14 H80 V43 C80 66 68 78 54 78 C40 78 28 66 28 43 Z M28 26 H12 V40 C12 55 21 61 34 61 M80 26 H96 V40 C96 55 87 61 74 61 M54 78 V92 M34 94 H74",
+"Rocket":"M54 8 C78 22 82 52 66 76 L54 90 L42 76 C26 52 30 22 54 8 Z M42 66 L20 78 L30 48 M66 66 L88 78 L78 48 M54 32 A8 8 0 1 0 54 48 A8 8 0 1 0 54 32",
+"Zap":"M60 6 L20 60 H48 L42 102 L88 44 H58 Z",
+"Shield":"M54 8 L92 22 V54 C92 78 76 92 54 102 C32 92 16 78 16 54 V22 Z M34 55 L48 69 L76 39",
+"Music2":"M66 12 V72 C66 87 54 96 40 92 C26 88 28 70 42 65 C50 62 57 64 62 68 V24 L92 16 V64",
+"Orbit":"M54 54 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 M10 54 C20 10 90 10 98 54 C90 98 20 98 10 54 M20 20 L88 88",
+"Atom":"M54 54 m-8 0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 M10 54 C20 18 88 18 98 54 C88 90 20 90 10 54 M54 10 C90 20 90 88 54 98 C18 88 18 20 54 10",
+"Gem":"M12 34 L30 12 H78 L96 34 L54 96 Z M12 34 H96 M30 12 L42 34 L54 96 L66 34 L78 12",
+"MoonStar":"M72 12 C42 18 34 56 52 78 C62 90 78 92 90 82 C74 104 34 96 20 68 C4 34 32 4 72 12 Z M80 20 L85 34 L100 38 L85 42 L80 56 L75 42 L60 38 L75 34 Z",
+"SunMedium":"M54 22 A32 32 0 1 0 54 86 A32 32 0 1 0 54 22 M54 6 V14 M54 94 V102 M6 54 H14 M94 54 H102 M20 20 L26 26 M82 82 L88 88 M88 20 L82 26 M26 82 L20 88",
+"Cat":"M18 42 L14 12 L40 28 Q54 20 68 28 L94 12 L90 44 C96 76 78 94 54 94 C30 94 12 76 18 42 Z M38 55 H40 M68 55 H70",
+"Bird":"M12 62 C30 60 34 30 58 26 C76 22 88 34 96 42 C78 42 68 54 60 68 C48 88 28 90 12 80 C28 80 38 72 42 62 Z",
+"PawPrint":"M54 50 C30 50 22 80 38 90 C48 96 60 96 70 90 C86 80 78 50 54 50 Z M22 18 A10 13 0 1 0 22 44 A10 13 0 1 0 22 18 M48 10 A10 13 0 1 0 48 36 A10 13 0 1 0 48 10 M78 18 A10 13 0 1 0 78 44 A10 13 0 1 0 78 18",
+"WandSparkles":"M18 86 L74 30 L88 44 L32 100 Z M74 12 L80 28 L96 34 L80 40 L74 56 L68 40 L52 34 L68 28 Z",
+"Target":"M54 10 A44 44 0 1 0 54 98 A44 44 0 1 0 54 10 M54 30 A24 24 0 1 0 54 78 A24 24 0 1 0 54 30 M54 46 A8 8 0 1 0 54 62 A8 8 0 1 0 54 46",
+"Medal":"M28 8 H48 L54 36 L60 8 H80 L72 54 L54 66 L36 54 Z M54 50 A20 20 0 1 0 54 90 A20 20 0 1 0 54 50",
+"Award":"M54 10 L66 34 L92 38 L73 57 L78 84 L54 72 L30 84 L35 57 L16 38 L42 34 Z",
+"BookOpen":"M10 20 Q32 10 54 28 Q76 10 98 20 V88 Q76 78 54 94 Q32 78 10 88 Z M54 28 V94",
+"Monitor":"M12 16 H96 V76 H12 Z M42 76 V90 M28 94 H80",
+"Cpu":"M26 26 H82 V82 H26 Z M38 38 H70 V70 H38 Z M40 8 V24 M54 8 V24 M68 8 V24 M40 84 V100 M54 84 V100 M68 84 V100 M8 40 H24 M8 54 H24 M8 68 H24 M84 40 H100 M84 54 H100 M84 68 H100",
+"Bot":"M54 10 V24 M48 10 H60 M20 34 H88 V82 H20 Z M38 54 H40 M68 54 H70 M40 70 H68",
+"Guitar":"M64 12 L82 30 L60 52 C74 70 56 96 32 94 C8 92 8 62 30 54 C40 50 48 52 54 58 L76 36 L58 18 Z",
+"Drum":"M18 38 H90 V82 Q54 104 18 82 Z M18 38 L54 12 L90 38 M54 12 V82",
+"Piano":"M14 20 H94 V88 H14 Z M30 20 V60 H42 V20 M58 20 V60 H70 V20 M30 60 H42 M58 60 H70",
+"Mic2":"M40 12 A14 14 0 1 0 68 12 V54 A14 14 0 1 0 40 54 Z M24 46 V54 A30 30 0 0 0 84 54 V46 M54 84 V100 M38 100 H70",
+"Camera":"M12 32 H34 L42 20 H66 L74 32 H96 V88 H12 Z M54 42 A16 16 0 1 0 54 74 A16 16 0 1 0 54 42",
+"Palette":"M54 10 C28 10 10 28 10 52 C10 78 32 96 58 96 H68 C78 96 82 82 74 74 C66 66 72 58 84 58 C100 58 100 40 90 28 C82 16 68 10 54 10 Z M34 38 H35 M52 28 H53 M70 40 H71",
+"Code2":"M38 28 L12 54 L38 80 M70 28 L96 54 L70 80 M62 18 L46 90",
+"Puzzle":"M18 18 H44 C40 36 68 36 64 18 H90 V44 C72 40 72 68 90 64 V90 H64 C68 72 40 72 44 90 H18 V64 C36 68 36 40 18 44 Z",
+"PartyPopper":"M18 78 L82 14 L96 96 Z M30 20 L18 8 M54 10 V2 M90 28 L102 20 M92 56 H106",
+"Snowflake":"M54 8 V100 M14 30 L94 78 M14 78 L94 30 M54 8 L42 22 M54 8 L66 22 M54 100 L42 86 M54 100 L66 86",
+"Infinity":"M54 54 C34 22 8 34 12 56 C16 82 40 78 54 54 C68 30 92 26 98 50 C104 76 76 88 54 54 Z",
+"Diamond":"M12 34 L30 12 H78 L96 34 L54 96 Z M12 34 H96 M30 12 L42 34 L54 96 L66 34 L78 12",
+"Swords":"M18 12 L88 82 M12 18 L82 88 M72 12 L12 72 M88 18 L18 88 M8 8 L30 12 L12 30 Z M78 78 L100 82 L82 100 Z"
+}
+ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+A = "{http://schemas.android.com/apk/res/android}"
+manifest = Path("android/app/src/main/AndroidManifest.xml")
+tree = ET.parse(manifest)
+root = tree.getroot()
+app = root.find("application")
+if app is None:
+    raise SystemExit("Android application node missing")
+for activity in app.findall("activity"):
+    for filt in list(activity.findall("intent-filter")):
+        actions = [x.get(A+"name") for x in filt.findall("action")]
+        cats = [x.get(A+"name") for x in filt.findall("category")]
+        if "android.intent.action.MAIN" in actions and "android.intent.category.LAUNCHER" in cats:
+            activity.remove(filt)
+drawable = Path("android/app/src/main/res/drawable")
+drawable.mkdir(parents=True, exist_ok=True)
+for idx, (icon_id, glyph) in enumerate(ICONS):
+    color = PALETTES[idx]
+    resname = "fs_launcher_" + icon_id.replace("-", "_")
+    path = GLYPHS.get(glyph, GLYPHS["Sparkles"])
+    # Square artwork: full-bleed color, subtle geometric corner accents, and a bold central glyph.
+    xml = f'''<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="{color}" android:pathData="M0,0h108v108h-108z"/>
+    <path android:fillColor="#22FFFFFF" android:pathData="M0,0h108v9h-108z M0,99h108v9h-108z"/>
+    <path android:fillColor="#22FFFFFF" android:pathData="M0,0 L30,0 L0,30 Z M108,108 L78,108 L108,78 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FFFFFFFF" android:strokeWidth="1" android:strokeLineJoin="round" android:pathData="{path}"/>
+    </vector>'''
+    (drawable / (resname + ".xml")).write_text(xml)
+# Android component alias class names must match the Java plugin's mapping.
+def pascal(s):
+    return "".join(part[:1].upper()+part[1:] for part in re.split(r"[^A-Za-z0-9]+", s) if part)
+for idx, (icon_id, glyph) in enumerate(ICONS):
+    alias = "Launcher" + pascal(icon_id)
+    resname = "fs_launcher_" + icon_id.replace("-", "_")
+    el = ET.Element("activity-alias", {
+        A+"name": "."+alias,
+        A+"targetActivity": ".MainActivity",
+        A+"icon": "@drawable/"+resname,
+        A+"label": "FunkShelf",
+        A+"exported": "true",
+        A+"enabled": "true" if idx == 0 else "false"
+    })
+    filt = ET.SubElement(el, "intent-filter")
+    ET.SubElement(filt, "action", {A+"name":"android.intent.action.MAIN"})
+    ET.SubElement(filt, "category", {A+"name":"android.intent.category.LAUNCHER"})
+    app.append(el)
+ET.indent(tree, space="    ")
+tree.write(manifest, encoding="utf-8", xml_declaration=True)
+
+# Add a Capacitor native bridge that swaps launcher aliases without reinstalling the app.
+java_dir = Path("android/app/src/main/java") / Path(*APP_ID.split("."))
+java_dir.mkdir(parents=True, exist_ok=True)
+ids_java = ",\n".join('        "'+x[0]+'"' for x in ICONS)
+plugin = f'''package {APP_ID};
+
+import android.content.ComponentName;
+import android.content.pm.PackageManager;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
+@CapacitorPlugin(name = "LauncherIcon")
+public class LauncherIconPlugin extends Plugin {{
+    private static final Set<String> ICONS = new HashSet<>(Arrays.asList(
+{ids_java}
+    ));
+
+    private String componentSuffix(String id) {{
+        StringBuilder out = new StringBuilder();
+        for (String part : id.split("[^A-Za-z0-9]+")) {{
+            if (!part.isEmpty()) out.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        }}
+        return out.toString();
+    }}
+
+    @PluginMethod
+    public void setIcon(PluginCall call) {{
+        String iconId = call.getString("iconId");
+        if (iconId == null || !ICONS.contains(iconId)) {{
+            call.reject("Unknown launcher icon");
+            return;
+        }}
+        PackageManager pm = getContext().getPackageManager();
+        String pkg = getContext().getPackageName();
+        try {{
+            String selected = pkg + ".Launcher" + componentSuffix(iconId);
+            pm.setComponentEnabledSetting(new ComponentName(pkg, selected),
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+            for (String id : ICONS) {{
+                if (id.equals(iconId)) continue;
+                String cls = pkg + ".Launcher" + componentSuffix(id);
+                pm.setComponentEnabledSetting(new ComponentName(pkg, cls),
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+            }}
+            JSObject result = new JSObject();
+            result.put("iconId", iconId);
+            call.resolve(result);
+        }} catch (Exception e) {{
+            call.reject("Could not change launcher icon: " + e.getMessage(), e);
+        }}
+    }}
+}}
+'''
+(java_dir / "LauncherIconPlugin.java").write_text(plugin)
+# Register the native plugin on the generated Capacitor MainActivity.
+main = java_dir / "MainActivity.java"
+if not main.exists():
+    candidates = list(Path("android/app/src/main/java").rglob("MainActivity.java"))
+    if not candidates:
+        raise SystemExit("Capacitor MainActivity.java not found")
+    main = candidates[0]
+pkg = re.search(r"package\s+([\w.]+);", main.read_text()).group(1)
+main.write_text(f'''package {pkg};
+
+import android.os.Bundle;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {{
+    @Override
+    public void onCreate(Bundle savedInstanceState) {{
+        registerPlugin(LauncherIconPlugin.class);
+        super.onCreate(savedInstanceState);
+    }}
+}}
+''')
+print(f"Configured {len(ICONS)} square launcher icon aliases and native icon switcher.")
