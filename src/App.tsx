@@ -70,7 +70,7 @@ export default function App(){
  }
  async function publishMod(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(!supabase||user?.app_metadata?.role!=="admin")return;
-  const form=new FormData(e.currentTarget);const file=form.get("package");
+  const formElement=e.currentTarget;const form=new FormData(formElement);const file=form.get("package");
   if(!(file instanceof File)||!file.name.toLowerCase().endsWith(".zip")){setNotice("اختر ملف ZIP صالحاً.");return;}
   if(file.size>200*1024*1024){setNotice("الحد الأقصى لحزمة المود 200 ميغابايت.");return;}
   const row={title:String(form.get("title")||""),creator:String(form.get("creator")||""),category:String(form.get("category")||"Original"),description:String(form.get("description")||""),cover_image:String(form.get("cover")||"")||null,download_url:String(form.get("source")||"")||null,source_url:String(form.get("source")||"")||null,redistribution_license:String(form.get("license")||""),game_version:String(form.get("game_version")||"0.8.8"),engine:String(form.get("engine")||"V-Slice"),platforms:[String(form.get("platform")||"Android")],status:"pending",is_archived:false};
@@ -81,7 +81,7 @@ export default function App(){
   if(upload.error){setNotice("تم إنشاء السجل لكن فشل رفع ZIP: "+upload.error.message);return;}
   const {error:publishError}=await supabase.from("mods").update({storage_path:path,status:"approved"}).eq("id",created.id);
   if(publishError){setNotice("تم رفع الحزمة لكن لم تُنشر: "+publishError.message);return;}
-  setNotice("تم نشر المود وحزمة ZIP بعد تأكيد صلاحية إعادة التوزيع.");e.currentTarget.reset();await loadMods();
+  setNotice("تم نشر المود وحزمة ZIP بعد تأكيد صلاحية إعادة التوزيع.");formElement.reset();await loadMods();
  }
  async function loadMods(){
   if(!supabase)return;
