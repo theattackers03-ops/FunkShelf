@@ -38,11 +38,11 @@
 
 /* Android-first responsive layout and safe-area corrections */
 :root{--fs-safe-top:env(safe-area-inset-top,0px);--fs-safe-bottom:env(safe-area-inset-bottom,0px)}
-html{width:100%;min-height:100%;overflow-x:hidden;scroll-padding-top:calc(88px + var(--fs-safe-top))}
-body,#root{width:100%;min-width:0;min-height:100%;margin:0;overflow-x:hidden}
-body{overscroll-behavior-y:contain}
-.app-shell{width:100%;min-height:100vh;min-height:100dvh;overflow-x:clip}
-main{width:100%;min-width:0}
+html{width:100%;min-height:100%;overflow-x:clip;overflow-y:auto;scroll-padding-top:calc(88px + var(--fs-safe-top));touch-action:pan-y}
+body,#root{width:100%;min-width:0;min-height:100%;height:auto;margin:0;overflow-x:clip;overflow-y:visible;touch-action:pan-y}
+body{overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.app-shell{width:100%;min-height:100vh;min-height:100dvh;height:auto;overflow-x:clip;overflow-y:visible;touch-action:pan-y}
+main{width:100%;min-width:0;overflow:visible;touch-action:pan-y}
 .topbar{top:0;padding-top:var(--fs-safe-top);min-width:0}
 .topbar>*{min-width:0}
 .top-actions{min-width:0;max-width:100%}
@@ -176,3 +176,10 @@ img,svg{max-width:100%}
 .facebook-logo{border-radius:50%;background:#1877f2;color:#fff;font-family:Arial,sans-serif;font-weight:800;font-size:25px;line-height:30px;text-align:center;padding-top:2px}
 .social-provider:hover{border-color:var(--lime);box-shadow:0 0 16px color-mix(in srgb,var(--lime) 22%,transparent)}
 .social-divider{text-align:center;color:var(--muted);font-size:11px;margin:16px 0}
+
+/* Restore natural vertical finger scrolling in Android WebView */
+html,body,#root,.app-shell,main,header,section,footer{touch-action:pan-y}
+body,#root,.app-shell,main{overflow-y:visible;height:auto}
+html{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal-backdrop,.modal{touch-action:pan-y}
+.modal{-webkit-overflow-scrolling:touch}
