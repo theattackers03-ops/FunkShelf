@@ -7,6 +7,7 @@ on:
     paths:
       - "src/**"
       - "public/**"
+      - "scripts/**"
       - "package.json"
       - "package-lock.json"
       - "capacitor.config.ts"
@@ -54,6 +55,9 @@ jobs:
 
       - name: Sync Capacitor
         run: npx cap sync android
+
+      - name: Generate square launcher icon choices and native switcher
+        run: python3 scripts/setup-launcher-icons.py
 
       - name: Register OAuth deep link
         run: |
