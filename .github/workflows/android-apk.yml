@@ -56,6 +56,20 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Set Android app version
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          s, code_count = re.subn(r'(versionCode\\s+)\\d+', r'\\g<1>2', s, count=1)
+          s, name_count = re.subn(r'(versionName\\s+)["\\']([^"\\']*)["\\']', r'\\g<1>"1.1.0"', s, count=1)
+          if code_count != 1 or name_count != 1:
+              raise SystemExit("Could not safely set Android versionCode/versionName")
+          p.write_text(s)
+          PY
+
       - name: Generate square launcher icon choices and native switcher
         run: python3 scripts/setup-launcher-icons.py
 
