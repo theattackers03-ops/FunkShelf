@@ -8,7 +8,7 @@ import { FileTransfer } from "@capacitor/file-transfer";
 import { Directory, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 
-type Mod = {id:string;title:string;creator:string;category:string;description:string;image:string;downloads:string;tag:string;storagePath:string|null};
+type Mod = {id:string;title:string;creator:string;category:string;description:string;image:string;downloads:string;tag:string;storagePath:string|null;sourceUrl:string|null;gameVersion:string};
 
 const categories=["All Mods","Favorites","Featured","Crossover","Story","Horror","Original"];
 const LauncherIcon = registerPlugin<{setIcon:(options:{iconId:string})=>Promise<{iconId:string}>}>("LauncherIcon");
@@ -104,13 +104,13 @@ export default function App(){
  }
  async function loadMods(){
   if(!supabase)return;
-  const {data}=await supabase.from("mods").select("id,title,creator,category,description,cover_image,download_count,featured,game_version,engine,platforms,storage_path").eq("status","approved").eq("is_archived",false).order("created_at",{ascending:false});
-  if(data)setMods(data.map((m:any)=>({id:m.id,title:m.title,creator:m.creator,category:m.category,description:m.description??"",image:m.cover_image??"",downloads:String(m.download_count??0),tag:m.featured?"FEATURED":"COMMUNITY",storagePath:m.storage_path??null})));
+  const {data}=await supabase.from("mods").select("id,title,creator,category,description,cover_image,download_count,featured,game_version,engine,platforms,storage_path,source_url,download_url").eq("status","approved").eq("is_archived",false).order("created_at",{ascending:false});
+  if(data)setMods(data.map((m:any)=>({id:m.id,title:m.title,creator:m.creator,category:m.category,description:m.description??"",image:m.cover_image??"",downloads:String(m.download_count??0),tag:m.featured?"FEATURED":"COMMUNITY",storagePath:m.storage_path??null,sourceUrl:m.source_url||m.download_url||null,gameVersion:m.game_version||"0.8.8"})));
  }
  async function downloadMod(mod:Mod){
   if(!supabase)return;
   if(!user){setNotice("سجّل الدخول أولاً حتى نحفظ التنزيل في سجلّك.");setModal("login");return;}
-  if(!mod.storagePath){setNotice("لم تُرفع حزمة ZIP مصرح بها لهذا المود بعد.");return;}
+  if(!mod.storagePath){if(mod.sourceUrl){try{if(Capacitor.isNativePlatform())await Browser.open({url:mod.sourceUrl});else window.open(mod.sourceUrl,"_blank","noopener,noreferrer");const {error:historyError}=await supabase.from("download_history").insert({user_id:user.id,mod_id:mod.id});if(historyError){setNotice("فتحنا صفحة المصدر، لكن تعذر تحديث سجلّك: "+historyError.message);return;}setNotice("فتحنا صفحة المود الأصلية؛ نزّل الملف من صفحة صاحبه.");}catch(error){setNotice("تعذر فتح صفحة المصدر: "+(error instanceof Error?error.message:"خطأ"));}return;}setNotice("لا يوجد رابط مصدر متاح لهذا المود.");return;}
   try{
    setNotice("جارٍ تجهيز رابط التنزيل الآمن…");
    const {data,error}=await supabase.storage.from("mod-packages").createSignedUrl(mod.storagePath,600,{download:true});
