@@ -27,3 +27,6 @@
 @media(max-width:520px){.top-actions{gap:6px}.token-pill{padding:7px 8px;gap:4px}.shop-open{padding:8px;font-size:10px}.icon-shop-grid{gap:8px}.shop-icon-card{padding:8px}}
 
 .fs-coin{width:27px;height:27px;flex:0 0 27px;border-radius:50%;display:grid;place-items:center;font:900 9px 'DM Mono';letter-spacing:-.5px;color:#f8f6ff;background:radial-gradient(circle at 32% 24%,#a5f5ff 0,#3d8be8 23%,#31256d 60%,#131024 100%);border:2px solid #a9e9ff;box-shadow:inset 0 2px 3px #ffffffa8,inset 0 -3px 4px #07051a,0 2px 0 #5b4e9b,0 4px 8px #0009;text-shadow:0 1px 3px #000;font-size:8px}
+
+.favorite-fab{position:absolute;right:52px;bottom:12px;width:38px;height:38px;border:1px solid #ffffff55;border-radius:12px;background:#111c;color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}.favorite-fab.is-favorite{color:#ff648c;background:#26121d}
+.account-list{display:flex;flex-direction:column;gap:8px;margin:10px 0 18px}.account-list>div{display:flex;flex-direction:column;gap:3px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.account-list small{color:var(--muted);font-size:11px}.account-list .text-btn{align-self:flex-start}
