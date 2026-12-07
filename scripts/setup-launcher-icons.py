@@ -249,7 +249,7 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
 <path android:fillColor="{bg}" android:pathData="M0,0h108v108h-108z"/>
 <path android:fillColor="#3010091F" android:pathData="M0,80 L108,48 V108 H0Z"/>
 <path android:fillColor="#FFFFFFFF" android:pathData="M24,55 C20,25 42,12 64,20 C82,25 86,45 83,68 L25,72Z"/>
-<path android:fillColor="{accent}" android:pathData="M18,43 L10,18 L32,29 L39,7 L54,27 L70,8 L74,29 L97,17 L88,51 L72,43 L56,51 L42,42 L28,50Z"/>
+<path android:fillColor="{accent}" android:pathData="{hair}"/>
 <path android:fillColor="#F6C7A8" android:pathData="M34,53 C34,22 74,22 74,53 L71,67 C67,83 41,83 37,67Z"/>
 <path android:fillColor="#17213B" android:pathData="M36,48 L49,46 L48,53 L36,53Z M59,46 L72,48 L72,53 L60,53Z"/>
 <path android:fillColor="#FFFFFF" android:pathData="M41,48h4v4h-4z M64,48h4v4h-4z"/>
