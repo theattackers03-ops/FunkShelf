@@ -242,6 +242,9 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
     dist_icon = Path("dist/launcher-icons") / (icon_id + ".svg")
     dist_icon.parent.mkdir(parents=True, exist_ok=True)
     dist_icon.write_text(svg)
+    native_web_icon = Path("android/app/src/main/assets/public/launcher-icons") / (icon_id + ".svg")
+    native_web_icon.parent.mkdir(parents=True, exist_ok=True)
+    native_web_icon.write_text(svg)
     vector = f'''<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
 <path android:fillColor="{bg}" android:pathData="M0,0h108v108h-108z"/>
 <path android:fillColor="#3010091F" android:pathData="M0,80 L108,48 V108 H0Z"/>
