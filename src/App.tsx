@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ArrowDownToLine, Search, Sun, Moon, X, Gamepad2, Sparkles, Upload, UserRound, Star, Bug, ChevronRight, LogOut, RefreshCw, Instagram, Coins, Store, Heart, Music2, Mail, Users, Settings, MessageCircle } from "lucide-react";
+import { ArrowDownToLine, Search, Sun, Moon, X, Gamepad2, Sparkles, Upload, UserRound, Star, Bug, ChevronRight, LogOut, RefreshCw, Instagram, Coins, Store, Heart, Music2, Mail, Settings, MessageCircle } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import SocialHub from "./SocialHub";
 import { Capacitor, registerPlugin } from "@capacitor/core";
