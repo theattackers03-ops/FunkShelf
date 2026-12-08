@@ -472,3 +472,67 @@ html{overflow-y:auto;-webkit-overflow-scrolling:touch}
 @media(prefers-reduced-motion:reduce){
   .profile-preview .profile-avatar-frame,.profile-preview .avatar-spark{animation:none}
 }
+
+
+/* Refined FunkShelf palette: deeper black with electric blue, less purple */
+:root:not([data-theme="light"]){
+  --bg:#080d14;
+  --panel:#0e1622;
+  --panel2:#142131;
+  --line:#26394d;
+  --text:#eef6ff;
+  --muted:#91a4b8;
+}
+:root:not([data-theme="light"]) .topbar{
+  border-bottom-color:#20364b;
+  box-shadow:0 5px 24px #02081255;
+}
+:root:not([data-theme="light"]) .brand-mark{
+  background:linear-gradient(145deg,#63d8ff,#2878c7);
+  color:#03111d;
+}
+:root:not([data-theme="light"]) .community{
+  background:linear-gradient(115deg,#101f30,#080d14);
+  border-color:#29445f;
+}
+:root:not([data-theme="light"]) .token-pill{
+  border-color:#28618c;
+  background:linear-gradient(145deg,#102b42,#080e18);
+}
+:root:not([data-theme="light"]) .token-pill span{color:#8edfff}
+:root:not([data-theme="light"]) .fs-coin{
+  background:radial-gradient(circle at 32% 24%,#d9f7ff 0,#43b9ee 25%,#15558c 62%,#071321 100%);
+  border-color:#8bdfff;
+  box-shadow:inset 0 2px 3px #ffffffa8,inset 0 -3px 4px #020812,0 2px 0 #24618d,0 4px 8px #0009;
+}
+.profile-preview{
+  background-image:linear-gradient(135deg,#07111e,#10283c 55%,#080d14)!important;
+}
+.profile-preview .profile-avatar-frame{
+  background:conic-gradient(from 20deg,#8be9ff,#287fc0,#071a2c,#39c9e8,#8be9ff);
+  box-shadow:0 0 0 2px #b8edff55,0 0 22px #168acb88,0 0 42px #071a2c88;
+}
+.profile-preview .profile-avatar-frame:before{border-color:#b9edffbb}
+.profile-preview .profile-avatar-frame .profile-avatar{
+  background:linear-gradient(135deg,#071a2c,#1678aa 55%,#050a11);
+  border-color:#07111e;
+}
+.profile-preview .avatar-spark{
+  color:#b9f2ff;
+  text-shadow:0 0 9px #168acb,0 0 15px #050a11;
+}
+.profile-preview .profile-online-chip{
+  border-color:#48b9e877;
+  background:#061522e8;
+  color:#9deaff;
+  box-shadow:0 0 14px #168acb33;
+}
+.profile-preview>small{
+  border-color:#6bcafc66;
+  background:#071522cc;
+  color:#d5f3ff;
+}
+.profile-bio-card:after{color:#57bde866}
+@media(prefers-reduced-motion:reduce){
+  .profile-preview .profile-avatar-frame,.profile-preview .avatar-spark{animation:none}
+}
