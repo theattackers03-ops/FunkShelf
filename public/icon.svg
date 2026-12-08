@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="30" fill="#101014"/><path d="M28 30h72v18H48v15h43v18H48v17H28z" fill="#b7ff4a"/><circle cx="91" cy="91" r="13" fill="#ff5c8a"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16B8E5"/><stop offset=".52" stop-color="#5B21B6"/><stop offset="1" stop-color="#170D32"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#FF4D9D" stop-opacity=".9"/><stop offset="1" stop-color="#FF4D9D" stop-opacity="0"/></radialGradient>
+ <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF4D9D"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="104" fill="url(#bg)"/>
+<circle cx="398" cy="108" r="190" fill="url(#glow)"/>
+<path d="M0 365L512 225V512H0Z" fill="#090617" opacity=".38"/>
+<g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+ <path d="M68 116l40-30 22 54 39-40M385 370l42 34 23-49 38 22"/>
+ <path d="M62 250h55m-27-27v55M415 176h52m-26-26v52"/>
+</g>
+<g transform="rotate(-7 260 265)">
+ <path d="M153 215c-4-100 64-154 148-140 71 12 104 72 91 160l-21 137-215 0z" fill="#111027" stroke="#080617" stroke-width="16"/>
+ <path d="M148 175l-35-105 105 51 36-94 52 98 93-67-15 128-56-25-64 39-61-33-55 34z" fill="#26D9F5" stroke="#111027" stroke-width="14" stroke-linejoin="round"/>
+ <path d="M188 228c0-77 43-119 94-119 63 0 102 49 102 124v47c0 73-42 121-99 121-58 0-97-49-97-121z" fill="#F4C7A7" stroke="#111027" stroke-width="15"/>
+ <path d="M181 213c13-69 53-111 113-111 54 0 88 31 104 82-37-12-61-34-78-57-28 35-80 57-139 58z" fill="#25D9F5" stroke="#111027" stroke-width="13" stroke-linejoin="round"/>
+ <path d="M218 238c15-16 37-17 53-2M304 236c15-16 37-15 52 2" fill="none" stroke="#15142B" stroke-width="16" stroke-linecap="round"/>
+ <ellipse cx="246" cy="250" rx="9" ry="13" fill="#fff"/><ellipse cx="330" cy="250" rx="9" ry="13" fill="#fff"/>
+ <path d="M269 310c20 17 43 17 62-1" fill="none" stroke="#A62D59" stroke-width="13" stroke-linecap="round"/>
+ <path d="M172 384c42-46 160-56 228 0l47 128H118z" fill="url(#shirt)" stroke="#111027" stroke-width="16"/>
+ <path d="M352 348l61-56" stroke="#F4C7A7" stroke-width="28" stroke-linecap="round"/>
+ <g transform="rotate(34 422 280)">
+  <rect x="405" y="246" width="34" height="108" rx="17" fill="#DCE7F7" stroke="#111027" stroke-width="13"/>
+  <rect x="395" y="224" width="54" height="44" rx="21" fill="#DCE7F7" stroke="#111027" stroke-width="13"/>
+  <path d="M411 285h22" stroke="#64748B" stroke-width="8"/>
+ </g>
+</g>
+<g fill="#fff" opacity=".96"><path d="M87 393l14 34 35 14-35 14-14 35-14-35-35-14 35-14z"/><path d="M420 70l10 24 25 10-25 10-10 25-10-25-25-10 25-10z"/></g>
+<text x="256" y="480" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="8" fill="#fff" stroke="#170D32" stroke-width="8" paint-order="stroke">FUNKSHELF</text>
+</svg>
