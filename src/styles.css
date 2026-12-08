@@ -213,3 +213,7 @@ html{overflow-y:auto;-webkit-overflow-scrolling:touch}
 @keyframes funkshelf-rainbow-flow{from{background-position:0% 50%}to{background-position:300% 50%}}
 @keyframes funkshelf-rainbow-glow{from{filter:brightness(1) drop-shadow(0 0 2px #a855f7)}to{filter:brightness(1.25) drop-shadow(0 0 7px #22d3ee)}}
 @media(prefers-reduced-motion:reduce){.animated-rainbow-name{animation:none;background-position:50% 50%}}
+
+/* Render the illustrated launcher artwork inside the icon shop cards. */
+.shop-icon-art{padding:0;overflow:hidden;position:relative;}
+.shop-icon-art img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;}
