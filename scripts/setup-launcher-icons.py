@@ -8,7 +8,11 @@ ICONS = [
 ("fs-boyfriend","Sparkles"),("fs-girlfriend","Heart"),("fs-green-cap","Gamepad2"),("fs-red-rival","Flame"),
 ("fs-helmet","Shield"),("fs-purple-beast","Ghost"),("fs-skeleton","Skull"),("fs-cyber-dj","Bot"),
 ("fs-glass","Sparkles"),("fs-neon-boyfriend","Sparkles"),("fs-pink-star","Heart"),("fs-green-rhythm","Gamepad2"),
-("fs-red-beat","Flame"),("fs-shadow-rap","Skull"),("fs-cosmic-dj","Bot"),("fs-gold-mic","Mic2")
+("fs-red-beat","Flame"),("fs-shadow-rap","Skull"),("fs-cosmic-dj","Bot"),("fs-gold-mic","Mic2"),
+("fs-atom","Atom"),("fs-aurora","Orbit"),("fs-award","Award"),("fs-bird","Bird"),
+("fs-book","BookOpen"),("fs-bot","Bot"),("fs-camera","Camera"),("fs-cat","Cat"),
+("fs-code","Code2"),("fs-crown","Crown"),("fs-diamond","Gem"),("fs-disc","Disc3"),
+("fs-drum","Drum"),("fs-flame","Flame"),("fs-gamepad","Gamepad2"),("fs-gem","Gem")
 ]
 PALETTES = ["#1467D8","#D946A5","#159B65","#E43D35","#52627A","#7C3AED","#334155","#08A6B5",
 "#B8DFFF","#168BFF","#F472B6","#22C55E","#EF4444","#4338CA","#06B6D4","#D4A017"]
