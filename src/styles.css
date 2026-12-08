@@ -593,3 +593,88 @@ html{overflow-y:auto;-webkit-overflow-scrolling:touch}
   .settings-theme-options{gap:6px}
   .settings-choice{font-size:10px;padding:11px 3px}
 }
+
+
+/* Equipable avatar decorations inspired by gaming profile frames */
+.profile-avatar-frame{overflow:visible!important}
+.avatar-decoration{
+  position:absolute;
+  z-index:5;
+  pointer-events:none;
+  line-height:1;
+  filter:drop-shadow(0 2px 5px #020812);
+}
+.avatar-crown{
+  top:-17px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:32px;
+  color:#ffe27a;
+  text-shadow:0 0 7px #f59e0b,0 0 16px #38bdf8;
+}
+.avatar-headphones{
+  top:-8px;
+  left:50%;
+  transform:translateX(-50%) rotate(-8deg);
+  width:84px;
+  height:45px;
+  border:7px solid #45c9ff;
+  border-bottom:0;
+  border-radius:50px 50px 0 0;
+  color:transparent;
+  filter:drop-shadow(0 0 7px #0284c7);
+}
+.avatar-headphones:before,.avatar-headphones:after{
+  content:"";
+  position:absolute;
+  top:20px;
+  width:13px;
+  height:23px;
+  border-radius:6px;
+  background:linear-gradient(145deg,#a5f3fc,#087eae);
+  border:2px solid #071522;
+}
+.avatar-headphones:before{left:-9px}
+.avatar-headphones:after{right:-9px}
+.avatar-bolt{
+  color:#a5f3fc;
+  font-size:32px;
+  text-shadow:0 0 8px #38bdf8,0 0 18px #2563eb;
+  animation:profile-spark-pulse 1.4s ease-in-out infinite alternate;
+}
+.avatar-bolt-left{left:-13px;top:38%}
+.avatar-bolt-right{right:-13px;top:38%;transform:scaleX(-1)}
+.profile-avatar-frame.frame-blue-halo{
+  box-shadow:0 0 0 3px #7dd3fc,0 0 18px #0ea5e9,0 0 38px #0284c766;
+}
+.profile-avatar-frame.frame-crown{
+  box-shadow:0 0 0 2px #facc15,0 0 22px #eab30899,0 0 35px #0ea5e944;
+}
+.profile-avatar-frame.frame-headphones{
+  box-shadow:0 0 0 2px #38bdf8,0 0 22px #0284c799;
+}
+.profile-avatar-frame.frame-lightning{
+  box-shadow:0 0 0 2px #67e8f9,0 0 25px #2563eb,0 0 45px #0ea5e966;
+  animation:profile-ring-turn 8s linear infinite;
+}
+.cosmetic-preview.cosmetic-frame{
+  border-radius:16px;
+  position:relative;
+}
+.cosmetic-preview.cosmetic-frame:after{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:3px solid #d9f5ff;
+  border-radius:50%;
+  box-shadow:0 0 12px #38bdf8;
+  width:48px;
+  height:48px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+@media(prefers-reduced-motion:reduce){
+ .avatar-bolt,.profile-avatar-frame.frame-lightning{animation:none}
+}
