@@ -1,0 +1,65 @@
+name: Publish FunkShelf updates
+
+on:
+  workflow_run:
+    workflows: [Build FunkShelf Android APK]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: funkshelf-update-publishing
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download APK from successful Android build
+        uses: actions/download-artifact@v4
+        with:
+          name: FunkShelf-debug-apk
+          path: release-files
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Prepare APK release
+        run: cp release-files/app-debug.apk FunkShelf.apk
+
+      - name: Publish latest APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1.${{ github.event.workflow_run.run_number }}
+          name: FunkShelf 1.1.${{ github.event.workflow_run.run_number }}
+          make_latest: true
+          files: FunkShelf.apk
+          fail_on_unmatched_files: true
+
+      - name: Update website version information
+        env:
+          VERSION_CODE: ${{ github.event.workflow_run.run_number }}
+          VERSION_NAME: 1.1.${{ github.event.workflow_run.run_number }}
+        run: |
+          printf '{\n  "app": "FunkShelf",\n  "versionName": "%s",\n  "versionCode": %s,\n  "apkUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/latest/download/FunkShelf.apk",\n  "releaseUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/latest"\n}\n' "$VERSION_NAME" "$VERSION_CODE" > docs/latest.json
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload update website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy update website
+        uses: actions/deploy-pages@v4
