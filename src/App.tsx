@@ -63,12 +63,14 @@ export default function App(){
    supabase.from("mod_submissions").select("*").in("status",["pending","changes_requested"]).order("created_at",{ascending:false}).limit(50),
    supabase.from("app_feedback").select("*").in("status",["open","in_review"]).order("created_at",{ascending:false}).limit(50),
    supabase.from("tiktok_follow_verifications").select("*").eq("status","pending").order("submitted_at",{ascending:false}).limit(50),
-   supabase.from("mods").select("id,title,game_version").eq("status","approved").eq("is_archived",false).order("created_at",{ascending:false}).limit(100),\n    supabase.from("launcher_icon_submissions").select("*").eq("status","pending").order("created_at",{ascending:false}).limit(50)
+   supabase.from("mods").select("id,title,game_version").eq("status","approved").eq("is_archived",false).order("created_at",{ascending:false}).limit(100),
+    supabase.from("launcher_icon_submissions").select("*").eq("status","pending").order("created_at",{ascending:false}).limit(50)
   ]);
   if(results[0].data)setAdminSubmissions(results[0].data);
   if(results[1].data)setAdminFeedback(results[1].data);
   if(results[2].data)setAdminTikTok(results[2].data);
-  if(results[3].data)setAdminMods(results[3].data);\n   if(results[4].data)setAdminIconSubmissions(results[4].data);
+  if(results[3].data)setAdminMods(results[3].data);
+   if(results[4].data)setAdminIconSubmissions(results[4].data);
  }
  async function reviewSubmission(id:string,status:"rejected"|"changes_requested"){
   if(!supabase||!user)return;
