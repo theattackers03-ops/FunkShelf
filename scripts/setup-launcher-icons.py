@@ -5,25 +5,10 @@ import xml.etree.ElementTree as ET
 
 APP_ID = "com.funkshelf.app"
 ICONS = [
-("fs-neon","Sparkles"),("fs-gamepad","Gamepad2"),("fs-headphones","Headphones"),("fs-crown","Crown"),
-("fs-flame","Flame"),("fs-ghost","Ghost"),("fs-star","Star"),("fs-heart","Heart"),
-("fs-skull","Skull"),("fs-disc","Disc3"),("fs-radio","Radio"),("fs-trophy","Trophy"),
-("fs-rocket","Rocket"),("fs-zap","Zap"),("fs-shield","Shield"),("fs-music","Music2"),
-("fs-orbit","Orbit"),("fs-atom","Atom"),("fs-gem","Gem"),("fs-moonstar","MoonStar"),
-("fs-sunrise","SunMedium"),("fs-cat","Cat"),("fs-bird","Bird"),("fs-paw","PawPrint"),
-("fs-wand","WandSparkles"),("fs-target","Target"),("fs-medal","Medal"),("fs-award","Award"),
-("fs-book","BookOpen"),("fs-monitor","Monitor"),("fs-cpu","Cpu"),("fs-bot","Bot"),
-("fs-guitar","Guitar"),("fs-drum","Drum"),("fs-piano","Piano"),("fs-mic","Mic2"),
-("fs-camera","Camera"),("fs-palette","Palette"),("fs-code","Code2"),("fs-puzzle","Puzzle"),
-("fs-party","PartyPopper"),("fs-snowflake","Snowflake"),("fs-infinity","Infinity"),("fs-diamond","Diamond"),
-("fs-swords","Swords"),("fs-pulse","Orbit"),("fs-nebula","Sparkles"),("fs-aurora","Orbit")
+("fs-boyfriend","Sparkles"),("fs-girlfriend","Heart"),("fs-green-cap","Gamepad2"),("fs-red-rival","Flame"),
+("fs-helmet","Shield"),("fs-purple-beast","Ghost"),("fs-skeleton","Skull"),("fs-cyber-dj","Bot")
 ]
-PALETTES = ["#6D28D9","#0E7490","#BE185D","#7C2D12","#1D4ED8","#111827","#9333EA","#DB2777",
-"#334155","#0369A1","#0F766E","#A16207","#C026D3","#B91C1C","#1E40AF","#7E22CE",
-"#312E81","#075985","#7C3AED","#1E293B","#EA580C","#581C87","#0284C7","#92400E",
-"#A21CAF","#991B1B","#A16207","#4338CA","#713F12","#164E63","#065F46","#475569",
-"#9A3412","#7F1D1D","#1F2937","#9D174D","#1E3A8A","#6B21A8","#14532D","#4C1D95",
-"#BE123C","#155E75","#3730A3","#0F766E","#7F1D1D","#0C4A6E","#581C87","#047857"]
+PALETTES = ["#1467D8","#D946A5","#159B65","#E43D35","#52627A","#7C3AED","#334155","#08A6B5"]
 # Simple, bold white silhouettes designed for square launcher artwork.
 GLYPHS = {
 "Sparkles":"M54 12 L62 42 L92 54 L62 66 L54 96 L46 66 L16 54 L46 42 Z M82 12 L87 27 L102 32 L87 37 L82 52 L77 37 L62 32 L77 27 Z",
@@ -80,6 +65,9 @@ root = tree.getroot()
 app = root.find("application")
 if app is None:
     raise SystemExit("Android application node missing")
+for alias in list(app.findall("activity-alias")):
+    if (alias.get(A+"name") or "").endswith(tuple(["Launcher"+x[0].replace("-","").title() for x in ICONS])) or (alias.get(A+"name") or "").split(".")[-1].startswith("Launcher"):
+        app.remove(alias)
 for activity in app.findall("activity"):
     for filt in list(activity.findall("intent-filter")):
         actions = [x.get(A+"name") for x in filt.findall("action")]
@@ -88,6 +76,8 @@ for activity in app.findall("activity"):
             activity.remove(filt)
 drawable = Path("android/app/src/main/res/drawable")
 drawable.mkdir(parents=True, exist_ok=True)
+for old in drawable.glob("fs_launcher_*.xml"):
+    old.unlink()
 for idx, (icon_id, glyph) in enumerate(ICONS):
     color = PALETTES[idx]
     resname = "fs_launcher_" + icon_id.replace("-", "_")
@@ -202,12 +192,12 @@ public class MainActivity extends BridgeActivity {{
     }}
 }}
 ''')
-print(f"Configured {len(ICONS)} square launcher icon aliases and native icon switcher.")
+print(f"Configured {len(ICONS)} new square character launcher icons and native icon switcher.")
 
 
 # Original Friday-night rhythm-battle character artwork. Each six-icon set has a distinct character.
 # Artwork is original fan-style illustration, not copied game assets.
-ART_ACCENTS = ["#38E8FF", "#F9A8D4", "#FDE047", "#86EFAC", "#FDA4AF", "#C4B5FD"]
+ART_ACCENTS = ["#38E8FF", "#F9A8D4", "#FDE047", "#FDA4AF", "#94A3B8", "#C4B5FD", "#E5E7EB", "#67E8F9"]
 SKIN = "#F6C7A8"
 CHARACTERS = [
     # blue-haired microphone singer
@@ -227,6 +217,10 @@ CHARACTERS = [
     # cyber robot DJ
     ("M20 24 L30 8 H78 L88 24 V48 H20Z", "#C9E7F5", "M24 78 Q54 62 84 78 L98 108 H10Z", "M80 72 L91 59", "M84 50 Q84 43 91 44 Q98 46 95 54 L89 60Z"),
 ]
+for folder in [Path("public/launcher-icons"), Path("dist/launcher-icons"), Path("android/app/src/main/assets/public/launcher-icons")]:
+    if folder.exists():
+        for old in folder.glob("*.svg"):
+            old.unlink()
 for idx, (icon_id, glyph) in enumerate(ICONS):
     bg = PALETTES[idx % len(PALETTES)]
     accent = ART_ACCENTS[idx % len(ART_ACCENTS)]
