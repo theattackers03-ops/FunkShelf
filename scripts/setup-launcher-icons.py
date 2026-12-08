@@ -279,5 +279,7 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
 <path android:fillColor="#8B294A" android:pathData="M48,66 Q55,71 62,65 L60,70 Q54,74 49,70Z"/>
 <path android:fillColor="{accent}" android:pathData="{shirt}"/>
 <path android:fillColor="#D7E2F5" android:pathData="M84,51h7v19h-7z M84,45h12v10h-12z"/>
+<path android:fillColor="#FFFFFFFF" android:pathData="M34,92h12v3h-8v2h7v3h-7v3h-4z"/>
+<path android:fillColor="#FFFFFFFF" android:pathData="M76,92c-8,0 -10,7 -3,9l5,1c3,1 2,3 -1,3h-9v3h10c8,0 10,-7 2,-9l-5,-1c-3,-1 -2,-3 1,-3h8v-3z"/>
 </vector>'''
     (drawable / ("fs_launcher_" + icon_id.replace("-", "_") + ".xml")).write_text(vector)
