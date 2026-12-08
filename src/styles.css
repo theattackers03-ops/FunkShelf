@@ -350,3 +350,31 @@ html{overflow-y:auto;-webkit-overflow-scrolling:touch}
   .profile-preview .profile-avatar{width:92px;height:92px;flex-basis:92px;border-radius:25px}
   .profile-preview .profile-avatar img{border-radius:21px}
 }
+
+
+/* Keep the token wallet inside its header slot, even with very large balances */
+.top-actions{min-width:0}
+.token-pill{
+  box-sizing:border-box;
+  flex:0 1 auto;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.token-pill .fs-coin{flex:0 0 27px}
+.token-pill b{
+  display:block;
+  flex:0 1 auto;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:clip;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+@media(max-width:520px){
+  .token-pill{gap:3px;padding-left:6px;padding-right:6px}
+  .token-pill .fs-coin{width:24px;height:24px;flex-basis:24px}
+}
