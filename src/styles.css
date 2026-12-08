@@ -206,3 +206,10 @@ html{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .shop-icon-art img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
 .profile-upload-hint{display:block;color:var(--muted);font-size:10px}
 .profile-avatar img{display:block}
+
+
+/* Animated rainbow identity for broken_crown_1 */
+.animated-rainbow-name{display:inline-block;background:linear-gradient(90deg,#ff3b7a,#ffb43b,#f8f34a,#39e58c,#35c9ff,#a66bff,#ff3b7a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:funkshelf-rainbow-flow 4s linear infinite,funkshelf-rainbow-glow 2s ease-in-out infinite alternate;text-shadow:0 0 12px #c084fc66}
+@keyframes funkshelf-rainbow-flow{from{background-position:0% 50%}to{background-position:300% 50%}}
+@keyframes funkshelf-rainbow-glow{from{filter:brightness(1) drop-shadow(0 0 2px #a855f7)}to{filter:brightness(1.25) drop-shadow(0 0 7px #22d3ee)}}
+@media(prefers-reduced-motion:reduce){.animated-rainbow-name{animation:none;background-position:50% 50%}}
