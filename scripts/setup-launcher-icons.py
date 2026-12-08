@@ -6,9 +6,12 @@ import xml.etree.ElementTree as ET
 APP_ID = "com.funkshelf.app"
 ICONS = [
 ("fs-boyfriend","Sparkles"),("fs-girlfriend","Heart"),("fs-green-cap","Gamepad2"),("fs-red-rival","Flame"),
-("fs-helmet","Shield"),("fs-purple-beast","Ghost"),("fs-skeleton","Skull"),("fs-cyber-dj","Bot")
+("fs-helmet","Shield"),("fs-purple-beast","Ghost"),("fs-skeleton","Skull"),("fs-cyber-dj","Bot"),
+("fs-glass","Sparkles"),("fs-neon-boyfriend","Sparkles"),("fs-pink-star","Heart"),("fs-green-rhythm","Gamepad2"),
+("fs-red-beat","Flame"),("fs-shadow-rap","Skull"),("fs-cosmic-dj","Bot"),("fs-gold-mic","Mic2")
 ]
-PALETTES = ["#1467D8","#D946A5","#159B65","#E43D35","#52627A","#7C3AED","#334155","#08A6B5"]
+PALETTES = ["#1467D8","#D946A5","#159B65","#E43D35","#52627A","#7C3AED","#334155","#08A6B5",
+"#B8DFFF","#168BFF","#F472B6","#22C55E","#EF4444","#4338CA","#06B6D4","#D4A017"]
 # Simple, bold white silhouettes designed for square launcher artwork.
 GLYPHS = {
 "Sparkles":"M54 12 L62 42 L92 54 L62 66 L54 96 L46 66 L16 54 L46 42 Z M82 12 L87 27 L102 32 L87 37 L82 52 L77 37 L62 32 L77 27 Z",
@@ -259,6 +262,8 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
 <path d="M17 92 L24 85 L31 92 M77 92 L84 85 L91 92" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
 <text x="54" y="103" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="900" letter-spacing="1.3" fill="#fff" stroke="#171126" stroke-width=".8" paint-order="stroke">FS</text>
 </svg>'''
+    if icon_id == "fs-glass":
+        svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".96"/><stop offset=".48" stop-color="#B8DFFF" stop-opacity=".5"/><stop offset="1" stop-color="#3676B6" stop-opacity=".82"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect width="108" height="108" rx="23" fill="#10182C"/><rect x="7" y="7" width="94" height="94" rx="21" fill="url(#g)" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity=".95"/><path d="M12 44 Q18 12 49 12 H80 Q97 14 97 31 V40 Q62 27 12 57Z" fill="url(#s)"/><path d="M18 76 Q54 94 90 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity=".65"/><text x="54" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-size="35" font-weight="900" letter-spacing="-3" fill="#FFFFFF" stroke="#315C89" stroke-width="1.5" paint-order="stroke">FS</text><path d="M18 18h10 M18 18v10 M90 80v10 M80 90h10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>"""
     public_icon = Path("public/launcher-icons") / (icon_id + ".svg")
     public_icon.parent.mkdir(parents=True, exist_ok=True)
     public_icon.write_text(svg)
@@ -282,4 +287,6 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
 <path android:fillColor="#FFFFFFFF" android:pathData="M34,92h12v3h-8v2h7v3h-7v3h-4z"/>
 <path android:fillColor="#FFFFFFFF" android:pathData="M76,92c-8,0 -10,7 -3,9l5,1c3,1 2,3 -1,3h-9v3h10c8,0 10,-7 2,-9l-5,-1c-3,-1 -2,-3 1,-3h8v-3z"/>
 </vector>'''
+    if icon_id == "fs-glass":
+        vector = """<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#10182C" android:pathData="M0,0h108v108h-108z"/><path android:fillColor="#B8DFFF" android:fillAlpha="0.75" android:pathData="M7,7h94v94h-94z"/><path android:fillColor="#FFFFFF" android:fillAlpha="0.5" android:pathData="M10,10h88v28h-88z"/><path android:fillColor="#FFFFFF" android:pathData="M28,42h11v4h-7v4h6v4h-6v5h-4z M57,42h23v4h-9v19h-5v-19h-9z"/><path android:fillColor="#FFFFFF" android:fillAlpha="0.8" android:pathData="M17,76 Q54,93 91,74 L91,79 Q54,98 17,81z"/></vector>"""
     (drawable / ("fs_launcher_" + icon_id.replace("-", "_") + ".xml")).write_text(vector)
