@@ -12,6 +12,7 @@ on:
       - "package-lock.json"
       - "capacitor.config.ts"
       - ".github/workflows/android-apk.yml"
+      - ".github/workflows/publish-updates.yml"
       - ".github/workflows/build.yml"
 
 jobs:
