@@ -205,36 +205,65 @@ public class MainActivity extends BridgeActivity {{
 print(f"Configured {len(ICONS)} square launcher icon aliases and native icon switcher.")
 
 
-# Original FNF-inspired illustrated character artwork (not generic UI glyphs).
-# Keep public SVG previews and native Android launcher vectors in sync.
+# Original Friday-night rhythm-battle character artwork. Each six-icon set has a distinct character.
+# Artwork is original fan-style illustration, not copied game assets.
 ART_ACCENTS = ["#38E8FF", "#F9A8D4", "#FDE047", "#86EFAC", "#FDA4AF", "#C4B5FD"]
-HAIR_ART = [
- "M18 43 L10 18 L32 29 L39 7 L54 27 L70 8 L74 29 L97 17 L88 51 L72 43 L56 51 L42 42 L28 50Z",
- "M18 43 L7 29 L30 30 L25 8 L48 27 L58 5 L68 29 L94 22 L88 52 L72 43 L56 51 L42 42 L28 50Z",
- "M18 43 L12 10 L35 28 L47 5 L55 28 L78 9 L74 32 L99 31 L88 54 L72 43 L56 51 L42 42 L28 50Z",
- "M18 43 L7 21 L31 28 L34 6 L52 27 L70 5 L72 30 L96 14 L88 54 L72 43 L56 51 L42 42 L28 50Z"
+SKIN = "#F6C7A8"
+CHARACTERS = [
+    # blue-haired microphone singer
+    ("M18 44 L10 17 L32 29 L39 6 L54 27 L70 7 L74 29 L98 17 L88 52 L72 44 L56 52 L42 43 L28 51Z", "#F6C7A8", "M30 78 Q54 62 78 78 L91 108 H17Z", "M80 72 L91 59", "M84 50 Q84 43 91 44 Q98 46 95 54 L89 60Z"),
+    # pink-haired stage singer with a bow
+    ("M18 44 Q7 17 30 22 L25 8 L48 27 L58 5 L68 29 L94 22 L88 53 L73 45 L56 52 L42 43 L28 51Z", "#F8BBD0", "M28 78 Q54 62 80 78 L94 108 H14Z", "M80 72 L91 59", "M84 50 Q84 43 91 44 Q98 46 95 54 L89 60Z"),
+    # green-capped street rapper
+    ("M20 34 L22 13 H80 L84 35 L100 40 L98 48 H13 L7 42Z", "#F3C7A5", "M28 78 Q54 63 80 78 L94 108 H14Z", "M80 72 L91 59", "M84 50 Q84 43 91 44 Q98 46 95 54 L89 60Z"),
+    # fiery red-haired rival
+    ("M18 46 L6 29 L30 31 L22 6 L48 28 L58 3 L67 30 L98 15 L88 54 L72 45 L56 52 L42 43 L28 51Z", "#EAB38E", "M28 78 Q54 63 80 78 L94 108 H14Z", "M80 72 L91 59", "M84 50 Q84 43 91 44 Q98 46 95 54 L89 60Z"),
+    # helmeted stage fighter
+    ("M17 48 Q12 9 54 8 Q96 9 91 48 L82 35 H26Z", "#E9BFA6", "M25 78 Q54 62 83 78 L96 108 H12Z", "M80 72 L91 59", "M84 50 Q84 43 91 44 Q98 46 95 54 L89 60Z"),
+    # purple horned monster singer
+    ("M19 43 L8 9 L36 25 L54 4 L72 25 L100 9 L88 54 L72 44 L56 52 L42 43 L28 51Z", "#C99AE8", "M25 78 Q54 62 83 78 L96 108 H12Z", "M80 72 L91 59", "M84 50 Q84 43 91 44 Q98 46 95 54 L89 60Z"),
+    # spooky skull performer
+    ("M18 42 L14 12 L38 26 L54 5 L70 26 L94 12 L90 48Z", "#E8EAF2", "M25 78 Q54 62 83 78 L96 108 H12Z", "M80 72 L91 59", "M84 50 Q84 43 91 44 Q98 46 95 54 L89 60Z"),
+    # cyber robot DJ
+    ("M20 24 L30 8 H78 L88 24 V48 H20Z", "#C9E7F5", "M24 78 Q54 62 84 78 L98 108 H10Z", "M80 72 L91 59", "M84 50 Q84 43 91 44 Q98 46 95 54 L89 60Z"),
 ]
 for idx, (icon_id, glyph) in enumerate(ICONS):
     bg = PALETTES[idx % len(PALETTES)]
     accent = ART_ACCENTS[idx % len(ART_ACCENTS)]
-    hair = HAIR_ART[idx % len(HAIR_ART)]
-    arrow = ["M18 82 L38 82 L30 73 M38 82 L30 91", "M54 70 L54 96 M42 84 L54 70 L66 84", "M90 82 L70 82 L78 73 M70 82 L78 91"][idx % 3]
+    hair, skin, shirt, arm, mic = CHARACTERS[idx % len(CHARACTERS)]
+    kind = idx % len(CHARACTERS)
+    eyes = "#111827" if kind != 6 else "#8B5CF6"
+    extra = ""
+    if kind == 1:
+        extra = '<path d="M27 28 L12 17 L31 12 L39 26Z" fill="#FDE047" stroke="#171126" stroke-width="2"/>'
+    elif kind == 2:
+        extra = '<path d="M18 28 H84 Q92 30 99 39 H14Z" fill="#22C55E" stroke="#171126" stroke-width="2"/>'
+    elif kind == 4:
+        extra = '<path d="M25 34 H83 L78 43 H30Z" fill="#334155"/><path d="M35 24 H73" stroke="#FDE047" stroke-width="4"/>'
+    elif kind == 5:
+        extra = '<path d="M31 28 L22 7 L43 22 M67 22 L88 7 L77 30" fill="#A78BFA" stroke="#171126" stroke-width="2.5"/>'
+    elif kind == 6:
+        extra = '<path d="M40 62 L48 67 L54 62 L60 67 L68 62" fill="none" stroke="#171126" stroke-width="2"/>'
+    elif kind == 7:
+        extra = '<rect x="35" y="42" width="38" height="20" rx="5" fill="#17213B"/><path d="M42 51 H48 M60 51 H66" stroke="#38E8FF" stroke-width="3"/>'
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{bg}"/><stop offset="1" stop-color="#10091F"/></linearGradient><radialGradient id="r"><stop stop-color="{accent}" stop-opacity=".9"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient></defs>
-<rect width="108" height="108" rx="17" fill="url(#g)"/><circle cx="83" cy="19" r="48" fill="url(#r)"/>
-<path d="M0 80 L108 48 V108 H0Z" fill="#080713" opacity=".42"/><circle cx="54" cy="48" r="39" fill="#0B0716" opacity=".32" stroke="{accent}" stroke-width="1.6"/>
-<path d="M24 55 Q20 25 42 20 Q70 10 84 34 L83 68 L25 72Z" fill="#151126" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2"/>
-<path d="{hair}" fill="{accent}" stroke="#171126" stroke-width="1.4"/>
-<ellipse cx="54" cy="53" rx="20" ry="24" fill="#F6C7A8" stroke="#171126" stroke-width="2.5"/>
-<path d="M35 48 Q42 40 49 47 L47 52 L36 52Z M59 47 Q67 40 74 48 L72 53 L61 52Z" fill="#17213B"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{bg}"/><stop offset="1" stop-color="#10091F"/></linearGradient><radialGradient id="r"><stop stop-color="{accent}" stop-opacity=".95"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient></defs>
+<rect width="108" height="108" rx="17" fill="url(#g)"/><circle cx="84" cy="20" r="48" fill="url(#r)"/>
+<path d="M0 84 L108 53 V108 H0Z" fill="#080713" opacity=".48"/>
+<path d="M9 72 H21 M15 66 V78 M88 24 H100 M94 18 V30" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M20 55 Q17 24 43 19 Q70 11 86 36 L84 72 L23 73Z" fill="#151126" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+<path d="{hair}" fill="{accent}" stroke="#171126" stroke-width="2" stroke-linejoin="round"/>
+{extra}
+<ellipse cx="54" cy="53" rx="20" ry="24" fill="{skin}" stroke="#171126" stroke-width="2.5"/>
+<path d="M35 47 Q42 40 49 47 L47 53 H36Z M59 47 Q67 40 74 47 L72 53 H61Z" fill="{eyes}"/>
 <circle cx="43" cy="49" r="2" fill="#fff"/><circle cx="66" cy="49" r="2" fill="#fff"/>
-<path d="M49 66 Q55 70 61 65" fill="none" stroke="#8B294A" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M28 83 Q54 69 81 83 L91 108 H17Z" fill="{accent}" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
-<path d="M76 72 L88 59" stroke="#F6C7A8" stroke-width="6" stroke-linecap="round"/>
-<rect x="84" y="50" width="7" height="19" rx="3.5" transform="rotate(38 87 59)" fill="#D7E2F5" stroke="#171126" stroke-width="1.8"/>
-<circle cx="87" cy="50" r="6" fill="#D7E2F5" stroke="#171126" stroke-width="1.8"/>
-<path d="{arrow}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="54" y="101" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="900" letter-spacing="1.5" fill="#fff" stroke="#171126" stroke-width=".8" paint-order="stroke">FS</text>
+<path d="M48 66 Q55 71 62 65" fill="none" stroke="#8B294A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="{shirt}" fill="{accent}" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+<path d="{arm}" stroke="{skin}" stroke-width="7" stroke-linecap="round"/>
+<rect x="84" y="51" width="7" height="19" rx="3.5" transform="rotate(38 87 60)" fill="#D7E2F5" stroke="#171126" stroke-width="1.8"/>
+<path d="{mic}" fill="#D7E2F5" stroke="#171126" stroke-width="1.8"/>
+<path d="M17 92 L24 85 L31 92 M77 92 L84 85 L91 92" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+<text x="54" y="103" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="900" letter-spacing="1.3" fill="#fff" stroke="#171126" stroke-width=".8" paint-order="stroke">FS</text>
 </svg>'''
     public_icon = Path("public/launcher-icons") / (icon_id + ".svg")
     public_icon.parent.mkdir(parents=True, exist_ok=True)
@@ -245,16 +274,16 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
     native_web_icon = Path("android/app/src/main/assets/public/launcher-icons") / (icon_id + ".svg")
     native_web_icon.parent.mkdir(parents=True, exist_ok=True)
     native_web_icon.write_text(svg)
+    # Android's native launcher resource mirrors the same character silhouette.
     vector = f'''<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
 <path android:fillColor="{bg}" android:pathData="M0,0h108v108h-108z"/>
-<path android:fillColor="#3010091F" android:pathData="M0,80 L108,48 V108 H0Z"/>
-<path android:fillColor="#FFFFFFFF" android:pathData="M24,55 C20,25 42,12 64,20 C82,25 86,45 83,68 L25,72Z"/>
+<path android:fillColor="#48080913" android:pathData="M0,84 L108,53 V108 H0Z"/>
 <path android:fillColor="{accent}" android:pathData="{hair}"/>
-<path android:fillColor="#F6C7A8" android:pathData="M34,53 C34,22 74,22 74,53 L71,67 C67,83 41,83 37,67Z"/>
-<path android:fillColor="#17213B" android:pathData="M36,48 L49,46 L48,53 L36,53Z M59,46 L72,48 L72,53 L60,53Z"/>
+<path android:fillColor="{skin}" android:pathData="M34,53 C34,22 74,22 74,53 L71,67 C67,83 41,83 37,67Z"/>
+<path android:fillColor="{eyes}" android:pathData="M36,47 L49,47 L47,53 H36Z M59,47 L72,47 L72,53 H61Z"/>
 <path android:fillColor="#FFFFFF" android:pathData="M41,48h4v4h-4z M64,48h4v4h-4z"/>
-<path android:fillColor="#8B294A" android:pathData="M48,66 Q54,71 61,65 L59,70 Q54,74 49,70Z"/>
-<path android:fillColor="{accent}" android:pathData="M28,83 Q54,69 81,83 L91,108 H17Z"/>
-<path android:fillColor="#D7E2F5" android:pathData="M84,50 C79,47 84,41 90,44 C96,47 95,55 89,57Z M85,57 L91,60 L84,71 L78,67Z"/>
+<path android:fillColor="#8B294A" android:pathData="M48,66 Q55,71 62,65 L60,70 Q54,74 49,70Z"/>
+<path android:fillColor="{accent}" android:pathData="{shirt}"/>
+<path android:fillColor="#D7E2F5" android:pathData="M84,51h7v19h-7z M84,45h12v10h-12z"/>
 </vector>'''
     (drawable / ("fs_launcher_" + icon_id.replace("-", "_") + ".xml")).write_text(vector)
