@@ -31,7 +31,7 @@ export default function App(){
  const CURRENT_APP_VERSION_CODE=4;
  async function inspectAppUpdate(showMessage=false){
   try{const response=await fetch(UPDATE_INFO_URL,{cache:"no-store"});if(!response.ok)throw new Error("Update info unavailable");const latest=await response.json();const installed=Capacitor.isNativePlatform()?Number((await CapacitorApp.getInfo()).build??CURRENT_APP_VERSION_CODE):CURRENT_APP_VERSION_CODE;
-   if(Number(latest.versionCode)>installed){setUpdateAvailable(true);if(showMessage)setNotice("يتوفر تحديث جديد من FunkShelf ("+String(latest.versionName||"إصدار جديد")+"). اضغط لتنزيله.");return true;}
+   if(Number(latest.versionCode)>installed){setUpdateAvailable(true);const noticeKey="fs-update-notified-"+String(latest.versionCode);if(showMessage||!localStorage.getItem(noticeKey)){setNotice("يتوفر تحديث جديد من FunkShelf ("+String(latest.versionName||"إصدار جديد")+"). اضغط على Check Update لتنزيله.");localStorage.setItem(noticeKey,"1");}return true;}
    if(showMessage){setUpdateAvailable(false);setNotice("لديك أحدث إصدار من FunkShelf.");}return false;
   }catch(error){if(showMessage)setNotice("تعذر التحقق الآن. يمكنك فتح صفحة التحديث والمحاولة لاحقاً.");return false;}
  }
