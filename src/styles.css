@@ -678,3 +678,27 @@ html{overflow-y:auto;-webkit-overflow-scrolling:touch}
 @media(prefers-reduced-motion:reduce){
  .avatar-bolt,.profile-avatar-frame.frame-lightning{animation:none}
 }
+
+
+/* Home-screen launcher icon designer and moderation */
+.launcher-design-preview{
+ display:flex;align-items:center;justify-content:center;
+ padding:18px;margin:12px 0 18px;
+ border:1px solid rgba(56,189,248,.28);border-radius:18px;
+ background:linear-gradient(145deg,#0b1420,#111d2c);
+}
+.launcher-design-preview img{
+ width:144px;height:144px;object-fit:contain;
+ border-radius:25px;box-shadow:0 12px 30px #0008,0 0 22px #38bdf855;
+}
+.launcher-review-card{
+ display:grid;grid-template-columns:64px 1fr;align-items:center;
+ gap:8px;padding:12px!important;
+}
+.launcher-review-card img{
+ grid-row:span 2;width:64px;height:64px;border-radius:14px;
+ box-shadow:0 4px 14px #0005;object-fit:contain;
+}
+.launcher-review-card .admin-actions{grid-column:1/-1;display:flex;gap:8px}
+.launcher-review-card .admin-actions button{flex:1}
+input[type="color"]{min-height:42px;padding:4px;cursor:pointer}
