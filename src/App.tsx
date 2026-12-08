@@ -26,7 +26,7 @@ export default function App(){
  useEffect(()=>{void inspectAppUpdate(false);const id=window.setInterval(()=>void inspectAppUpdate(false),6*60*60*1000);return()=>window.clearInterval(id);},[]);
  useEffect(()=>{void loadRatingSummary();},[user?.id]);
  useEffect(()=>{if(!Capacitor.isNativePlatform())return;const key="fs-notification-permission-requested-v1";if(localStorage.getItem(key))return;localStorage.setItem(key,"1");void (async()=>{try{const current=await PushNotifications.checkPermissions();if(current.receive==="prompt"||current.receive==="prompt-with-rationale"){const result=await PushNotifications.requestPermissions();if(result.receive!=="granted")setNotice("يمكنك تفعيل إشعارات FunkShelf لاحقاً من إعدادات الهاتف.");}else if(current.receive==="denied"){setNotice("إشعارات FunkShelf متوقفة. يمكنك تفعيلها من إعدادات الهاتف.");}}catch(error){console.warn("Notification permission request failed",error);}})();},[]);
- const UPDATE_PAGE_URL="https://theattackers03-ops.github.io/FunkShelf/";
+ const UPDATE_PAGE_URL="https://funkshelf-download.pages.dev/";
  const UPDATE_INFO_URL=UPDATE_PAGE_URL+"latest.json";
  const CURRENT_APP_VERSION_CODE=4;
  async function inspectAppUpdate(showMessage=false){
