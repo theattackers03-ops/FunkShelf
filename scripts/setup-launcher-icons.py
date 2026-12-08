@@ -90,7 +90,7 @@ drawable.mkdir(parents=True, exist_ok=True)
 for old in drawable.glob("fs_launcher_*.xml"):
     old.unlink()
 for idx, (icon_id, glyph) in enumerate(ICONS):
-    color = PALETTES[idx]
+    color = PALETTES[idx % len(PALETTES)]
     resname = "fs_launcher_" + icon_id.replace("-", "_")
     path = GLYPHS.get(glyph, GLYPHS["Sparkles"])
     # Square artwork: full-bleed color, subtle geometric corner accents, and a bold central glyph.
