@@ -5,7 +5,6 @@ type Props = { client: any; mode: "settings" | "challenge"; onComplete: () => vo
 export default function AuthSecurity({ client, mode, onComplete, onNotice }: Props) {
   const [factors, setFactors] = useState<any[]>([]);
   const [factorId, setFactorId] = useState("");
-  const [challengeId, setChallengeId] = useState("");
   const [code, setCode] = useState("");
   const [setup, setSetup] = useState<any>(null);
   const [busy, setBusy] = useState(false);
