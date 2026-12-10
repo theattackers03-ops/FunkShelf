@@ -88,13 +88,13 @@ jobs:
                   block = match.group(0)
                   for name, value in attrs.items():
                       item = f'<item name="{name}">{value}</item>'
-                      pattern = rf'<item\\s+name="{re.escape(name)}">.*?</item>'
+                      pattern = rf'<item\s+name="{re.escape(name)}">.*?</item>'
                       if re.search(pattern, block):
                           block = re.sub(pattern, item, block, count=1)
                       else:
-                          block = block.replace("</style>", f"        {item}\\n    </style>", 1)
+                          block = block.replace("</style>", f"        {item}\n    </style>", 1)
                   return block
-              result, count = re.subn(r'<style\\b[^>]*>.*?</style>', update, source, flags=re.S)
+              result, count = re.subn(r'<style\b[^>]*>.*?</style>', update, source, flags=re.S)
               if count:
                   path.write_text(result)
                   changed += count
