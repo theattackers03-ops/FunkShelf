@@ -57,7 +57,7 @@ jobs:
       - name: Build web assets
         env:
           VITE_SUPABASE_URL: https://ydwrsqhmervtmyiykesf.supabase.co
-          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_JrELecZ8RyjQH8UEV-ZDdQ_kRtPnTbZ
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_JrELecZ8RyjQ8HUEV-ZDdQ_kRtPnTbZ
         run: npm run build
 
       - name: Add Android platform
@@ -134,7 +134,7 @@ jobs:
       - name: Rebuild web assets with the supplied icon artwork
         env:
           VITE_SUPABASE_URL: https://ydwrsqhmervtmyiykesf.supabase.co
-          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_JrELecZ8RyjQH8UEV-ZDdQ_kRtPnTbZ
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_JrELecZ8RyjQ8HUEV-ZDdQ_kRtPnTbZ
         run: npm run build
 
       - name: Sync final web assets to Android
