@@ -290,7 +290,7 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
 <path d="M15 15 H93 V93 H15Z" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="2"/>
 <path d="{glyph_path}" transform="translate(4 4) scale(.92)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
 <text x="54" y="103" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="900" letter-spacing="1.3" fill="#fff" stroke="#171126" stroke-width=".8" paint-order="stroke">FS</text>
-</svg>\'''
+</svg>'''
     public_icon = Path("public/launcher-icons") / (icon_id + ".svg")
     public_icon.parent.mkdir(parents=True, exist_ok=True)
     public_icon.write_text(svg)
@@ -320,7 +320,7 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
 <path android:fillColor="{bg}" android:pathData="M0,0h108v108h-108z"/>
 <path android:fillColor="#48080913" android:pathData="M0,84 L108,53 V108 H0Z"/>
 <path android:fillColor="#FFFFFFFF" android:pathData="{glyph_path}"/>
-</vector>\'''
+</vector>'''
     if icon_id == "fs-glass":
         vector = """<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#10182C" android:pathData="M0,0h108v108h-108z"/><path android:fillColor="#B8DFFF" android:fillAlpha="0.75" android:pathData="M7,7h94v94h-94z"/><path android:fillColor="#FFFFFF" android:fillAlpha="0.5" android:pathData="M10,10h88v28h-88z"/><path android:fillColor="#FFFFFF" android:pathData="M28,42h11v4h-7v4h6v4h-6v5h-4z M57,42h23v4h-9v19h-5v-19h-9z"/><path android:fillColor="#FFFFFF" android:fillAlpha="0.8" android:pathData="M17,76 Q54,93 91,74 L91,79 Q54,98 17,81z"/></vector>"""
     (drawable / ("fs_launcher_" + icon_id.replace("-", "_") + ".xml")).write_text(vector)
