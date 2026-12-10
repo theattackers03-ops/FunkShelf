@@ -36,6 +36,16 @@
 .footer-links a{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}.footer-links a:hover{color:var(--lime)}.footer-links a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 
 
+
+/* Verified FunkShelf developer identity badge */
+.member-avatar-wrap,.public-avatar-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;vertical-align:middle}
+.public-avatar-wrap{width:96px;height:96px;margin:0 auto 4px}
+.public-avatar-wrap>img{display:block;width:96px;height:96px;object-fit:cover}
+.member-avatar-wrap{width:38px;height:38px;margin-inline-end:10px}
+.member-avatar-wrap>img{display:block;width:38px;height:38px;object-fit:cover}
+.developer-avatar-badge{position:absolute;z-index:8;top:-5px;right:-8px;min-width:31px;height:18px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #fff;border-radius:6px;background:linear-gradient(110deg,#fbbf24,#f97316);color:#241000;font:900 8px/1 Arial,sans-serif;letter-spacing:.7px;box-shadow:0 2px 8px #0008,0 0 12px #fbbf2488;pointer-events:none}
+.profile-avatar-frame>.developer-avatar-badge{top:2px;right:-7px}
+
 /* Android-first responsive layout and safe-area corrections */
 :root{--fs-safe-top:env(safe-area-inset-top,0px);--fs-safe-bottom:env(safe-area-inset-bottom,0px)}
 html{width:100%;min-height:100%;overflow-x:clip;overflow-y:auto;scroll-padding-top:calc(88px + var(--fs-safe-top));touch-action:pan-y}
