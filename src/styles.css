@@ -778,3 +778,34 @@ input[type="color"]{min-height:42px;padding:4px;cursor:pointer}
 .art-front{border-color:#7e27df;box-shadow:0 30px 90px #0008,0 0 20px #7925ff55}
 .art-glow{background:var(--fs-violet)}
 .floating-note{color:var(--fs-magenta);text-shadow:0 0 14px var(--fs-magenta)}
+
+
+/* Native Android system-bar colors and full-screen edge-to-edge surface */
+:root{
+  --fs-system-bar:#080411;
+  --fs-system-bar-edge:#842cff;
+}
+html,body,#root,.app-shell{
+  width:100%;
+  min-width:0;
+  min-height:100%;
+  background:var(--bg,#05020d);
+}
+html,body{
+  margin:0;
+  padding:0;
+  overscroll-behavior-x:none;
+}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+}
+#root,.app-shell{
+  min-height:100vh;
+  min-height:100dvh;
+}
+@supports(padding:env(safe-area-inset-bottom)){
+  .app-shell{
+    padding-bottom:calc(116px + env(safe-area-inset-bottom,0px));
+  }
+}
