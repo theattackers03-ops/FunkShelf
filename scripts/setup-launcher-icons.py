@@ -324,3 +324,30 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
     if icon_id == "fs-glass":
         vector = """<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#10182C" android:pathData="M0,0h108v108h-108z"/><path android:fillColor="#B8DFFF" android:fillAlpha="0.75" android:pathData="M7,7h94v94h-94z"/><path android:fillColor="#FFFFFF" android:fillAlpha="0.5" android:pathData="M10,10h88v28h-88z"/><path android:fillColor="#FFFFFF" android:pathData="M28,42h11v4h-7v4h6v4h-6v5h-4z M57,42h23v4h-9v19h-5v-19h-9z"/><path android:fillColor="#FFFFFF" android:fillAlpha="0.8" android:pathData="M17,76 Q54,93 91,74 L91,79 Q54,98 17,81z"/></vector>"""
     (drawable / ("fs_launcher_" + icon_id.replace("-", "_") + ".xml")).write_text(vector)
+
+
+# Replace placeholder/vector artwork with the exact 48 square PNG designs supplied in the icon archive.
+import shutil
+source_dir = Path("assets/launcher-icon-source")
+if not source_dir.is_dir():
+    raise SystemExit("Missing assets/launcher-icon-source. Extract FunkShelf-48-launcher-icons.zip before running this script.")
+icon_ids = ["fs-boyfriend","fs-girlfriend","fs-green-cap","fs-red-rival","fs-helmet","fs-purple-beast","fs-skeleton","fs-cyber-dj","fs-glass","fs-neon-boyfriend","fs-pink-star","fs-green-rhythm","fs-red-beat","fs-shadow-rap","fs-cosmic-dj","fs-gold-mic","fs-atom","fs-aurora","fs-award","fs-bird","fs-book","fs-bot","fs-camera","fs-cat","fs-code","fs-crown","fs-diamond","fs-disc","fs-drum","fs-flame","fs-gamepad","fs-gem","fs-heart","fs-headphones","fs-infinity","fs-medal","fs-mic","fs-monitor","fs-moonstar","fs-music","fs-nebula","fs-orbit","fs-palette","fs-party","fs-paw","fs-piano","fs-pulse","fs-puzzle"]
+if len(icon_ids) != len(ICONS):
+    raise SystemExit("Launcher icon mapping count does not match the native icon catalog.")
+public_png = Path("public/launcher-icons")
+dist_png = Path("dist/launcher-icons")
+native_png = Path("android/app/src/main/assets/public/launcher-icons")
+drawable_nodpi = Path("android/app/src/main/res/drawable-nodpi")
+for folder in (public_png, dist_png, native_png, drawable_nodpi):
+    folder.mkdir(parents=True, exist_ok=True)
+for number, icon_id in enumerate(icon_ids, start=1):
+    source = source_dir / f"fs_launcher_{number:02d}.png"
+    if not source.is_file():
+        raise SystemExit(f"Missing supplied launcher image: {source}")
+    resource = "fs_launcher_" + icon_id.replace("-", "_")
+    shutil.copy2(source, public_png / f"{icon_id}.png")
+    shutil.copy2(source, dist_png / f"{icon_id}.png")
+    shutil.copy2(source, native_png / f"{icon_id}.png")
+    shutil.copy2(source, drawable_nodpi / f"{resource}.png")
+    (drawable / f"{resource}.xml").unlink(missing_ok=True)
+print("Installed all 48 supplied FunkShelf launcher PNG designs.")

@@ -22,6 +22,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extract the 48 supplied launcher icon designs
+        run: |
+          test -f FunkShelf-48-launcher-icons.zip
+          unzip -o FunkShelf-48-launcher-icons.zip -d .
+          test "$(find assets/launcher-icon-source -maxdepth 1 -name 'fs_launcher_*.png' | wc -l)" -eq 48
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -81,6 +87,15 @@ jobs:
 
       - name: Generate square launcher icon choices and native switcher
         run: python3 scripts/setup-launcher-icons.py
+
+      - name: Rebuild web assets with the supplied icon artwork
+        env:
+          VITE_SUPABASE_URL: https://ydwrsqhmervtmyiykesf.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_JrELecZ8RyjQH8UEV-ZDdQ_kRtPnTbZ
+        run: npm run build
+
+      - name: Sync final web assets to Android
+        run: npx cap sync android
 
       - name: Register OAuth deep link
         run: |
