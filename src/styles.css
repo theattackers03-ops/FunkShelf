@@ -809,3 +809,22 @@ body{
     padding-bottom:calc(116px + env(safe-area-inset-bottom,0px));
   }
 }
+
+/* Compact bottom navigation and Android system-bar theme */
+:root{--fs-system-bar:#080d14}
+:root[data-theme="light"]{--fs-system-bar:#f7f3ff}
+@media(max-width:600px){
+ .bottom-nav{bottom:calc(5px + env(safe-area-inset-bottom,0px));left:7px;right:7px;padding:5px 3px;border-width:1.5px;border-radius:19px;box-shadow:0 0 7px #a020ff88,0 0 17px #7418ff55,inset 0 0 12px #8b20ff1c}
+ .bottom-nav .bottom-nav-item{min-height:53px;gap:2px;padding:3px 1px;font-size:clamp(8px,2.3vw,10px);line-height:1.05}
+ .bottom-nav .bottom-nav-item svg{width:clamp(19px,5.8vw,24px);height:clamp(19px,5.8vw,24px)}
+ .bottom-nav .bottom-nav-item span{font-size:inherit}
+ .bottom-nav .bottom-nav-item small{font-size:7px}
+ .bottom-nav .profile-nav-item{border-radius:14px}
+ .app-shell{padding-bottom:calc(91px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:380px){
+ .bottom-nav .bottom-nav-item{min-height:49px}
+ .bottom-nav .bottom-nav-item svg{width:19px;height:19px}
+ .bottom-nav .bottom-nav-item span{font-size:8px}
+ .bottom-nav .bottom-nav-item small{font-size:6px}
+}
