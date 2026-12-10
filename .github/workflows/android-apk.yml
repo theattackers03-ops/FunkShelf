@@ -2,6 +2,10 @@ name: Build FunkShelf Android APK
 
 on:
   workflow_dispatch:
+
+concurrency:
+  group: funkshelf-android-${{ github.ref }}
+  cancel-in-progress: true
   push:
     branches: [main]
     paths:
