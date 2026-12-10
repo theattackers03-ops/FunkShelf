@@ -324,3 +324,25 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
     if icon_id == "fs-glass":
         vector = """<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#10182C" android:pathData="M0,0h108v108h-108z"/><path android:fillColor="#B8DFFF" android:fillAlpha="0.75" android:pathData="M7,7h94v94h-94z"/><path android:fillColor="#FFFFFF" android:fillAlpha="0.5" android:pathData="M10,10h88v28h-88z"/><path android:fillColor="#FFFFFF" android:pathData="M28,42h11v4h-7v4h6v4h-6v5h-4z M57,42h23v4h-9v19h-5v-19h-9z"/><path android:fillColor="#FFFFFF" android:fillAlpha="0.8" android:pathData="M17,76 Q54,93 91,74 L91,79 Q54,98 17,81z"/></vector>"""
     (drawable / ("fs_launcher_" + icon_id.replace("-", "_") + ".xml")).write_text(vector)
+
+
+# Replace the generated placeholder artwork with the 48 supplied square icon images.
+import shutil
+source_icons = Path("assets/launcher-icon-source")
+public_icons = Path("public/launcher-icons")
+native_web_icons = Path("android/app/src/main/assets/public/launcher-icons")
+drawable_nodpi = Path("android/app/src/main/res/drawable-nodpi")
+for folder in (public_icons, native_web_icons, drawable_nodpi):
+    folder.mkdir(parents=True, exist_ok=True)
+for idx, (icon_id, _glyph) in enumerate(ICONS, start=1):
+    source = source_icons / f"fs_launcher_{idx:02d}.png"
+    if not source.is_file():
+        raise SystemExit(f"Missing supplied launcher artwork: {source}")
+    public_target = public_icons / f"{icon_id}.png"
+    shutil.copyfile(source, public_target)
+    shutil.copyfile(source, native_web_icons / f"{icon_id}.png")
+    drawable_name = "fs_launcher_" + icon_id.replace("-", "_")
+    # PNG drawable resources take precedence over the old generated vector artwork.
+    (drawable / f"{drawable_name}.xml").unlink(missing_ok=True)
+    shutil.copyfile(source, drawable_nodpi / f"{drawable_name}.png")
+print(f"Installed {len(ICONS)} supplied PNG launcher designs for the app and Android.")
