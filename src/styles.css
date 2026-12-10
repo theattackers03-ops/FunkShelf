@@ -929,3 +929,8 @@ main{width:100%;max-width:100%;overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Section-based navigation */
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+main>section[id]{scroll-margin-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
