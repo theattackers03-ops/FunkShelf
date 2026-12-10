@@ -283,7 +283,7 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
         svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".96"/><stop offset=".48" stop-color="#B8DFFF" stop-opacity=".5"/><stop offset="1" stop-color="#3676B6" stop-opacity=".82"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect width="108" height="108" rx="23" fill="#10182C"/><rect x="7" y="7" width="94" height="94" rx="21" fill="url(#g)" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity=".95"/><path d="M12 44 Q18 12 49 12 H80 Q97 14 97 31 V40 Q62 27 12 57Z" fill="url(#s)"/><path d="M18 76 Q54 94 90 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity=".65"/><text x="54" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-size="35" font-weight="900" letter-spacing="-3" fill="#FFFFFF" stroke="#315C89" stroke-width="1.5" paint-order="stroke">FS</text><path d="M18 18h10 M18 18v10 M90 80v10 M80 90h10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>"""
     if idx >= 16:
         glyph_path = GLYPHS.get(glyph, GLYPHS["Sparkles"])
-        svg = f\'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{bg}"/><stop offset="1" stop-color="#10091F"/></linearGradient><radialGradient id="r"><stop stop-color="{accent}" stop-opacity=".8"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient></defs>
 <rect width="108" height="108" rx="18" fill="url(#g)"/><circle cx="84" cy="20" r="48" fill="url(#r)"/>
 <path d="M0 84 L108 53 V108 H0Z" fill="#080713" opacity=".45"/>
@@ -316,7 +316,7 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
 </vector>'''
     if idx >= 16:
         glyph_path = GLYPHS.get(glyph, GLYPHS["Sparkles"])
-        vector = f\'''<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+        vector = f'''<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
 <path android:fillColor="{bg}" android:pathData="M0,0h108v108h-108z"/>
 <path android:fillColor="#48080913" android:pathData="M0,84 L108,53 V108 H0Z"/>
 <path android:fillColor="#FFFFFFFF" android:pathData="{glyph_path}"/>
