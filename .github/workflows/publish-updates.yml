@@ -1,4 +1,4 @@
-name: Publish FunkShelf updates
+name: Publish FunkShelf Beta updates
 
 on:
   workflow_run:
@@ -9,11 +9,9 @@ on:
 permissions:
   actions: read
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: funkshelf-update-publishing
+  group: funkshelf-beta-update-publishing
   cancel-in-progress: false
 
 jobs:
@@ -21,12 +19,26 @@ jobs:
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout website
+      - name: Checkout current main branch
         uses: actions/checkout@v4
         with:
           ref: main
 
+      - name: Ignore an older build if a newer Beta is already published
+        id: version
+        env:
+          VERSION_CODE: ${{ github.event.workflow_run.run_number }}
+        run: |
+          CURRENT_VERSION=$(python3 -c "import json; print(int(json.load(open('docs/latest.json')).get('versionCode', 0)))")
+          if [ "$CURRENT_VERSION" -ge "$VERSION_CODE" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping stale Beta build $VERSION_CODE; current is $CURRENT_VERSION."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Download APK from successful Android build
+        if: steps.version.outputs.publish == 'true'
         uses: actions/download-artifact@v4
         with:
           name: FunkShelf-debug-apk
@@ -35,32 +47,49 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
 
       - name: Prepare APK release
+        if: steps.version.outputs.publish == 'true'
         run: cp release-files/app-debug.apk FunkShelf.apk
 
-      - name: Publish latest APK
+      - name: Publish Beta APK
+        if: steps.version.outputs.publish == 'true'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.${{ github.event.workflow_run.run_number }}
-          name: FunkShelf 1.1.${{ github.event.workflow_run.run_number }}
-          make_latest: true
+          tag_name: beta-v1.1.${{ github.event.workflow_run.run_number }}
+          name: FunkShelf Beta 1.1.${{ github.event.workflow_run.run_number }}
+          prerelease: true
+          make_latest: false
           files: FunkShelf.apk
           fail_on_unmatched_files: true
 
-      - name: Update website version information
+      - name: Update Beta version information
+        if: steps.version.outputs.publish == 'true'
         env:
           VERSION_CODE: ${{ github.event.workflow_run.run_number }}
           VERSION_NAME: 1.1.${{ github.event.workflow_run.run_number }}
+          TAG_NAME: beta-v1.1.${{ github.event.workflow_run.run_number }}
         run: |
-          printf '{\n  "app": "FunkShelf",\n  "versionName": "%s",\n  "versionCode": %s,\n  "apkUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/latest/download/FunkShelf.apk",\n  "releaseUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/latest"\n}\n' "$VERSION_NAME" "$VERSION_CODE" > docs/latest.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          version = int(os.environ["VERSION_CODE"])
+          data = {
+              "app": "FunkShelf",
+              "channel": "beta",
+              "versionName": os.environ["VERSION_NAME"],
+              "versionCode": version,
+              "apkUrl": f"https://github.com/theattackers03-ops/FunkShelf/releases/download/{os.environ['TAG_NAME']}/FunkShelf.apk",
+              "releaseUrl": f"https://github.com/theattackers03-ops/FunkShelf/releases/tag/{os.environ['TAG_NAME']}"
+          }
+          Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+          PY
 
-      - name: Commit website version information
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit Beta version information
+        if: steps.version.outputs.publish == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/latest.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update latest FunkShelf APK version"
+            git commit -m "Publish FunkShelf Beta version metadata"
             git push origin HEAD:main
           fi
