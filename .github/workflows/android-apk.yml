@@ -76,11 +76,13 @@ jobs:
           if not files:
               raise SystemExit("Android styles.xml not found; refusing to build with unknown system-bar theme")
           attrs = {
-              "android:statusBarColor": "#080411",
-              "android:navigationBarColor": "#080411",
+              "android:statusBarColor": "#05020d",
+              "android:navigationBarColor": "#05020d",
               "android:navigationBarDividerColor": "#842cff",
               "android:windowLightStatusBar": "false",
               "android:windowLightNavigationBar": "false",
+              "android:enforceNavigationBarContrast": "false",
+              "android:enforceStatusBarContrast": "false",
               "android:windowActionModeOverlay": "true",
           }
           changed = 0
