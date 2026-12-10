@@ -351,3 +351,42 @@ for number, icon_id in enumerate(icon_ids, start=1):
     shutil.copy2(source, drawable_nodpi / f"{resource}.png")
     (drawable / f"{resource}.xml").unlink(missing_ok=True)
 print("Installed all 48 supplied FunkShelf launcher PNG designs.")
+
+
+# Brand the actual Android install icon (not just the in-app icon shop previews).
+from pathlib import Path
+res = Path("android/app/src/main/res")
+brand = res / "drawable" / "fs_launcher_brand.xml"
+brand.parent.mkdir(parents=True, exist_ok=True)
+brand.write_text("""<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+<path android:fillColor="#090014" android:pathData="M0,0h108v108h-108z"/>
+<path android:fillColor="#8B00FF" android:pathData="M5,5h98v98h-98z"/>
+<path android:fillColor="#090014" android:pathData="M12,12h84v84h-84z"/>
+<path android:fillColor="#FFD52A" android:pathData="M16,39 L23,17 L39,31 L54,7 L69,31 L85,17 L92,39 L85,45 L23,45 Z"/>
+<path android:fillColor="#FFF18A" android:pathData="M23,36 L27,23 L40,36 L54,13 L68,36 L81,23 L85,36 Z"/>
+<path android:fillColor="#F000FF" android:pathData="M19,55 L19,49 L49,49 L49,59 L31,59 L31,67 L46,67 L46,77 L31,77 L31,91 L19,91 Z"/>
+<path android:fillColor="#FFFFFF" android:pathData="M88,51 L88,60 L69,60 Q65,60 65,63 Q65,66 71,67 L80,70 Q91,73 91,82 Q91,91 78,91 L58,91 L58,82 L78,82 Q81,82 81,80 Q81,78 76,77 L66,74 Q54,70 54,62 Q54,51 69,51 Z"/>
+</vector>
+""", encoding="utf-8")
+colors = res / "values" / "fs_launcher_colors.xml"
+colors.parent.mkdir(parents=True, exist_ok=True)
+colors.write_text('<resources><color name="fs_launcher_background">#090014</color></resources>', encoding="utf-8")
+legacy = res / "mipmap-anydpi"
+legacy.mkdir(parents=True, exist_ok=True)
+legacy_xml = """<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="108" android:viewportHeight="108">
+<path android:fillColor="#090014" android:pathData="M0,0h108v108h-108z"/>
+<path android:fillColor="#8B00FF" android:pathData="M5,5h98v98h-98z"/>
+<path android:fillColor="#090014" android:pathData="M12,12h84v84h-84z"/>
+<path android:fillColor="#FFD52A" android:pathData="M16,39 L23,17 L39,31 L54,7 L69,31 L85,17 L92,39 L85,45 L23,45 Z"/>
+<path android:fillColor="#F000FF" android:pathData="M19,55 L19,49 L49,49 L49,59 L31,59 L31,67 L46,67 L46,77 L31,77 L31,91 L19,91 Z"/>
+<path android:fillColor="#FFFFFF" android:pathData="M88,51 L88,60 L69,60 Q65,60 65,63 Q65,66 71,67 L80,70 Q91,73 91,82 Q91,91 78,91 L58,91 L58,82 L78,82 Q81,82 81,80 Q81,78 76,77 L66,74 Q54,70 54,62 Q54,51 69,51 Z"/>
+</vector>
+"""
+for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+    (legacy / name).write_text(legacy_xml, encoding="utf-8")
+adaptive = res / "mipmap-anydpi-v26"
+adaptive.mkdir(parents=True, exist_ok=True)
+adaptive_xml = """<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/fs_launcher_background"/><foreground android:drawable="@drawable/fs_launcher_brand"/></adaptive-icon>"""
+for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+    (adaptive / name).write_text(adaptive_xml, encoding="utf-8")
+print("Installed branded FS/crown app icon for Android installs.")
