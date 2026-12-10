@@ -54,7 +54,7 @@ jobs:
       - name: Build web assets
         env:
           VITE_SUPABASE_URL: https://ydwrsqhmervtmyiykesf.supabase.co
-          VITE_SUPABASE_PUBLISHABLE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlkd3JzcWhtZXJ2dG15aXlrZXNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2Njg4NzAsImV4cCI6MjExMjI0NDg3MH0.AP_nX102_ymrWg5J_M9S3JOrXR3PbUczK8VLLWHQCYo
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_JrELecZ8RyjQH8UEV-ZDdQ_kRtPnTbZ
         run: npm run build
 
       - name: Add Android platform
