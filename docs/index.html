@@ -26,7 +26,7 @@ footer{margin-top:23px;color:#71859b;font-size:11px;line-height:1.8}
 </svg>
 <h1>Funk<span>Shelf</span></h1>
 <p class="tag">كل موداتك المفضلة في مكان واحد.<br>حمّل أحدث إصدار من تطبيق FunkShelf للأندرويد.</p>
-<div class="pill" id="version">جارٍ التحقق من أحدث إصدار…</div>
+<div class="pill" id="version">قناة الاختبار Beta · جارٍ التحقق من أحدث إصدار…</div>
 <a class="download" id="download" href="https://github.com/theattackers03-ops/FunkShelf/releases/latest/download/FunkShelf.apk">⬇ تحميل التطبيق APK</a>
 <a class="secondary" id="release" href="https://github.com/theattackers03-ops/FunkShelf/releases/latest">عرض سجل الإصدارات والتغييرات ↗</a>
 <div class="status" id="status" aria-live="polite"></div>
@@ -34,5 +34,5 @@ footer{margin-top:23px;color:#71859b;font-size:11px;line-height:1.8}
 <footer>FunkShelf · THE FNF MOD UNIVERSE<br>إذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.</footer>
 </main>
 <script>
-fetch('./latest.json?cache='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('no version');return r.json()}).then(d=>{document.getElementById('version').textContent='أحدث إصدار: '+d.versionName;document.getElementById('download').href=d.apkUrl;document.getElementById('release').href=d.releaseUrl;document.getElementById('status').textContent='الملف متاح للتنزيل الآن.'}).catch(()=>{document.getElementById('version').textContent='معلومات الإصدار غير متاحة مؤقتاً';document.getElementById('status').textContent='يمكنك فتح صفحة الإصدارات والمحاولة مجدداً.'});
+fetch('./latest.json?cache='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('no version');return r.json()}).then(d=>{document.getElementById('version').textContent='إصدار تجريبي Beta: '+d.versionName;document.getElementById('download').href=d.apkUrl;document.getElementById('release').href=d.releaseUrl;document.getElementById('status').textContent='ملف APK التجريبي متاح. ثبّت التحديث فوق النسخة الحالية ولا تحذفها.'}).catch(()=>{document.getElementById('version').textContent='معلومات الإصدار غير متاحة مؤقتاً';document.getElementById('status').textContent='يمكنك فتح صفحة الإصدارات والمحاولة مجدداً.'});
 </script></body></html>
