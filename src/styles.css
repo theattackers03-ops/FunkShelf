@@ -729,7 +729,7 @@ input[type="color"]{min-height:42px;padding:4px;cursor:pointer}
 
 
 /* Bottom navigation inspired by familiar social-app navigation patterns */
-.bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:9px max(12px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel,#101522) 94%,transparent);border-top:1px solid var(--line,rgba(255,255,255,.12));backdrop-filter:blur(18px)}
+.bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:9px max(12px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel,#101522) 94%,transparent);border-top:1px solid var(--line,rgba(255,255,255,.12));backdrop-filter:blur(18px)}
 .bottom-nav a,.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:46px;color:var(--muted,#aab2c4);background:none;border:0;text-decoration:none;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .bottom-nav a:focus-visible,.bottom-nav button:focus-visible{outline:2px solid var(--accent,#38bdf8);outline-offset:2px;border-radius:10px}
 .bottom-nav a:hover,.bottom-nav button:hover{color:var(--accent,#38bdf8)}
