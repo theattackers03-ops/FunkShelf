@@ -934,3 +934,7 @@ main{width:100%;max-width:100%;overflow-x:clip}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 main>section[id]{scroll-margin-top:84px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Seven bottom navigation destinations including Discover */
+.bottom-nav{grid-template-columns:repeat(7,minmax(0,1fr))}
