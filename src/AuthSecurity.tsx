@@ -34,7 +34,7 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
   }
 
   async function verifySetup() {
-    if (!setup || !/^\\d{6}$/.test(code)) { onNotice("أدخل الرمز المكوّن من 6 أرقام."); return; }
+    if (!setup || !/^\d{6}$/.test(code)) { onNotice("أدخل الرمز المكوّن من 6 أرقام."); return; }
     setBusy(true);
     try {
       const { data: challenge, error: challengeError } = await client.auth.mfa.challenge({ factorId: setup.id });
@@ -48,7 +48,7 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
   }
 
   async function verifyLogin() {
-    if (!factorId || !/^\\d{6}$/.test(code)) { onNotice("أدخل الرمز المكوّن من 6 أرقام."); return; }
+    if (!factorId || !/^\d{6}$/.test(code)) { onNotice("أدخل الرمز المكوّن من 6 أرقام."); return; }
     setBusy(true);
     try {
       const { data: challenge, error: challengeError } = await client.auth.mfa.challenge({ factorId });
@@ -73,7 +73,7 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
     <div className="eyebrow">TWO-FACTOR AUTHENTICATION</div><h2>تحقق من هويتك</h2>
     <p>افتح تطبيق المصادقة وأدخل الرمز الحالي المكوّن من 6 أرقام لإكمال تسجيل الدخول.</p>
     {factors.length > 1 && <label>وسيلة المصادقة<select value={factorId} onChange={e => setFactorId(e.target.value)}>{factors.map(f => <option key={f.id} value={f.id}>{f.friendly_name || "Authenticator"}</option>)}</select></label>}
-    <label>رمز التحقق<input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e => setCode(e.target.value.replace(/\\D/g, "").slice(0, 6))} placeholder="000000" /></label>
+    <label>رمز التحقق<input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" /></label>
     <button className="primary-btn full" disabled={busy || code.length !== 6} onClick={verifyLogin}>{busy ? "جارٍ التحقق..." : "تأكيد الرمز"}</button>
   </div>;
 
@@ -85,7 +85,7 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
       <img alt="رمز QR لإعداد المصادقة الثنائية" style={{display:"block",width:190,maxWidth:"100%",margin:"12px auto",background:"#fff",padding:10,borderRadius:12}} src={setup.totp.qr_code} />
       <label>أو أدخل المفتاح يدوياً<input readOnly value={setup.totp.secret} onFocus={e=>e.currentTarget.select()} /></label>
       <b>2. أدخل الرمز الظاهر في التطبيق</b>
-      <label>رمز من 6 أرقام<input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e=>setCode(e.target.value.replace(/\\D/g,"").slice(0,6))} placeholder="000000" /></label>
+      <label>رمز من 6 أرقام<input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="000000" /></label>
       <button className="primary-btn full" disabled={busy || code.length!==6} onClick={verifySetup}>تفعيل المصادقة الثنائية</button>
       <button className="secondary-btn full" onClick={()=>setSetup(null)}>إلغاء الإعداد</button>
     </div> : <>
