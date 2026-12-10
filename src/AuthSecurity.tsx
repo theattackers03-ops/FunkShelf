@@ -61,7 +61,7 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
   }
 
   async function removeFactor(id: string) {
-    if (factors.length <= 1 && mode === "settings") { onNotice("أضف وسيلة مصادقة احتياطية قبل إزالة الوسيلة الوحيدة."); return; }
+    if (!window.confirm(factors.length <= 1 ? "هل تريد تعطيل المصادقة الثنائية لهذا الحساب؟" : "هل تريد إزالة وسيلة المصادقة هذه؟")) return;
     setBusy(true);
     const { error } = await client.auth.mfa.unenroll({ factorId: id });
     setBusy(false);
@@ -90,7 +90,7 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
       <button className="secondary-btn full" onClick={()=>setSetup(null)}>إلغاء الإعداد</button>
     </div> : <>
       <div className="account-list"><b>وسائل المصادقة المفعّلة</b>
-        {factors.map(f=><div key={f.id}><b>{f.friendly_name || "Authenticator"}</b><small>تطبيق مصادقة · TOTP</small><button className="text-btn" disabled={busy || factors.length<=1} onClick={()=>removeFactor(f.id)}>إزالة</button></div>)}
+        {factors.map(f=><div key={f.id}><b>{f.friendly_name || "Authenticator"}</b><small>تطبيق مصادقة · TOTP</small><button className="text-btn" disabled={busy} onClick={()=>removeFactor(f.id)}>{factors.length===1?"تعطيل المصادقة الثنائية":"إزالة"}</button></div>)}
         {factors.length===0&&<small>المصادقة الثنائية غير مفعّلة حالياً.</small>}
       </div>
       <button className="primary-btn full" disabled={busy} onClick={beginSetup}>إضافة تطبيق مصادقة</button>
