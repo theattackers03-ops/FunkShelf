@@ -20,8 +20,8 @@ A mobile-first Friday Night Funkin' mod library built with React, Vite, Capacito
 ## Full product roadmap
 See [`docs/product-roadmap.md`](docs/product-roadmap.md) for all agreed features and their implementation status.
 
-## Android build
-Run the GitHub Actions workflow **Build FunkShelf Android APK** from the Actions tab, or push a change to the configured paths. The workflow builds `android/app/build/outputs/apk/debug/app-debug.apk` and uploads it as an artifact. This is a debug build, not a signed public release.
+## Android Beta updates
+Run the GitHub Actions workflow **Build FunkShelf Android APK** from the Actions tab, or push a change to the configured paths. Each successful Android build is published as a **Beta prerelease** and listed in `docs/latest.json`. The app checks that file and opens the direct APK download when the user chooses to update. Android may ask the user to allow installation from the browser and confirm the update. Do not uninstall the existing app: the Beta workflow reuses a stable debug signing key from the GitHub Actions cache, and the package ID remains `com.funkshelf.app`. Keep the cache active and preserve the signing-key backup artifacts; a lost or changed signing key prevents in-place updates.
 
 ## Development
 ```bash
