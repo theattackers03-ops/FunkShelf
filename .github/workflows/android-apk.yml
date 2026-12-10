@@ -2,10 +2,6 @@ name: Build FunkShelf Android APK
 
 on:
   workflow_dispatch:
-
-concurrency:
-  group: funkshelf-android-${{ github.ref }}
-  cancel-in-progress: true
   push:
     branches: [main]
     paths:
@@ -19,6 +15,9 @@ concurrency:
       - ".github/workflows/publish-updates.yml"
       - ".github/workflows/build.yml"
 
+concurrency:
+  group: funkshelf-android-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build-android:
     runs-on: ubuntu-latest
