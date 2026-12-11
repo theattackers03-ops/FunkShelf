@@ -88,7 +88,7 @@ export default function AuthSecurity({ client, mode, language="ar", onComplete, 
     await client.auth.refreshSession(); await refreshFactors(); onNotice("تمت إزالة وسيلة المصادقة.");
   }
 
-  if (mode === "challenge") return <div className="auth-security-panel" dir="rtl">
+  if (mode === "challenge") return <div className="auth-security-panel" dir={language==="ar"?"rtl":"ltr"}>
     <div className="eyebrow">TWO-FACTOR AUTHENTICATION</div><h2>تحقق من هويتك</h2>
     <p>افتح تطبيق المصادقة وأدخل الرمز الحالي المكوّن من 6 أرقام لإكمال تسجيل الدخول.</p>
     {factors.length > 1 && <label>{tx("وسيلة المصادقة","Authenticator")}<select value={factorId} onChange={e => setFactorId(e.target.value)}>{factors.map(f => <option key={f.id} value={f.id}>{f.friendly_name || "Authenticator"}</option>)}</select></label>}
@@ -97,23 +97,23 @@ export default function AuthSecurity({ client, mode, language="ar", onComplete, 
   </div>;
 
   return <div className="auth-security-panel" dir="rtl">
-    <div className="eyebrow">ACCOUNT SECURITY</div><h2>المصادقة الثنائية</h2>
-    <p>استخدم تطبيقاً مثل Google Authenticator أو Microsoft Authenticator لإنشاء رمز متغير من 6 أرقام.</p>
+    <div className="eyebrow">ACCOUNT SECURITY</div><h2>{tx("المصادقة الثنائية","Two-factor authentication")}</h2>
+    <p>{tx("استخدم تطبيقاً مثل Google Authenticator أو Microsoft Authenticator لإنشاء رمز متغير من 6 أرقام.","Use an app such as Google Authenticator or Microsoft Authenticator to generate a rotating 6-digit code.")}</p>
     {setup ? <div className="account-list">
       <b>{tx("1. أضف FunkShelf إلى تطبيق المصادقة","1. Add FunkShelf to your authenticator app")}</b>
-      <img alt="رمز QR لإعداد المصادقة الثنائية" style={{display:"block",width:190,maxWidth:"100%",margin:"12px auto",background:"#fff",padding:10,borderRadius:12}} src={setup.totp.qr_code} />
+      <img alt={tx("رمز QR لإعداد المصادقة الثنائية","QR code for two-factor authentication setup")} style={{display:"block",width:190,maxWidth:"100%",margin:"12px auto",background:"#fff",padding:10,borderRadius:12}} src={setup.totp.qr_code} />
       <label>{tx("أو أدخل المفتاح يدوياً","Or enter the key manually")}<input readOnly value={setup.totp.secret} onFocus={e=>e.currentTarget.select()} /></label>
       <b>{tx("2. أدخل الرمز الظاهر في التطبيق","2. Enter the code shown in the app")}</b>
-      <label>رمز من 6 أرقام<input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="000000" /></label>
+      <label>{tx("رمز من 6 أرقام","6-digit code")}<input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="000000" /></label>
       <button className="primary-btn full" disabled={busy || code.length!==6} onClick={verifySetup}>{tx("تفعيل المصادقة الثنائية","Enable two-factor authentication")}</button>
       <button className="secondary-btn full" disabled={busy} onClick={cancelSetup}>{tx("إلغاء الإعداد","Cancel setup")}</button>
     </div> : <>
       <div className="account-list"><b>{tx("وسائل المصادقة المفعّلة","Enabled authenticators")}</b>
-        {factors.map(f=><div key={f.id}><b>{f.friendly_name || "Authenticator"}</b><small>تطبيق مصادقة · TOTP</small><button className="text-btn" disabled={busy} onClick={()=>removeFactor(f.id)}>{factors.length===1?"تعطيل المصادقة الثنائية":"إزالة"}</button></div>)}
-        {factors.length===0&&<small>المصادقة الثنائية غير مفعّلة حالياً.</small>}
+        {factors.map(f=><div key={f.id}><b>{f.friendly_name || "Authenticator"}</b><small>{tx("تطبيق مصادقة · TOTP","Authenticator app · TOTP")}</small><button className="text-btn" disabled={busy} onClick={()=>removeFactor(f.id)}>{factors.length===1?tx("تعطيل المصادقة الثنائية","Disable two-factor authentication"):tx("إزالة","Remove")}</button></div>)}
+        {factors.length===0&&<small>{tx("المصادقة الثنائية غير مفعّلة حالياً.","Two-factor authentication is currently disabled.")}</small>}
       </div>
       <button className="primary-btn full" disabled={busy} onClick={beginSetup}>{tx("إضافة تطبيق مصادقة","Add authenticator app")}</button>
-      {factors.length>0&&<p className="launcher-note">للاحتياط عند فقدان الهاتف، أضف تطبيق مصادقة ثانياً على جهاز آخر واحفظه في مكان آمن.</p>}
+      {factors.length>0&&<p className="launcher-note">{tx("للاحتياط عند فقدان الهاتف، أضف تطبيق مصادقة ثانياً على جهاز آخر واحفظه في مكان آمن.","For backup in case you lose your phone, add a second authenticator on another device and keep it safe.")}</p>}
     </>}
   </div>;
 }
