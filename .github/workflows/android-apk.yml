@@ -51,6 +51,20 @@ jobs:
           path: ~/.android/debug.keystore
           key: funkshelf-debug-keystore-v1
 
+      - name: Restore permanent Android signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > ~/.android/debug.keystore
+          elif [ ! -s ~/.android/debug.keystore ]; then
+            echo "Missing ANDROID_KEYSTORE_BASE64 secret and cached signing key."
+            exit 1
+          fi
+          keytool -list -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey >/dev/null
+          echo "Stable FunkShelf Android signing key verified."
+
       - name: Install dependencies
         run: npm install
 
