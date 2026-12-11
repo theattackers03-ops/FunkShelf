@@ -65,6 +65,20 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
     finally { setBusy(false); }
   }
 
+  async function cancelSetup() {
+    if (!setup?.id) { setSetup(null); setCode(""); return; }
+    setBusy(true);
+    try {
+      const { error } = await client.auth.mfa.unenroll({ factorId: setup.id });
+      if (error) throw error;
+      setSetup(null); setCode("");
+      await refreshFactors();
+      onNotice("تم إلغاء إعداد المصادقة الثنائية.");
+    } catch (error) {
+      onNotice("تعذر إلغاء إعداد المصادقة: " + (error instanceof Error ? error.message : "خطأ"));
+    } finally { setBusy(false); }
+  }
+
   async function removeFactor(id: string) {
     if (!window.confirm(factors.length <= 1 ? "هل تريد تعطيل المصادقة الثنائية لهذا الحساب؟" : "هل تريد إزالة وسيلة المصادقة هذه؟")) return;
     setBusy(true);
@@ -92,7 +106,7 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
       <b>2. أدخل الرمز الظاهر في التطبيق</b>
       <label>رمز من 6 أرقام<input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="000000" /></label>
       <button className="primary-btn full" disabled={busy || code.length!==6} onClick={verifySetup}>تفعيل المصادقة الثنائية</button>
-      <button className="secondary-btn full" onClick={()=>setSetup(null)}>إلغاء الإعداد</button>
+      <button className="secondary-btn full" disabled={busy} onClick={cancelSetup}>إلغاء الإعداد</button>
     </div> : <>
       <div className="account-list"><b>وسائل المصادقة المفعّلة</b>
         {factors.map(f=><div key={f.id}><b>{f.friendly_name || "Authenticator"}</b><small>تطبيق مصادقة · TOTP</small><button className="text-btn" disabled={busy} onClick={()=>removeFactor(f.id)}>{factors.length===1?"تعطيل المصادقة الثنائية":"إزالة"}</button></div>)}
