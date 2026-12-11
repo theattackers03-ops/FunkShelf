@@ -1,8 +1,8 @@
 {
   "app": "FunkShelf",
   "channel": "beta",
-  "versionName": "1.1.206",
-  "versionCode": 206,
-  "apkUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/download/beta-v1.1.206/FunkShelf.apk",
-  "releaseUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/tag/beta-v1.1.206"
+  "versionName": "1.1.219",
+  "versionCode": 219,
+  "apkUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/download/beta-v1.1.219/FunkShelf.apk",
+  "releaseUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/tag/beta-v1.1.219"
 }
