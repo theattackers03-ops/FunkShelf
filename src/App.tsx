@@ -41,7 +41,7 @@ export default function App(){
    if(showMessage){setUpdateAvailable(false);setNotice("لديك أحدث إصدار من FunkShelf.");}return false;
   }catch(error){if(showMessage)setNotice("تعذر التحقق الآن. يمكنك فتح صفحة التحديث والمحاولة لاحقاً.");return false;}
  }
- async function checkAppUpdate(){try{const response=await fetch(UPDATE_INFO_URL,{cache:"no-store"});if(!response.ok)throw new Error("Update info unavailable");const latest=await response.json();if(!latest.apkUrl||!/^https:\/\//.test(latest.apkUrl))throw new Error("Invalid APK URL");if(Capacitor.isNativePlatform()){setNotice("سيُفتح تنزيل تحديث FunkShelf Beta. بعد اكتمال التنزيل اضغط على الملف واختر تحديث، ولا تحذف التطبيق.");await Browser.open({url:latest.apkUrl});}else{window.open(latest.apkUrl,"_blank","noopener,noreferrer");}}catch{setNotice("تعذر فتح تنزيل التحديث الآن. حاول مرة أخرى لاحقاً.");}}
+  async function checkAppUpdate(){try{const response=await fetch(UPDATE_INFO_URL,{cache:"no-store"});if(!response.ok)throw new Error("Update info unavailable");const latest=await response.json();const installed=Capacitor.isNativePlatform()?Number((await CapacitorApp.getInfo()).build??CURRENT_APP_VERSION_CODE):CURRENT_APP_VERSION_CODE;if(Number(latest.versionCode)<=installed){setUpdateAvailable(false);setNotice(tx("لديك أحدث إصدار من FunkShelf.","You already have the latest version of FunkShelf."));return;}if(!latest.apkUrl||!/^https:\/\//.test(latest.apkUrl))throw new Error("Invalid APK URL");setUpdateAvailable(true);setNotice(tx("يوجد تحديث جديد! ستُفتح صفحة التحديثات لتحميل النسخة الجديدة.","A new update is available! Opening the update page."));if(Capacitor.isNativePlatform())await Browser.open({url:UPDATE_PAGE_URL});else window.open(UPDATE_PAGE_URL,"_blank","noopener,noreferrer");}catch{setNotice(tx("تعذر التحقق من التحديث. سنفتح صفحة التحديثات لتجربة التحميل مباشرة.","Could not check for updates. Opening the update page so you can try the download directly."));if(Capacitor.isNativePlatform())await Browser.open({url:UPDATE_PAGE_URL}).catch(()=>{});else window.open(UPDATE_PAGE_URL,"_blank","noopener,noreferrer");}}
  useEffect(()=>{if(!supabase)return;
   let deepLinkListener:Promise<{remove:()=>void}>|null=null;
   const finishOAuth=async(url:string)=>{
@@ -85,7 +85,7 @@ export default function App(){
    supabase.from("launcher_icon_submissions").select("*").eq("status","pending").order("created_at",{ascending:false}).limit(50)
   ]);
   const failed=results.find((result:any)=>result.error);
-  if(failed){setNotice("تعذر تحميل لوحة الإدارة: "+failed.error.message);return false;}
+  if(failed){setNotice("تعذر تحميل لوحة الإدارة: "+failed.error?.message??"خطأ غير معروف");return false;}
   if(results[0].data)setAdminSubmissions(results[0].data);
   if(results[1].data)setAdminFeedback(results[1].data);
   if(results[2].data)setAdminTikTok(results[2].data);
