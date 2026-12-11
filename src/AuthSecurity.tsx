@@ -12,7 +12,7 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
   async function refreshFactors() {
     const { data, error } = await client.auth.mfa.listFactors();
     if (error) { onNotice("تعذر تحميل المصادقة الثنائية: " + error.message); return; }
-    const verified = data.totp.filter((factor: any) => factor.status === "verified");
+    const verified = (data?.totp ?? []).filter((factor: any) => factor.status === "verified");
     setFactors(verified);
     if (!factorId && verified[0]) setFactorId(verified[0].id);
   }
@@ -40,6 +40,9 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
       if (challengeError) throw challengeError;
       const { error } = await client.auth.mfa.verify({ factorId: setup.id, challengeId: challenge.id, code });
       if (error) throw error;
+      const { data: assurance, error: assuranceError } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assuranceError) throw assuranceError;
+      if (assurance.currentLevel !== "aal2") throw new Error("لم يتم تأكيد مستوى المصادقة الثاني.");
       setSetup(null); setCode(""); await refreshFactors();
       onNotice("تم تفعيل المصادقة الثنائية بنجاح.");
     } catch (error) { onNotice("لم يتم قبول الرمز: " + (error instanceof Error ? error.message : "خطأ")); }
@@ -54,6 +57,9 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
       if (challengeError) throw challengeError;
       const { error } = await client.auth.mfa.verify({ factorId, challengeId: challenge.id, code });
       if (error) throw error;
+      const { data: assurance, error: assuranceError } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assuranceError) throw assuranceError;
+      if (assurance.currentLevel !== "aal2") throw new Error("لم يكتمل التحقق بالمستوى الثاني.");
       onNotice("تم التحقق من هويتك بنجاح."); onComplete();
     } catch (error) { onNotice("رمز التحقق غير صحيح أو انتهت صلاحيته: " + (error instanceof Error ? error.message : "خطأ")); }
     finally { setBusy(false); }
