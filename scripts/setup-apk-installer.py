@@ -69,15 +69,26 @@ public class ApkInstallerPlugin extends Plugin {{
 """)
 
 if "ApkInstallerPlugin.class" not in source:
-    if "import com.getcapacitor.BridgeActivity;" not in source:
-        source = source.replace("package " + package + ";", "package " + package + ";\n\nimport com.getcapacitor.BridgeActivity;")
-    if "import android.os.Bundle;" not in source:
-        source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;")
-    source = re.sub(
-        r"public class MainActivity extends BridgeActivity\s*\{",
-        "public class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(Bundle savedInstanceState) {\n        registerPlugin(ApkInstallerPlugin.class);\n        super.onCreate(savedInstanceState);\n    }",
-        source, count=1
-    )
+    if "registerPlugin(WifiSettingsPlugin.class);" in source:
+        source = source.replace(
+            "registerPlugin(WifiSettingsPlugin.class);",
+            "registerPlugin(WifiSettingsPlugin.class);\n        registerPlugin(ApkInstallerPlugin.class);"
+        )
+    elif "public void onCreate(Bundle savedInstanceState)" in source:
+        source = source.replace(
+            "public void onCreate(Bundle savedInstanceState) {",
+            "public void onCreate(Bundle savedInstanceState) {\n        registerPlugin(ApkInstallerPlugin.class);"
+        )
+    else:
+        if "import com.getcapacitor.BridgeActivity;" not in source:
+            source = source.replace("package " + package + ";", "package " + package + ";\n\nimport com.getcapacitor.BridgeActivity;")
+        if "import android.os.Bundle;" not in source:
+            source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;")
+        source = re.sub(
+            r"public class MainActivity extends BridgeActivity\\s*\\{",
+            "public class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(Bundle savedInstanceState) {\n        registerPlugin(ApkInstallerPlugin.class);\n        super.onCreate(savedInstanceState);\n    }",
+            source, count=1
+        )
     if "ApkInstallerPlugin.class" not in source:
         raise SystemExit("Could not register ApkInstallerPlugin")
     activity.write_text(source)
