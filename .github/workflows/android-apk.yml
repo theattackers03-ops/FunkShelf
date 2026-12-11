@@ -90,18 +90,21 @@ jobs:
           files = list(root.glob("values*/styles.xml"))
           if not files:
               raise SystemExit("Android styles.xml not found; refusing to build with unknown system-bar theme")
-          attrs = {
-              "android:statusBarColor": "#05020d",
-              "android:navigationBarColor": "#05020d",
-              "android:navigationBarDividerColor": "#842cff",
-              "android:windowLightStatusBar": "false",
-              "android:windowLightNavigationBar": "false",
-              "android:enforceNavigationBarContrast": "false",
-              "android:enforceStatusBarContrast": "false",
-              "android:windowActionModeOverlay": "true",
-          }
           changed = 0
           for path in files:
+              is_night = "values-night" in path.parts
+              bar_color = "#05020d" if is_night else "#f8f1ff"
+              light_icons = "false" if is_night else "true"
+              attrs = {
+                  "android:statusBarColor": bar_color,
+                  "android:navigationBarColor": bar_color,
+                  "android:navigationBarDividerColor": "#842cff",
+                  "android:windowLightStatusBar": light_icons,
+                  "android:windowLightNavigationBar": light_icons,
+                  "android:enforceNavigationBarContrast": "false",
+                  "android:enforceStatusBarContrast": "false",
+                  "android:windowActionModeOverlay": "true",
+              }
               source = path.read_text()
               def update(match):
                   nonlocal_dummy = None
