@@ -48,9 +48,11 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
 
-      - name: Prepare APK release
+      - name: Prepare APK release and website asset
         if: steps.version.outputs.publish == 'true'
-        run: cp release-files/app-debug.apk FunkShelf.apk
+        run: |
+          cp release-files/app-debug.apk FunkShelf.apk
+          cp release-files/app-debug.apk docs/FunkShelf.apk
 
       - name: Publish Beta APK
         if: steps.version.outputs.publish == 'true'
@@ -79,7 +81,7 @@ jobs:
               "channel": "beta",
               "versionName": os.environ["VERSION_NAME"],
               "versionCode": version,
-              "apkUrl": f"https://github.com/theattackers03-ops/FunkShelf/releases/download/{os.environ['TAG_NAME']}/FunkShelf.apk",
+              "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk",
               "releaseUrl": f"https://github.com/theattackers03-ops/FunkShelf/releases/tag/{os.environ['TAG_NAME']}"
           }
           Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
