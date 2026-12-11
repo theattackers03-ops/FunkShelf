@@ -961,3 +961,9 @@ main>section[id]{scroll-margin-top:84px}
 .profile-preview .profile-avatar-frame .profile-avatar img{
   border-radius:50%;
 }
+
+
+/* Native Android status/navigation bars use the same FunkShelf violet surface. */
+:root{--fs-system-bar:#10051f;--fs-system-bar-edge:#842cff}
+:root[data-theme="light"]{--fs-system-bar:#f2eaff;--fs-system-bar-edge:#842cff}
+html{background:var(--fs-system-bar)}
