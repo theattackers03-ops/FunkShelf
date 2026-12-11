@@ -99,7 +99,7 @@ if "funkshelf_file_paths" not in xml:
     provider = """
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="\${applicationId}.fileprovider"
+            android:authorities="${applicationId}.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
