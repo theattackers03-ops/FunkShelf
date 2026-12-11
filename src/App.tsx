@@ -46,9 +46,9 @@ export default function App(){
   const finishOAuth=async(url:string)=>{
    try{const parsed=new URL(url);const hash=new URLSearchParams(parsed.hash.replace(/^#/,""));const oauthError=parsed.searchParams.get("error_description")||parsed.searchParams.get("error")||hash.get("error_description")||hash.get("error");if(oauthError){setNotice("تعذرت المصادقة عبر المنصة المختارة: "+oauthError);oauthStartLock.current=false;setOauthBusy(false);await Browser.close().catch(()=>{});return;}
     const code=parsed.searchParams.get("code");
-    if(code){if(processedOAuthCodes.current.has(code))return;processedOAuthCodes.current.add(code);const {data,error}=await supabase!.auth.exchangeCodeForSession(code);await Browser.close().catch(()=>{});if(error){oauthStartLock.current=false;setNotice("عاد التطبيق، لكن فشل إكمال المصادقة: "+error.message+" — أعد المحاولة مرة واحدة فقط.");setOauthBusy(false);return;}const sessionUser=data.session?.user??data.user??null;setUser(sessionUser);oauthStartLock.current=false;setOauthBusy(false);const recovery=passwordRecoveryPending.current||parsed.searchParams.get("type")==="recovery";setModal(recovery?"reset-password":null);setNotice(recovery?"أنشئ كلمة مرور جديدة لحسابك.":"اكتملت المصادقة بنجاح.");if(sessionUser){const identities=await supabase!.auth.getUserIdentities();if(!identities.error)setLinkedIdentities(identities.data.identities??[]);void loadEconomy(true);}return;}
+    if(code){if(processedOAuthCodes.current.has(code))return;processedOAuthCodes.current.add(code);const {data,error}=await supabase!.auth.exchangeCodeForSession(code);await Browser.close().catch(()=>{});if(error){oauthStartLock.current=false;setNotice("عاد التطبيق، لكن فشل إكمال المصادقة: "+error.message+" — أعد المحاولة مرة واحدة فقط.");setOauthBusy(false);return;}const sessionUser=data.session?.user??data.user??null;setUser(sessionUser);oauthStartLock.current=false;setOauthBusy(false);const recovery=passwordRecoveryPending.current||parsed.searchParams.get("type")==="recovery";if(recovery){setModal("reset-password");setNotice("أنشئ كلمة مرور جديدة لحسابك.");}else{const mfaSatisfied=await enforceMfaIfNeeded();if(mfaSatisfied){setModal(null);setNotice("اكتملت المصادقة بنجاح.");}}if(sessionUser){const identities=await supabase!.auth.getUserIdentities();if(!identities.error)setLinkedIdentities(identities.data.identities??[]);void loadEconomy(true);}return;}
     const access_token=hash.get("access_token"),refresh_token=hash.get("refresh_token");
-    if(access_token&&refresh_token){const {data,error}=await supabase!.auth.setSession({access_token,refresh_token});await Browser.close().catch(()=>{});if(error){setNotice("تعذر حفظ جلسة Google: "+error.message);oauthStartLock.current=false;setOauthBusy(false);return;}setUser(data.user);oauthStartLock.current=false;setOauthBusy(false);setModal(null);setNotice("اكتملت المصادقة بنجاح.");const identities=await supabase!.auth.getUserIdentities();if(!identities.error)setLinkedIdentities(identities.data.identities??[]);void loadEconomy(true);return;}
+    if(access_token&&refresh_token){const {data,error}=await supabase!.auth.setSession({access_token,refresh_token});await Browser.close().catch(()=>{});if(error){setNotice("تعذر حفظ جلسة Google: "+error.message);oauthStartLock.current=false;setOauthBusy(false);return;}setUser(data.user);oauthStartLock.current=false;setOauthBusy(false);const mfaSatisfied=await enforceMfaIfNeeded();if(mfaSatisfied){setModal(null);setNotice("اكتملت المصادقة بنجاح.");}const identities=await supabase!.auth.getUserIdentities();if(!identities.error)setLinkedIdentities(identities.data.identities??[]);void loadEconomy(true);return;}
     if(parsed.hostname==="auth"||parsed.pathname.includes("callback")){oauthStartLock.current=false;setNotice("عاد التطبيق من Google دون رمز جلسة. لم يصل رمز المصادقة إلى التطبيق؛ تحقق من رابط إعادة التوجيه في Supabase ثم أعد المحاولة.");setOauthBusy(false);}
    }catch(error){oauthStartLock.current=false;setOauthBusy(false);await Browser.close().catch(()=>{});setNotice("تعذر إكمال تسجيل الدخول: "+(error instanceof Error?error.message:"خطأ غير معروف"));}
   };
@@ -60,6 +60,8 @@ export default function App(){
  useEffect(()=>{if(!supabase)return;supabase.from("icon_catalog").select("*").eq("active",true).order("sort_order").then(({data,error})=>{if(error||!data?.length){setIconCatalog(LAUNCHER_ICON_IDS.map((id,index)=>({id,name:id.replace(/^fs-/,"").replace(/-/g," "),description:"تصميم أيقونة FunkShelf",price:5,active:true,sort_order:index+1})));console.warn("Icon catalog unavailable; showing bundled icon previews",error);return;}setIconCatalog(data);});supabase.from("cosmetic_catalog").select("*").eq("active",true).order("sort_order").then(({data})=>{if(data)setCosmeticCatalog(data);});},[]);
  async function loadEconomy(claimDaily=false){
   if(!supabase)return;
+  // Never grant daily rewards or load account data until an enrolled MFA factor is satisfied.
+  if(!(await enforceMfaIfNeeded()))return;
   if(claimDaily){const {data,error}=await supabase.rpc("claim_daily_login_reward");if(!error&&data){setTokenBalance(Number(data.balance??0));if(data.granted)setNotice("تمت إضافة مكافأة الدخول اليومية: +2 FS توكن");}}
   const [{data:wallet},{data:owned},{data:pref},{data:verification}]=await Promise.all([
    supabase.from("token_wallets").select("balance").maybeSingle(),
@@ -195,7 +197,21 @@ export default function App(){
  }
  useEffect(()=>{if(!supabase)return;supabase.from("mods").select("id,title,creator,category,description,cover_image,download_count,featured,game_version,engine,platforms,storage_path,source_url,download_url").eq("status","approved").eq("is_archived",false).order("created_at",{ascending:false}).then(({data})=>{if(data?.length)setMods(data.map((m:any)=>({id:m.id,title:m.title,creator:m.creator,category:m.category,description:m.description??"",image:m.cover_image??"",downloads:String(m.download_count??0),tag:m.featured?"FEATURED":"COMMUNITY",storagePath:m.storage_path??null,sourceUrl:m.source_url||m.download_url||null,gameVersion:m.game_version||"0.8.8"})));});},[]);
  const filtered=useMemo(()=>mods.filter(m=>(category==="All Mods"||category==="Favorites"&&favorites.includes(m.id)||category==="Featured"&&m.tag==="FEATURED"||m.category===category)&& (m.title+" "+m.creator+" "+m.description).toLowerCase().includes(query.toLowerCase())),[mods,category,query,favorites]);
- async function enforceMfaIfNeeded(){if(!supabase)return;try{const {data,error}=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();if(error)throw error;if(data.nextLevel==="aal2"&&data.currentLevel!=="aal2"){setSecurityMode("challenge");setModal("security");}}catch(error){console.warn("MFA assurance check failed",error);}}
+ async function enforceMfaIfNeeded():Promise<boolean>{
+  if(!supabase)return false;
+  try{
+   const {data,error}=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+   if(error)throw error;
+   if(data.nextLevel==="aal2"&&data.currentLevel!=="aal2"){
+    setSecurityMode("challenge");setModal("security");return false;
+   }
+   return true;
+  }catch(error){
+   console.warn("MFA assurance check failed",error);
+   setNotice("تعذر التحقق من مستوى المصادقة. أعد المحاولة قبل استخدام بيانات حسابك.");
+   return false;
+  }
+ }
  async function signInWithProvider(provider:"google"|"discord"|"facebook"){
   if(oauthStartLock.current)return;
   if(!supabase){setNotice("خدمة تسجيل الدخول غير مهيأة بعد.");return;}
