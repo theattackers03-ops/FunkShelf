@@ -55,7 +55,7 @@ export default function App(){
   };
   if(Capacitor.isNativePlatform()){deepLinkListener=CapacitorApp.addListener("appUrlOpen",({url})=>{void finishOAuth(url);});void CapacitorApp.getLaunchUrl().then(result=>{if(result?.url)void finishOAuth(result.url);}).catch(()=>{});}
   supabase.auth.getSession().then(({data})=>{const u=data.session?.user??null;setUser(u);if(u){loadEconomy(true);void enforceMfaIfNeeded();}});
-  const {data}=supabase.auth.onAuthStateChange((event,s)=>{const u=s?.user??null;setUser(u);if(event==="PASSWORD_RECOVERY"){passwordRecoveryPending.current=true;setModal("reset-password");setNotice("أنشئ كلمة مرور جديدة لحسابك.");}if(u){if(event==="SIGNED_IN")void enforceMfaIfNeeded();loadEconomy(true);}else{setTokenBalance(0);setOwnedIcons([]);}});
+  const {data}=supabase.auth.onAuthStateChange((event,s)=>{const u=s?.user??null;setUser(u);const pendingRaw=localStorage.getItem("fs-pending-identity-link");if(pendingRaw&&u&&(event==="SIGNED_IN"||event==="USER_UPDATED")){void (async()=>{try{const pending=JSON.parse(pendingRaw);const linked=await supabase!.auth.getUserIdentities();const ok=u.id===pending.userId&&!linked.error&&(linked.data.identities??[]).some((identity:any)=>identity.provider===pending.provider);localStorage.removeItem("fs-pending-identity-link");setNotice(ok?"تم ربط "+pending.provider+" بنجاح بالحساب نفسه.":"لم نتمكن من تأكيد ربط "+pending.provider+" بالحساب الأصلي. تحقق من قائمة المنصات المرتبطة.");}catch{localStorage.removeItem("fs-pending-identity-link");setNotice("تعذر التحقق من نتيجة ربط المنصة.");}})();}if(event==="PASSWORD_RECOVERY"){passwordRecoveryPending.current=true;setModal("reset-password");setNotice("أنشئ كلمة مرور جديدة لحسابك.");}if(u){if(event==="SIGNED_IN")void enforceMfaIfNeeded();loadEconomy(true);}else{setTokenBalance(0);setOwnedIcons([]);}});
   return()=>{data.subscription.unsubscribe();if(deepLinkListener)void deepLinkListener.then(x=>x.remove());};
  },[]);
  useEffect(()=>{if(!supabase)return;supabase.from("icon_catalog").select("*").eq("active",true).order("sort_order").then(({data,error})=>{if(error||!data?.length){setIconCatalog(LAUNCHER_ICON_IDS.map((id,index)=>({id,name:id.replace(/^fs-/,"").replace(/-/g," "),description:"تصميم أيقونة FunkShelf",price:5,active:true,sort_order:index+1})));console.warn("Icon catalog unavailable; showing bundled icon previews",error);return;}setIconCatalog(data);});supabase.from("cosmetic_catalog").select("*").eq("active",true).order("sort_order").then(({data})=>{if(data)setCosmeticCatalog(data);});},[]);
@@ -219,7 +219,8 @@ export default function App(){
   oauthStartLock.current=true;setOauthBusy(true);
   const providerNames={google:"Google",discord:"Discord",facebook:"Facebook"};
   const redirectTo=Capacitor.isNativePlatform()?"com.funkshelf.app://auth/callback":window.location.origin;
-  const {data,error}=await supabase.auth.signInWithOAuth({provider,options:{redirectTo,skipBrowserRedirect:Capacitor.isNativePlatform()}});
+  const oauthOptions:any={redirectTo,skipBrowserRedirect:Capacitor.isNativePlatform()};if(provider==="facebook"){oauthOptions.scopes="email,public_profile";oauthOptions.queryParams={auth_type:"rerequest"};}
+  const {data,error}=await supabase.auth.signInWithOAuth({provider,options:oauthOptions});
   if(error){
    const message=error.message||"";
    if(/provider.*not enabled|unsupported provider/i.test(message))setNotice("تسجيل الدخول عبر "+providerNames[provider]+" غير مفعّل في Supabase بعد. افتح Auth > Sign In / Providers وفعّل هذا المزوّد ثم احفظ.");
