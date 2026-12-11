@@ -78,6 +78,9 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Add native Wi-Fi settings action
+        run: python3 scripts/setup-wifi-settings.py
+
       - name: Sync Capacitor
         run: npx cap sync android
 
