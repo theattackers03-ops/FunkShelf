@@ -10,7 +10,8 @@ import { Browser } from "@capacitor/browser";
 import { FileTransfer } from "@capacitor/file-transfer";
 import { Directory, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
-const WifiSettings = registerPlugin("WifiSettings") as {openWifiSettings:()=>Promise<void>};
+type WifiSettingsPlugin = {openWifiSettings():Promise<void>};
+const WifiSettings = registerPlugin("WifiSettings") as unknown as WifiSettingsPlugin;
 
 const DEVELOPER_USER_IDS = new Set(["9788f8b5-2f8f-4985-8a46-6fa6f8a786be"]);
 const LAUNCHER_ICON_IDS = ["fs-boyfriend","fs-girlfriend","fs-green-cap","fs-red-rival","fs-helmet","fs-purple-beast","fs-skeleton","fs-cyber-dj","fs-glass","fs-neon-boyfriend","fs-pink-star","fs-green-rhythm","fs-red-beat","fs-shadow-rap","fs-cosmic-dj","fs-gold-mic","fs-atom","fs-aurora","fs-award","fs-bird","fs-book","fs-bot","fs-camera","fs-cat","fs-code","fs-crown","fs-diamond","fs-disc","fs-drum","fs-flame","fs-gamepad","fs-gem","fs-heart","fs-headphones","fs-infinity","fs-medal","fs-mic","fs-monitor","fs-moonstar","fs-music","fs-nebula","fs-orbit","fs-palette","fs-party","fs-paw","fs-piano","fs-pulse","fs-puzzle"];
