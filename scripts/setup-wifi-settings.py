@@ -16,7 +16,7 @@ plugin.write_text(f"""package {package};
 
 import android.content.Intent;
 import android.provider.Settings;
-import com.getcapacitor.CapacitorPlugin;
+import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
