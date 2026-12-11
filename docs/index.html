@@ -5,24 +5,50 @@
 <meta name="theme-color" content="#080b12"><meta name="description" content="حمّل أحدث إصدار من FunkShelf، مكتبة مودات Friday Night Funkin.">
 <title>FunkShelf — مركز التحميل</title>
 <style>
-:root{color-scheme:dark;--bg:#080b12;--panel:#101827;--line:#26364b;--blue:#42c8ff;--lime:#c9ff57;--muted:#9aabc0}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#173b59 0,transparent 48%),linear-gradient(180deg,#080b12,#0b1220);color:#f5f8ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
-main{width:min(100%,500px);text-align:center;padding:30px 24px 26px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(155deg,#152235ed,#0b111ced);box-shadow:0 28px 100px #0009}
-.mark{width:116px;height:116px;margin:0 auto 18px;filter:drop-shadow(0 12px 22px #0008)}h1{font-size:clamp(30px,8vw,42px);letter-spacing:-1px;margin:0}h1 span{color:var(--lime)}.tag{color:var(--muted);line-height:1.8;margin:10px 0 20px}
-.pill{display:inline-flex;padding:8px 14px;border:1px solid #286386;background:#0b2638;color:#9de4ff;border-radius:999px;font-size:13px;margin:0 0 18px}
-.download{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:17px;background:linear-gradient(100deg,#55d5ff,#2a9ee8);color:#03111b;text-decoration:none;font-weight:900;font-size:17px;box-shadow:0 10px 28px #168bc044}
-.secondary{display:block;color:#a9c4d9;text-decoration:none;margin:17px auto 0;font-size:13px}.status{min-height:22px;margin-top:13px;color:#b8c7d8;font-size:13px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:25px 0 0}.feature{padding:12px 5px;border:1px solid #24364a;border-radius:14px;background:#0b1420;color:#cbd8e6;font-size:12px}.feature b{display:block;color:var(--lime);font-size:18px;margin-bottom:4px}
-footer{margin-top:23px;color:#71859b;font-size:11px;line-height:1.8}
+:root{color-scheme:dark;--bg:#05020d;--panel:#0d0719;--panel2:#170b29;--line:#482078;--purple:#b52cff;--pink:#ff28c8;--muted:#b9a8cb;--cyan:#43d9ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#35105b 0,transparent 48%),radial-gradient(ellipse at 50% 100%,#19082e 0,transparent 55%),linear-gradient(180deg,#05020d,#090414);color:#fff8ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,500px);text-align:center;padding:30px 24px 26px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(155deg,#170b29f2,#0d0719f2);box-shadow:0 28px 100px #000b,0 0 55px #b52cff18}
+.mark{width:138px;height:138px;margin:0 auto 18px;display:block;filter:drop-shadow(0 0 18px #b52cff77) drop-shadow(0 12px 22px #0008)}
+h1{font-size:clamp(30px,8vw,42px);letter-spacing:-1px;margin:0}h1 span{background:linear-gradient(90deg,#b52cff,#ff28c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--muted);line-height:1.9;margin:10px 0 20px}
+.pill{display:inline-flex;padding:8px 14px;border:1px solid #7131a0;background:#241039;color:#e7c4ff;border-radius:999px;font-size:13px;margin:0 0 18px}
+.download{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:17px;background:linear-gradient(100deg,#b52cff,#ff28c8);color:#16051f;text-decoration:none;font-weight:900;font-size:17px;box-shadow:0 10px 30px #b52cff44}
+.download:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.secondary{display:block;color:#e0baff;text-decoration:none;margin:17px auto 0;font-size:13px}.secondary:hover{color:#ff75df}
+.status{min-height:22px;margin-top:13px;color:#cbb9dc;font-size:13px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:25px 0 0}
+.feature{padding:12px 5px;border:1px solid #482078;border-radius:14px;background:#10081d;color:#d9c9e8;font-size:12px}
+.feature b{display:block;color:#e05bff;font-size:18px;margin-bottom:4px}
+footer{margin-top:23px;color:#9a86ad;font-size:11px;line-height:1.8}
+@media(max-width:420px){body{padding:13px}main{padding:25px 17px 22px;border-radius:24px}.mark{width:124px;height:124px}}
 </style></head>
 <body><main>
-<svg class="mark" viewBox="0 0 128 128" role="img" aria-label="FunkShelf FS mascot">
-<defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7c978"/><stop offset=".48" stop-color="#9d6138"/><stop offset="1" stop-color="#40251f"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#46caff" stop-opacity=".08"/></linearGradient></defs>
-<rect x="5" y="5" width="118" height="118" rx="29" fill="#0b1b2b" stroke="#3abdf2" stroke-width="2"/>
-<path d="M28 43 22 20q-1-8 8-5l22 15q12-5 24 0l22-15q9-3 8 6l-6 23q8 13 4 34-5 29-40 31-35-2-40-31-4-21 4-35Z" fill="url(#metal)" stroke="#f5c77d" stroke-width="2"/>
-<circle cx="47" cy="59" r="13" fill="#161c28"/><circle cx="81" cy="59" r="13" fill="#161c28"/><circle cx="47" cy="59" r="5" fill="#65dcff"/><circle cx="81" cy="59" r="5" fill="#65dcff"/>
-<path d="M55 81q9-9 18 0l-4 9H59Z" fill="#171b25"/><path d="M45 93q19 10 38 0" fill="none" stroke="#171b25" stroke-width="4" stroke-linecap="round"/>
-<path d="M16 17 112 110" stroke="url(#glass)" stroke-width="10" opacity=".5"/>
-<rect x="39" y="97" width="50" height="20" rx="7" fill="#07111b" stroke="#c9ff57" stroke-width="1.5"/><text x="64" y="112" text-anchor="middle" font-size="15" font-weight="900" fill="#c9ff57">FS</text>
+<svg class="mark" viewBox="0 0 160 160" role="img" aria-label="FunkShelf purple headphone mascot">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2b0750"/><stop offset=".55" stop-color="#8e12d8"/><stop offset="1" stop-color="#160523"/></linearGradient>
+ <radialGradient id="flame"><stop stop-color="#ff28c8" stop-opacity=".9"/><stop offset="1" stop-color="#b52cff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="headphone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ff4ff"/><stop offset=".5" stop-color="#09b9e9"/><stop offset="1" stop-color="#3152ff"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24202f"/><stop offset="1" stop-color="#030208"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="4" y="4" width="152" height="152" rx="27" fill="#08030f" stroke="#b52cff" stroke-width="3"/>
+<rect x="10" y="10" width="140" height="140" rx="23" fill="url(#bg)"/>
+<circle cx="80" cy="80" r="67" fill="url(#flame)"/>
+<path d="M18 116Q7 92 25 77Q13 54 35 36Q33 18 54 27Q66 8 82 27Q103 7 112 29Q139 21 133 49Q154 69 137 86Q151 111 126 124Q112 147 93 130Q74 151 59 130Q34 145 31 120Z" fill="#d31cff" opacity=".46"/>
+<path d="M30 76Q20 33 60 25M130 76Q140 33 100 25" fill="none" stroke="#f45bff" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M34 86Q24 37 80 31Q136 37 126 86" fill="none" stroke="#10091e" stroke-width="15" stroke-linecap="round"/>
+<path d="M34 82Q28 40 80 34Q132 40 126 82" fill="none" stroke="url(#headphone)" stroke-width="9" stroke-linecap="round"/>
+<rect x="20" y="69" width="25" height="48" rx="12" fill="url(#headphone)" stroke="#07101d" stroke-width="4"/>
+<rect x="115" y="69" width="25" height="48" rx="12" fill="url(#headphone)" stroke="#07101d" stroke-width="4"/>
+<rect x="25" y="78" width="15" height="29" rx="7" fill="#19d9f5" stroke="#b5ffff" stroke-width="2"/>
+<rect x="120" y="78" width="15" height="29" rx="7" fill="#19d9f5" stroke="#b5ffff" stroke-width="2"/>
+<path d="M48 58Q80 39 112 58L118 93Q116 133 80 137Q44 133 42 93Z" fill="url(#face)" stroke="#2c1741" stroke-width="4"/>
+<path d="M54 91Q64 77 76 89L69 105Q60 107 54 91Z" fill="#f5eaff" filter="url(#glow)"/>
+<path d="M84 89Q98 77 108 91Q102 107 91 105Z" fill="#f5eaff" filter="url(#glow)"/>
+<path d="M74 116Q80 111 87 116L84 123H77Z" fill="#b52cff"/>
+<path d="M56 126Q80 140 104 126" fill="none" stroke="#6d238f" stroke-width="4" stroke-linecap="round"/>
+<path d="M17 48l8-12 7 13M132 42l7-10 4 14M19 130l9-5M132 128l9 5" fill="none" stroke="#ff28c8" stroke-width="3" stroke-linecap="round"/>
 </svg>
 <h1>Funk<span>Shelf</span></h1>
 <p class="tag">كل موداتك المفضلة في مكان واحد.<br>حمّل أحدث إصدار من تطبيق FunkShelf للأندرويد.</p>
