@@ -938,3 +938,26 @@ main>section[id]{scroll-margin-top:84px}
 
 /* Seven bottom navigation destinations including Discover */
 .bottom-nav{grid-template-columns:repeat(7,minmax(0,1fr))}
+
+
+/* Profile-color cosmetics are shown in their own store category. */
+.cosmetic-section-title{
+  margin:22px 0 10px;
+  padding-bottom:9px;
+  border-bottom:1px solid var(--line);
+  font-size:15px;
+  color:var(--text);
+}
+.cosmetic-section-title:first-of-type{margin-top:12px}
+.profile-preview h2{
+  max-width:100%;
+  overflow-wrap:anywhere;
+  text-align:center;
+  text-shadow:0 2px 12px #0009;
+}
+.profile-preview .profile-avatar-frame .profile-avatar{
+  border-radius:50%;
+}
+.profile-preview .profile-avatar-frame .profile-avatar img{
+  border-radius:50%;
+}
