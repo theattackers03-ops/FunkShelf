@@ -94,6 +94,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Publish FunkShelf Beta version metadata"
             git push origin HEAD:main
+          fi
 
       - name: Deploy download website to Cloudflare Pages
         if: env.CF_PAGES_DEPLOY_ENABLED == 'true'
@@ -105,4 +106,3 @@ jobs:
           directory: docs
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           branch: main
-          fi
