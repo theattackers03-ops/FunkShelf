@@ -7,6 +7,7 @@ on:
     paths:
       - "src/**"
       - "public/**"
+      - "docs/index.html"
       - "scripts/**"
       - "package.json"
       - "package-lock.json"
