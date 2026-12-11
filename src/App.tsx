@@ -212,9 +212,50 @@ export default function App(){
   if(Capacitor.isNativePlatform()&&data.url){try{await Browser.open({url:data.url});}catch(e){oauthStartLock.current=false;setOauthBusy(false);setNotice("تعذر فتح صفحة تسجيل الدخول. تحقق من اتصال الإنترنت ثم حاول مجدداً.");}}
   else if(!Capacitor.isNativePlatform()){oauthStartLock.current=false;setOauthBusy(false);}
  }
- async function linkProvider(provider:"google"|"discord"|"facebook"){if(!supabase||!user){setNotice("سجّل الدخول أولاً لربط منصة.");return;}if(oauthStartLock.current)return;oauthStartLock.current=true;setOauthBusy(true);try{const redirectTo=Capacitor.isNativePlatform()?"com.funkshelf.app://auth/callback":window.location.origin;const {data,error}=await supabase.auth.linkIdentity({provider,options:{redirectTo,skipBrowserRedirect:Capacitor.isNativePlatform()}});if(error){oauthStartLock.current=false;setOauthBusy(false);if(/manual.*link|identity.*link.*disabled/i.test(error.message))setNotice("ربط المنصات يحتاج تفعيل Manual Identity Linking في إعدادات Supabase Auth.");else if(/provider.*not enabled|unsupported provider/i.test(error.message))setNotice("مزود "+provider+" غير مفعّل في Supabase Auth بعد.");else setNotice("تعذر ربط المنصة: "+error.message);return;}if(Capacitor.isNativePlatform()&&data.url){await Browser.open({url:data.url});}else if(!Capacitor.isNativePlatform()){oauthStartLock.current=false;setOauthBusy(false);setNotice("اتبع صفحة المصادقة لإكمال ربط المنصة.");}}catch(error){oauthStartLock.current=false;setOauthBusy(false);setNotice("تعذر بدء ربط المنصة: "+(error instanceof Error?error.message:"خطأ غير معروف"));}}
- async function loadLinkedIdentities(){if(!supabase||!user)return;const {data,error}=await supabase.auth.getUserIdentities();if(error){setNotice("تعذر تحميل المنصات المرتبطة: "+error.message);return;}setLinkedIdentities(data.identities??[]);}
- async function unlinkProviderIdentity(identity:any){if(!supabase||!user)return;if(linkedIdentities.length<=1){setNotice("لا يمكن إزالة آخر وسيلة تسجيل دخول من حسابك.");return;}if(!window.confirm("هل تريد فك ربط "+identity.provider+" من حساب FunkShelf؟"))return;const {error}=await supabase.auth.unlinkIdentity(identity);if(error){setNotice("تعذر فك الربط: "+error.message);return;}await loadLinkedIdentities();setNotice("تم فك ربط المنصة مع الحفاظ على حسابك وبياناتك.");}
+ async function linkProvider(provider:"google"|"discord"|"facebook"){
+  if(!supabase||!user){setNotice("سجّل الدخول أولاً لربط منصة.");return;}
+  if(oauthStartLock.current)return;
+  oauthStartLock.current=true;setOauthBusy(true);
+  try{
+   const {data:current,error:currentError}=await supabase.auth.getUser();
+   if(currentError||!current.user||current.user.id!==user.id){throw new Error("انتهت جلسة الحساب أو تغيّرت. سجّل الدخول مجدداً قبل ربط المنصة.");}
+   const {data:existing,error:identityError}=await supabase.auth.getUserIdentities();
+   if(identityError)throw identityError;
+   const identities=existing.identities??[];setLinkedIdentities(identities);
+   if(identities.some((identity:any)=>identity.provider===provider)){
+    setNotice("منصة "+provider+" مرتبطة بهذا الحساب بالفعل.");oauthStartLock.current=false;setOauthBusy(false);return;
+   }
+   const redirectTo=Capacitor.isNativePlatform()?"com.funkshelf.app://auth/callback":window.location.origin;
+   const {data,error}=await supabase.auth.linkIdentity({provider,options:{redirectTo,skipBrowserRedirect:Capacitor.isNativePlatform()}});
+   if(error)throw error;
+   if(Capacitor.isNativePlatform()&&data.url){await Browser.open({url:data.url});}
+   else if(!Capacitor.isNativePlatform()){setNotice("أكمل الموافقة في صفحة المنصة؛ ستعود إلى FunkShelf بعد نجاح الربط.");}
+  }catch(error){
+   const message=error instanceof Error?error.message:"خطأ غير معروف";
+   if(/manual.*link|identity.*link.*disabled/i.test(message))setNotice("ربط المنصات يحتاج تفعيل Allow manual linking في إعدادات Supabase Auth.");
+   else if(/provider.*not enabled|unsupported provider/i.test(message))setNotice("مزود "+provider+" غير مفعّل في Supabase Auth بعد.");
+   else setNotice("تعذر ربط المنصة: "+message);
+   oauthStartLock.current=false;setOauthBusy(false);
+  }
+ }
+ async function loadLinkedIdentities(){
+  if(!supabase||!user)return;
+  const {data,error}=await supabase.auth.getUserIdentities();
+  if(error){setNotice("تعذر تحميل المنصات المرتبطة: "+error.message);return;}
+  setLinkedIdentities(data.identities??[]);
+ }
+ async function unlinkProviderIdentity(identity:any){
+  if(!supabase||!user)return;
+  const latest=await supabase.auth.getUserIdentities();
+  if(latest.error){setNotice("تعذر التحقق من وسائل الدخول: "+latest.error.message);return;}
+  const identities=latest.data.identities??[];setLinkedIdentities(identities);
+  if(identities.length<=1){setNotice("لا يمكن إزالة آخر وسيلة تسجيل دخول من حسابك.");return;}
+  if(!identities.some((item:any)=>item.id===identity.id)){setNotice("هذه الوسيلة لم تعد مرتبطة بالحساب. حدّث القائمة وحاول مجدداً.");return;}
+  if(!window.confirm("هل تريد فك ربط "+identity.provider+" من حساب FunkShelf؟"))return;
+  const {error}=await supabase.auth.unlinkIdentity(identity);
+  if(error){setNotice("تعذر فك الربط: "+error.message);return;}
+  await loadLinkedIdentities();setNotice("تم فك ربط المنصة مع الحفاظ على حسابك وبياناتك.");
+ }
  async function searchMembers(){if(!supabase){setNotice("خدمة المجتمع غير متاحة الآن.");return;}let req=supabase.from("user_profiles").select("user_id,display_name,bio,avatar_url,updated_at").order("updated_at",{ascending:false}).limit(60);if(memberQuery.trim())req=req.ilike("display_name","%"+memberQuery.trim().replace(/[%_]/g,"")+"%");const {data,error}=await req;if(error){setNotice("تعذر تحميل ملفات الأعضاء: "+error.message);return;}setPublicMembers((data??[]).filter((p:any)=>p.user_id!==user?.id));}
  async function openMembers(){setModal("members");await searchMembers();}
  async function signIn(e:FormEvent){e.preventDefault();if(!supabase){setNotice("Connect Supabase in deployment settings first.");return;}const {error}=await supabase.auth.signInWithPassword({email,password});setNotice(error?.message??"Welcome back!");if(!error)setModal(null);}
