@@ -7,7 +7,7 @@ if len(activities) != 1:
     raise SystemExit(f"Expected exactly one MainActivity.java, found {len(activities)}")
 activity = activities[0]
 source = activity.read_text()
-match = re.search(r"^package\\s+([\\w.]+);", source, re.M)
+match = re.search(r"^package\s+([\w.]+);", source, re.M)
 if not match:
     raise SystemExit("Could not determine MainActivity package")
 package = match.group(1)
@@ -39,12 +39,12 @@ public class WifiSettingsPlugin extends Plugin {{
 """)
 if "WifiSettingsPlugin.class" not in source:
     if "import com.getcapacitor.BridgeActivity;" not in source:
-        source = source.replace("package " + package + ";", "package " + package + ";\\n\\nimport com.getcapacitor.BridgeActivity;")
+        source = source.replace("package " + package + ";", "package " + package + ";\n\nimport com.getcapacitor.BridgeActivity;")
     if "import android.os.Bundle;" not in source:
-        source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\\nimport android.os.Bundle;")
+        source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;")
     source = re.sub(
-        r"public class MainActivity extends BridgeActivity\\s*\\{",
-        "public class MainActivity extends BridgeActivity {\\n    @Override\\n    public void onCreate(Bundle savedInstanceState) {\\n        registerPlugin(WifiSettingsPlugin.class);\\n        super.onCreate(savedInstanceState);\\n    }",
+        r"public class MainActivity extends BridgeActivity\s*\{",
+        "public class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(Bundle savedInstanceState) {\n        registerPlugin(WifiSettingsPlugin.class);\n        super.onCreate(savedInstanceState);\n    }",
         source,
         count=1
     )
