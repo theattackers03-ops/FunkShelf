@@ -85,7 +85,7 @@ export default function App(){
    supabase.from("launcher_icon_submissions").select("*").eq("status","pending").order("created_at",{ascending:false}).limit(50)
   ]);
   const failed=results.find((result:any)=>result.error);
-  if(failed){setNotice("تعذر تحميل لوحة الإدارة: "+failed.error?.message??"خطأ غير معروف");return false;}
+  if(failed){setNotice("تعذر تحميل لوحة الإدارة: "+(failed.error?.message??"خطأ غير معروف"));return false;}
   if(results[0].data)setAdminSubmissions(results[0].data);
   if(results[1].data)setAdminFeedback(results[1].data);
   if(results[2].data)setAdminTikTok(results[2].data);
