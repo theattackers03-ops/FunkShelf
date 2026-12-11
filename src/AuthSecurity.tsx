@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
-type Props = { client: any; mode: "settings" | "challenge"; onComplete: () => void; onNotice: (message: string) => void };
+type Props = { client: any; mode: "settings" | "challenge"; language?: "ar" | "en"; onComplete: () => void; onNotice: (message: string) => void };
 
-export default function AuthSecurity({ client, mode, onComplete, onNotice }: Props) {
+export default function AuthSecurity({ client, mode, language="ar", onComplete, onNotice }: Props) { const tx=(ar:string,en:string)=>language==="ar"?ar:en;
   const [factors, setFactors] = useState<any[]>([]);
   const [factorId, setFactorId] = useState("");
   const [code, setCode] = useState("");
@@ -91,28 +91,28 @@ export default function AuthSecurity({ client, mode, onComplete, onNotice }: Pro
   if (mode === "challenge") return <div className="auth-security-panel" dir="rtl">
     <div className="eyebrow">TWO-FACTOR AUTHENTICATION</div><h2>تحقق من هويتك</h2>
     <p>افتح تطبيق المصادقة وأدخل الرمز الحالي المكوّن من 6 أرقام لإكمال تسجيل الدخول.</p>
-    {factors.length > 1 && <label>وسيلة المصادقة<select value={factorId} onChange={e => setFactorId(e.target.value)}>{factors.map(f => <option key={f.id} value={f.id}>{f.friendly_name || "Authenticator"}</option>)}</select></label>}
-    <label>رمز التحقق<input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" /></label>
-    <button className="primary-btn full" disabled={busy || code.length !== 6} onClick={verifyLogin}>{busy ? "جارٍ التحقق..." : "تأكيد الرمز"}</button>
+    {factors.length > 1 && <label>{tx("وسيلة المصادقة","Authenticator")}<select value={factorId} onChange={e => setFactorId(e.target.value)}>{factors.map(f => <option key={f.id} value={f.id}>{f.friendly_name || "Authenticator"}</option>)}</select></label>}
+    <label>{tx("رمز التحقق","Verification code")}<input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" /></label>
+    <button className="primary-btn full" disabled={busy || code.length !== 6} onClick={verifyLogin}>{busy ? tx("جارٍ التحقق...","Verifying...") : tx("تأكيد الرمز","Verify code")}</button>
   </div>;
 
   return <div className="auth-security-panel" dir="rtl">
     <div className="eyebrow">ACCOUNT SECURITY</div><h2>المصادقة الثنائية</h2>
     <p>استخدم تطبيقاً مثل Google Authenticator أو Microsoft Authenticator لإنشاء رمز متغير من 6 أرقام.</p>
     {setup ? <div className="account-list">
-      <b>1. أضف FunkShelf إلى تطبيق المصادقة</b>
+      <b>{tx("1. أضف FunkShelf إلى تطبيق المصادقة","1. Add FunkShelf to your authenticator app")}</b>
       <img alt="رمز QR لإعداد المصادقة الثنائية" style={{display:"block",width:190,maxWidth:"100%",margin:"12px auto",background:"#fff",padding:10,borderRadius:12}} src={setup.totp.qr_code} />
-      <label>أو أدخل المفتاح يدوياً<input readOnly value={setup.totp.secret} onFocus={e=>e.currentTarget.select()} /></label>
-      <b>2. أدخل الرمز الظاهر في التطبيق</b>
+      <label>{tx("أو أدخل المفتاح يدوياً","Or enter the key manually")}<input readOnly value={setup.totp.secret} onFocus={e=>e.currentTarget.select()} /></label>
+      <b>{tx("2. أدخل الرمز الظاهر في التطبيق","2. Enter the code shown in the app")}</b>
       <label>رمز من 6 أرقام<input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="000000" /></label>
-      <button className="primary-btn full" disabled={busy || code.length!==6} onClick={verifySetup}>تفعيل المصادقة الثنائية</button>
-      <button className="secondary-btn full" disabled={busy} onClick={cancelSetup}>إلغاء الإعداد</button>
+      <button className="primary-btn full" disabled={busy || code.length!==6} onClick={verifySetup}>{tx("تفعيل المصادقة الثنائية","Enable two-factor authentication")}</button>
+      <button className="secondary-btn full" disabled={busy} onClick={cancelSetup}>{tx("إلغاء الإعداد","Cancel setup")}</button>
     </div> : <>
-      <div className="account-list"><b>وسائل المصادقة المفعّلة</b>
+      <div className="account-list"><b>{tx("وسائل المصادقة المفعّلة","Enabled authenticators")}</b>
         {factors.map(f=><div key={f.id}><b>{f.friendly_name || "Authenticator"}</b><small>تطبيق مصادقة · TOTP</small><button className="text-btn" disabled={busy} onClick={()=>removeFactor(f.id)}>{factors.length===1?"تعطيل المصادقة الثنائية":"إزالة"}</button></div>)}
         {factors.length===0&&<small>المصادقة الثنائية غير مفعّلة حالياً.</small>}
       </div>
-      <button className="primary-btn full" disabled={busy} onClick={beginSetup}>إضافة تطبيق مصادقة</button>
+      <button className="primary-btn full" disabled={busy} onClick={beginSetup}>{tx("إضافة تطبيق مصادقة","Add authenticator app")}</button>
       {factors.length>0&&<p className="launcher-note">للاحتياط عند فقدان الهاتف، أضف تطبيق مصادقة ثانياً على جهاز آخر واحفظه في مكان آمن.</p>}
     </>}
   </div>;
