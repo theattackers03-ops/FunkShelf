@@ -108,10 +108,19 @@ jobs:
             echo "::warning::SUPABASE_SERVICE_ROLE_KEY is not configured; app update push was skipped."
             exit 0
           fi
+          payload=$(python3 - <<'PY'
+          import json, os
+          print(json.dumps({
+              "kind": "app_updates",
+              "title": "FunkShelf update",
+              "body": f"Version {os.environ['VERSION_NAME']} is ready to install."
+          }))
+          PY
+          )
           if ! response=$(curl -fsS -X POST "https://ydwrsqhmervtmyiykesf.supabase.co/functions/v1/send-push-notification" \
             -H "Content-Type: application/json" \
             -H "x-funkshelf-internal-key: $SUPABASE_SERVICE_ROLE_KEY" \
-            --data "{\\"kind\\":\\"app_updates\\",\\"title\\":\\"FunkShelf update\\",\\"body\\":\\"Version $VERSION_NAME is ready to install.\\"}"); then
+            --data "$payload"); then
             echo "::warning::App update push could not be sent. Check the Supabase function secrets."
           else
             echo "$response"
