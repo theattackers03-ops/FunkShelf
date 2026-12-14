@@ -1112,3 +1112,13 @@ html{background:var(--fs-system-bar)!important}
 @keyframes token-fly-to-balance{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}12%{opacity:1}72%{opacity:1;transform:translate(calc(50vw - 58px),calc(-50vh + 38px)) scale(.42)}100%{opacity:0;transform:translate(calc(50vw - 58px),calc(-50vh + 38px)) scale(.12)}}
 .token-pill-pop{animation:token-pill-pop .42s ease-out}
 @keyframes token-pill-pop{0%{transform:scale(1)}45%{transform:scale(1.2);filter:drop-shadow(0 0 12px #35d9ff)}100%{transform:scale(1)}}
+
+
+/* Exclusive Astral Sovereign Mythic profile frame */
+.profile-avatar-frame.frame-astral-sovereign{background:conic-gradient(from 20deg,#fff1a8,#75e4ff,#102e62,#f7c85c,#f4fbff,#14335b,#fff1a8)!important;box-shadow:0 0 0 3px #f7e4a5,0 0 18px #64dcff,0 0 34px #d8a83f,0 0 54px #3ca7e8!important;animation:astral-sovereign-pulse 3.2s ease-in-out infinite}
+.profile-avatar-frame.frame-astral-sovereign:before{inset:-5px!important;border:2px solid #fff0b8!important;border-radius:inherit;box-shadow:inset 0 0 12px #72dcff,0 0 12px #f4d47b;animation:profile-ring-turn 10s linear infinite}
+.profile-avatar-frame.frame-astral-sovereign .profile-avatar{border:3px solid #f8e7b2!important;box-shadow:0 0 0 2px #153d68,0 0 18px #5ddfff!important}
+.profile-avatar-frame.frame-astral-sovereign~.avatar-spark{color:#fff0a6!important;text-shadow:0 0 10px #54dfff,0 0 16px #dcae45!important}
+@keyframes astral-sovereign-pulse{0%,100%{filter:drop-shadow(0 0 5px #5bdcff)}50%{filter:drop-shadow(0 0 13px #f4d47b)}}
+.profile-banner-upload{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.profile-banner-upload small{color:var(--muted);font-size:11px;line-height:1.6}
