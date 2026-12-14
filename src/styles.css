@@ -1242,3 +1242,19 @@ button:after,.primary-btn:after,.secondary-btn:after,.icon-btn:after,.profile-bt
 .bottom-nav.glass-following .bottom-nav-glass{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .bottom-nav .bottom-nav-item{z-index:1}
 @media(prefers-reduced-motion:reduce){.bottom-nav-glass{transition:none!important}}
+
+
+/* Final token wallet palette: always follow the selected app theme in light and dark mode. */
+.token-pill{
+  border-color:color-mix(in srgb,var(--lime) 70%,var(--pink))!important;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--lime) 24%,var(--panel)),color-mix(in srgb,var(--pink) 16%,var(--bg)))!important;
+  box-shadow:inset 0 1px 0 #ffffff35,0 3px 10px #0006,0 0 14px color-mix(in srgb,var(--lime) 24%,transparent)!important;
+}
+.token-pill .fs-coin{
+  color:var(--text)!important;
+  background:radial-gradient(circle at 32% 24%,color-mix(in srgb,var(--text) 75%,var(--lime)) 0,color-mix(in srgb,var(--lime) 82%,var(--pink)) 28%,color-mix(in srgb,var(--pink) 68%,var(--panel)) 68%,var(--panel) 100%)!important;
+  border-color:color-mix(in srgb,var(--lime) 65%,var(--pink))!important;
+  box-shadow:inset 0 2px 3px #ffffffa8,inset 0 -3px 4px #07051a,0 2px 0 color-mix(in srgb,var(--pink) 60%,var(--panel)),0 4px 8px #0009!important;
+}
+.token-pill .token-gain-side{color:#fff!important;background:linear-gradient(120deg,var(--lime),var(--pink))!important}
+.token-pill .token-balance-number{color:var(--text)!important}
