@@ -38,8 +38,7 @@ export default function App(){
  useEffect(()=>{const onUpdate=()=>setUpdateAvailable(true);window.addEventListener("funkshelf-update-available",onUpdate);return()=>window.removeEventListener("funkshelf-update-available",onUpdate);},[]);
  useEffect(()=>{void inspectAppUpdate(false);const id=window.setInterval(()=>void inspectAppUpdate(false),30*60*1000);let listener: any; if(Capacitor.isNativePlatform()){listener=CapacitorApp.addListener("appStateChange",({isActive})=>{if(isActive)void inspectAppUpdate(false);});}return()=>{window.clearInterval(id);void listener?.then((handle:any)=>handle.remove());};},[]);
  useEffect(()=>{void loadRatingSummary();},[user?.id]);
- useEffect(()=>{if(!Capacitor.isNativePlatform())return;const key="fs-notification-permission-requested-v1";if(localStorage.getItem(key))return;localStorage.setItem(key,"1");void (async()=>{try{const current=await PushNotifications.checkPermissions();if(current.receive==="prompt"||current.receive==="prompt-with-rationale"){const result=await PushNotifications.requestPermissions();if(result.receive!=="granted")setNotice(tx("يمكنك تفعيل إشعارات FunkShelf لاحقاً من إعدادات الهاتف.","You can enable FunkShelf notifications later in your phone settings."));}else if(current.receive==="denied"){setNotice(tx("إشعارات FunkShelf متوقفة. يمكنك تفعيلها من إعدادات الهاتف.","FunkShelf notifications are disabled. You can enable them in your phone settings."));}}catch(error){console.warn("Notification permission request failed",error);}})();},[]);
- useEffect(()=>{
+  useEffect(()=>{
   if(!Capacitor.isNativePlatform())return;
   let active=true;let handles:any[]=[];
   const saveToken=async(value:string)=>{
@@ -55,8 +54,10 @@ export default function App(){
      if(data.kind==="messages"&&typeof data.senderId==="string")setPendingChatUserId(data.senderId);
      setModal("social");
     }));
-    const permission=await PushNotifications.checkPermissions();
+    let permission=await PushNotifications.checkPermissions();
+    if(active&&(permission.receive==="prompt"||permission.receive==="prompt-with-rationale"))permission=await PushNotifications.requestPermissions();
     if(active&&permission.receive==="granted")await PushNotifications.register();
+    else if(active&&permission.receive==="denied")setNotice(tx("إشعارات FunkShelf متوقفة. يمكنك تفعيلها من إعدادات الهاتف.","FunkShelf notifications are disabled. You can enable them in your phone settings."));
    }catch(error){console.warn("FCM setup failed",error);}
   })();
   return()=>{active=false;for(const handle of handles)void handle.remove();};
