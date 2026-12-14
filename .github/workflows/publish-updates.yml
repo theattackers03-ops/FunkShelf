@@ -113,7 +113,11 @@ jobs:
           print(json.dumps({
               "kind": "app_updates",
               "title": "FunkShelf update",
-              "body": f"Version {os.environ['VERSION_NAME']} is ready to install."
+              "body": f"Version {os.environ['VERSION_NAME']} is ready to install.",
+              "title_ar": "يتوفر تحديث جديد من FunkShelf",
+              "body_ar": f"الإصدار {os.environ['VERSION_NAME']} جاهز للتثبيت.",
+              "title_en": "A new FunkShelf update is available",
+              "body_en": f"Version {os.environ['VERSION_NAME']} is ready to install."
           }))
           PY
           )
