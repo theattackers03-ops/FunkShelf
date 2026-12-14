@@ -98,6 +98,25 @@ jobs:
             git push origin HEAD:main
           fi
 
+      - name: Send app update push notifications
+        if: steps.version.outputs.publish == 'true'
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VERSION_NAME: 1.1.${{ github.event.workflow_run.run_number }}
+        run: |
+          if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::warning::SUPABASE_SERVICE_ROLE_KEY is not configured; app update push was skipped."
+            exit 0
+          fi
+          if ! response=$(curl -fsS -X POST "https://ydwrsqhmervtmyiykesf.supabase.co/functions/v1/send-push-notification" \
+            -H "Content-Type: application/json" \
+            -H "x-funkshelf-internal-key: $SUPABASE_SERVICE_ROLE_KEY" \
+            --data "{\\"kind\\":\\"app_updates\\",\\"title\\":\\"FunkShelf update\\",\\"body\\":\\"Version $VERSION_NAME is ready to install.\\"}"); then
+            echo "::warning::App update push could not be sent. Check the Supabase function secrets."
+          else
+            echo "$response"
+          fi
+
       - name: Deploy download website to Cloudflare Pages
         if: steps.version.outputs.publish == 'true' && env.CF_PAGES_DEPLOY_ENABLED == 'true'
         env:
