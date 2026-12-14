@@ -90,7 +90,7 @@ export default function AuthSecurity({ client, mode, language="ar", onComplete, 
 
   if (mode === "challenge") return <div className="auth-security-panel" dir={language==="ar"?"rtl":"ltr"}>
     <div className="eyebrow">TWO-FACTOR AUTHENTICATION</div><h2>{tx("تحقق من هويتك","Verify your identity")}</h2>
-    <p>افتح تطبيق المصادقة وأدخل الرمز الحالي المكوّن من 6 أرقام لإكمال تسجيل الدخول.</p>
+    <p>{tx("افتح تطبيق المصادقة وأدخل الرمز الحالي المكوّن من 6 أرقام لإكمال تسجيل الدخول.","Open your authenticator app and enter the current 6-digit code to complete sign-in.")}</p>
     {factors.length > 1 && <label>{tx("وسيلة المصادقة","Authenticator")}<select value={factorId} onChange={e => setFactorId(e.target.value)}>{factors.map(f => <option key={f.id} value={f.id}>{f.friendly_name || "Authenticator"}</option>)}</select></label>}
     <label>{tx("رمز التحقق","Verification code")}<input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" /></label>
     <button className="primary-btn full" disabled={busy || code.length !== 6} onClick={verifyLogin}>{busy ? tx("جارٍ التحقق...","Verifying...") : tx("تأكيد الرمز","Verify code")}</button>
