@@ -1258,3 +1258,21 @@ button:after,.primary-btn:after,.secondary-btn:after,.icon-btn:after,.profile-bt
 }
 .token-pill .token-gain-side{color:#fff!important;background:linear-gradient(120deg,var(--lime),var(--pink))!important}
 .token-pill .token-balance-number{color:var(--text)!important}
+
+
+/* Persistent 3D glass selection: stays on the last destination tapped. */
+.bottom-nav-glass{
+  opacity:1!important;
+  transform:translate(-50%,-50%) scale(1)!important;
+  height:calc(100% - 14px)!important;
+  width:calc(100% / 7 - 7px)!important;
+  border-radius:15px!important;
+  background:linear-gradient(145deg,#ffffff62 0%,color-mix(in srgb,var(--pink) 23%,#ffffff18) 38%,color-mix(in srgb,var(--lime) 22%,#070b16) 100%)!important;
+  border:1px solid color-mix(in srgb,var(--lime) 68%,#ffffffa0)!important;
+  box-shadow:inset 0 2px 3px #ffffffa8,inset 0 -5px 9px #05081675,0 5px 0 color-mix(in srgb,var(--lime) 34%,#080b18),0 8px 16px #0009,0 0 16px color-mix(in srgb,var(--pink) 32%,transparent)!important;
+  transition:left .24s cubic-bezier(.2,.8,.2,1)!important;
+  pointer-events:none;
+}
+.bottom-nav .bottom-nav-item{position:relative;z-index:1!important;}
+.bottom-nav .bottom-nav-item:active{transform:translateY(1px);}
+@media(max-width:600px){.bottom-nav-glass{height:calc(100% - 10px)!important;width:calc(100% / 7 - 5px)!important;border-radius:13px!important}}
