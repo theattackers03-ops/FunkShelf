@@ -1122,3 +1122,10 @@ html{background:var(--fs-system-bar)!important}
 @keyframes astral-sovereign-pulse{0%,100%{filter:drop-shadow(0 0 5px #5bdcff)}50%{filter:drop-shadow(0 0 13px #f4d47b)}}
 .profile-banner-upload{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .profile-banner-upload small{color:var(--muted);font-size:11px;line-height:1.6}
+
+
+/* Toast notifications automatically fade after a readable, length-based duration */
+.toast{animation:fs-toast-enter .22s ease-out both;will-change:opacity,transform}
+.toast.toast-leaving{animation:fs-toast-exit .38s ease-in forwards;pointer-events:none}
+@keyframes fs-toast-enter{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes fs-toast-exit{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,8px)}}
