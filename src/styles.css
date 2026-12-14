@@ -1141,3 +1141,18 @@ html{background:var(--fs-system-bar)!important}
 .token-pill{position:relative;overflow:visible}
 .token-balance-number{font-variant-numeric:tabular-nums;transition:filter .2s ease}
 @keyframes token-gain-side-pop{0%{opacity:0;transform:translateY(9px) scale(.45)}18%{opacity:1;transform:translateY(0) scale(1.12)}72%{opacity:1;transform:translateY(-4px) scale(1)}100%{opacity:0;transform:translateY(-12px) scale(.92)}}
+
+
+/* Tactile interaction polish: clear press feedback and gentle motion */
+button,.primary-btn,.secondary-btn,.bottom-nav-item,a[role="button"]{transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,filter .2s ease,border-color .2s ease;transform-origin:center; -webkit-tap-highlight-color:transparent}
+button:active,.primary-btn:active,.secondary-btn:active,.bottom-nav-item:active,a[role="button"]:active{transform:scale(.95);filter:brightness(1.18);box-shadow:0 0 0 3px #38bdf833,0 0 18px #22bce955}
+button:focus-visible,.primary-btn:focus-visible,.secondary-btn:focus-visible,.bottom-nav-item:focus-visible,a:focus-visible{outline:2px solid #4bdcff;outline-offset:3px}
+.mod-card,.social-person,.profile-card,.cosmetic-card,.shop-card,.settings-group,.feature-card{transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s ease,box-shadow .22s ease}
+.mod-card:active,.social-person:active,.profile-card:active,.cosmetic-card:active,.shop-card:active,.feature-card:active{transform:translateY(-2px) scale(.99);border-color:#39cfff88;box-shadow:0 8px 24px #149ed022}
+.bottom-nav-item:active{transform:translateY(-3px) scale(.94)}
+input,textarea,select{transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px #31c8f522,0 0 16px #22bce922}
+.modal{animation:fs-modal-enter .24s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fs-modal-enter{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(hover:hover){button:hover,.primary-btn:hover,.secondary-btn:hover{filter:brightness(1.08)}.mod-card:hover,.social-person:hover,.profile-card:hover,.cosmetic-card:hover,.shop-card:hover{transform:translateY(-3px);border-color:#39cfff66;box-shadow:0 12px 28px #149ed01c}}
+@media(prefers-reduced-motion:reduce){button,.primary-btn,.secondary-btn,.bottom-nav-item,a[role="button"],.mod-card,.social-person,.profile-card,.cosmetic-card,.shop-card,.settings-group,.feature-card,input,textarea,select,.modal{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
