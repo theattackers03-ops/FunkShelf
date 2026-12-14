@@ -118,7 +118,7 @@ export default function App(){
   if(!supabase)return;
   // Never grant daily rewards or load account data until an enrolled MFA factor is satisfied.
   if(!(await enforceMfaIfNeeded()))return;
-  if(claimDaily){const {data,error}=await supabase.rpc("claim_daily_login_reward");if(!error&&data){setTokenBalance(Number(data.balance??0));setLoginStreak(Number(data.streakDay??0));if(data.granted)setNotice(tx("مكافأة تسجيل الدخول المتتالي: اليوم "+data.streakDay+" · +"+data.reward+" FS","Consecutive login reward: Day "+data.streakDay+" · +"+data.reward+" FS"));}}
+  if(claimDaily){const {data,error}=await supabase.rpc("claim_daily_login_reward");if(!error&&data){setTokenBalance(Number(data.balance??0));setLoginStreak(Number(data.streakDay??0));if(data.granted){setNotice(tx("مكافأة تسجيل الدخول المتتالي: اليوم "+data.streakDay+" · +"+data.reward+" FS","Consecutive login reward: Day "+data.streakDay+" · +"+data.reward+" FS"));void supabase.functions.invoke("send-push-notification",{body:{kind:"points",points:Number(data.reward),balance:Number(data.balance??0)}}).then(({error:pushError})=>{if(pushError)console.warn("Daily reward push could not be sent",pushError.message);});}}}
   const [{data:wallet},{data:owned},{data:pref},{data:verification}]=await Promise.all([
    supabase.from("token_wallets").select("balance").maybeSingle(),
    supabase.from("user_owned_icons").select("icon_id"),
