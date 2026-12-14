@@ -1058,3 +1058,20 @@ html{background:var(--fs-system-bar)!important}
 :root[data-theme="light"] .offline-card h2{color:#21152e}
 :root[data-theme="light"] .offline-card p{color:#5d526b}
 :root[data-theme="light"] .offline-card>small{color:#71677d}
+
+
+/* Full-screen in-app update lock and download progress */
+.update-lock-screen{position:fixed;inset:0;z-index:10000;background:rgba(3,7,15,.96);display:grid;place-items:center;padding:24px;pointer-events:all}
+.update-lock-card{width:min(440px,100%);padding:30px 24px;border:1px solid #334155;border-radius:22px;background:linear-gradient(155deg,#101c2c,#090e18);color:#f8fafc;text-align:center;box-shadow:0 25px 90px #000b}
+.update-lock-mark{width:62px;height:62px;margin:0 auto 18px;border-radius:18px;display:grid;place-items:center;background:#102d43;color:#67d7ff}
+.update-lock-card h2{font-size:25px;margin:12px 0}
+.update-lock-card p{font-size:13px;line-height:1.7;color:#a8b6c7}
+.update-progress-track{height:13px;background:#253449;border-radius:99px;overflow:hidden;margin:24px 0 10px}
+.update-progress-fill{height:100%;background:linear-gradient(90deg,#1bb7e8,#8b5cf6);border-radius:99px;transition:width .18s ease}
+.update-progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#b9c9dc}
+.update-progress-meta strong{font-size:24px;color:#7dd3fc;font-variant-numeric:tabular-nums}
+.update-progress-indeterminate{height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#1bb7e8,#8b5cf6);animation:fs-update-slide 1.2s ease-in-out infinite}
+.update-lock-card>small{display:block;margin-top:22px;color:#8293a8;font-size:11px;line-height:1.6}
+@keyframes fs-update-slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+.store-tabs,.store-category-tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 14px}
+.store-tabs .settings-choice,.store-category-tabs .settings-choice{white-space:nowrap;flex:0 0 auto}
