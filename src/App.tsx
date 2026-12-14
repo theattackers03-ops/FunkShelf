@@ -58,13 +58,13 @@ export default function App(){
  useEffect(()=>{if(!supabase)return;
   let deepLinkListener:Promise<{remove:()=>void}>|null=null;
   const finishOAuth=async(url:string)=>{
-   try{const parsed=new URL(url);const hash=new URLSearchParams(parsed.hash.replace(/^#/,""));const oauthError=parsed.searchParams.get("error_description")||parsed.searchParams.get("error")||hash.get("error_description")||hash.get("error");if(oauthError){localStorage.removeItem("fs-pending-identity-link");setNotice("تعذرت المصادقة عبر المنصة المختارة: "+oauthError);oauthStartLock.current=false;setOauthBusy(false);await Browser.close().catch(()=>{});return;}
+   try{const parsed=new URL(url);const hash=new URLSearchParams(parsed.hash.replace(/^#/,""));const oauthError=parsed.searchParams.get("error_description")||parsed.searchParams.get("error")||hash.get("error_description")||hash.get("error");if(oauthError){localStorage.removeItem("fs-pending-identity-link");const providerFailure=/Unable to exchange external code/i.test(oauthError)?tx("تعذّر إكمال تبادل رمز التفويض من Facebook (AQ1). لم يتم تأكيد ربط الحساب. تحقّق من إعدادات Facebook في Supabase وMeta ثم أعد المحاولة.","Facebook authorization-code exchange failed (AQ1). The account link was not confirmed. Check the Facebook settings in Supabase and Meta, then try again."):tx("تعذّرت المصادقة عبر المنصة المختارة: ","Authentication failed with the selected provider: ")+oauthError;setNotice(providerFailure);oauthStartLock.current=false;setOauthBusy(false);await Browser.close().catch(()=>{});return;}
     const code=parsed.searchParams.get("code");
-    if(code){if(processedOAuthCodes.current.has(code))return;processedOAuthCodes.current.add(code);const {data,error}=await supabase!.auth.exchangeCodeForSession(code);await Browser.close().catch(()=>{});if(error){localStorage.removeItem("fs-pending-identity-link");oauthStartLock.current=false;setNotice("عاد التطبيق، لكن فشل إكمال المصادقة: "+error.message+" — أعد المحاولة مرة واحدة فقط.");setOauthBusy(false);return;}const sessionUser=data.session?.user??data.user??null;setUser(sessionUser);oauthStartLock.current=false;setOauthBusy(false);const pendingLinkRaw=localStorage.getItem("fs-pending-identity-link");if(pendingLinkRaw){try{const pendingLink=JSON.parse(pendingLinkRaw);localStorage.removeItem("fs-pending-identity-link");const linked=await supabase!.auth.getUserIdentities();const confirmed=sessionUser?.id===pendingLink.userId&&!linked.error&&(linked.data.identities??[]).some((identity:any)=>identity.provider===pendingLink.provider);if(confirmed)localStorage.setItem("fs-link-result-notice","تم ربط "+pendingLink.provider+" بنجاح بالحساب نفسه.");else localStorage.setItem("fs-link-result-notice","عاد التطبيق من "+pendingLink.provider+" لكن لم نتأكد من اكتمال الربط بالحساب الأصلي. لم نعتبر العملية ناجحة؛ افتح ربط الحسابات وحاول مجدداً.");}catch{localStorage.removeItem("fs-pending-identity-link");setNotice("تعذر التحقق من نتيجة ربط المنصة. حدّث قائمة الحسابات قبل إعادة المحاولة.");}}const recovery=passwordRecoveryPending.current||parsed.searchParams.get("type")==="recovery";if(recovery){setModal("reset-password");setNotice("أنشئ كلمة مرور جديدة لحسابك.");}else{const mfaSatisfied=await enforceMfaIfNeeded();if(mfaSatisfied){setModal(null);setNotice(localStorage.getItem("fs-link-result-notice")||"اكتملت المصادقة بنجاح.");localStorage.removeItem("fs-link-result-notice");}}if(sessionUser){const identities=await supabase!.auth.getUserIdentities();if(!identities.error)setLinkedIdentities(identities.data.identities??[]);void loadEconomy(true);}return;}
+    if(code){if(processedOAuthCodes.current.has(code))return;processedOAuthCodes.current.add(code);const {data,error}=await supabase!.auth.exchangeCodeForSession(code);await Browser.close().catch(()=>{});if(error){localStorage.removeItem("fs-pending-identity-link");oauthStartLock.current=false;setNotice(tx("عاد التطبيق، لكن فشل إكمال المصادقة: ","The app returned, but authentication could not be completed: ")+error.message+tx(" — أعد المحاولة مرة واحدة فقط."," — Please try again once."));setOauthBusy(false);return;}const sessionUser=data.session?.user??data.user??null;setUser(sessionUser);oauthStartLock.current=false;setOauthBusy(false);const pendingLinkRaw=localStorage.getItem("fs-pending-identity-link");if(pendingLinkRaw){try{const pendingLink=JSON.parse(pendingLinkRaw);localStorage.removeItem("fs-pending-identity-link");const linked=await supabase!.auth.getUserIdentities();const confirmed=sessionUser?.id===pendingLink.userId&&!linked.error&&(linked.data.identities??[]).some((identity:any)=>identity.provider===pendingLink.provider);if(confirmed)localStorage.setItem("fs-link-result-notice",tx("تم ربط "+pendingLink.provider+" بنجاح بالحساب نفسه.","Successfully linked "+pendingLink.provider+" to the same account."));else localStorage.setItem("fs-link-result-notice",tx("عاد التطبيق من "+pendingLink.provider+" لكن لم نتأكد من اكتمال الربط بالحساب الأصلي. لم نعتبر العملية ناجحة؛ افتح ربط الحسابات وحاول مجدداً.","Returned from "+pendingLink.provider+", but linking to the original account could not be confirmed. The operation was not marked successful. Reopen Sign-in providers and try again."));}catch{localStorage.removeItem("fs-pending-identity-link");setNotice(tx("تعذر التحقق من نتيجة ربط المنصة. حدّث قائمة الحسابات قبل إعادة المحاولة.","Could not verify the provider-link result. Refresh the linked accounts list before trying again."));}}const recovery=passwordRecoveryPending.current||parsed.searchParams.get("type")==="recovery";if(recovery){setModal("reset-password");setNotice("أنشئ كلمة مرور جديدة لحسابك.");}else{const mfaSatisfied=await enforceMfaIfNeeded();if(mfaSatisfied){setModal(null);setNotice(localStorage.getItem("fs-link-result-notice")||tx("اكتملت المصادقة بنجاح.","Authentication completed successfully."));localStorage.removeItem("fs-link-result-notice");}}if(sessionUser){const identities=await supabase!.auth.getUserIdentities();if(!identities.error)setLinkedIdentities(identities.data.identities??[]);void loadEconomy(true);}return;}
     const access_token=hash.get("access_token"),refresh_token=hash.get("refresh_token");
-    if(access_token&&refresh_token){const {data,error}=await supabase!.auth.setSession({access_token,refresh_token});await Browser.close().catch(()=>{});if(error){setNotice("تعذر حفظ جلسة Google: "+error.message);oauthStartLock.current=false;setOauthBusy(false);return;}setUser(data.user);oauthStartLock.current=false;setOauthBusy(false);const mfaSatisfied=await enforceMfaIfNeeded();if(mfaSatisfied){setModal(null);setNotice("اكتملت المصادقة بنجاح.");}const identities=await supabase!.auth.getUserIdentities();if(!identities.error)setLinkedIdentities(identities.data.identities??[]);void loadEconomy(true);return;}
+    if(access_token&&refresh_token){const {data,error}=await supabase!.auth.setSession({access_token,refresh_token});await Browser.close().catch(()=>{});if(error){setNotice(tx("تعذر حفظ جلسة Google: ","Could not save the Google session: ")+error.message);oauthStartLock.current=false;setOauthBusy(false);return;}setUser(data.user);oauthStartLock.current=false;setOauthBusy(false);const mfaSatisfied=await enforceMfaIfNeeded();if(mfaSatisfied){setModal(null);setNotice("اكتملت المصادقة بنجاح.");}const identities=await supabase!.auth.getUserIdentities();if(!identities.error)setLinkedIdentities(identities.data.identities??[]);void loadEconomy(true);return;}
     if(parsed.hostname==="auth"||parsed.pathname.includes("callback")){oauthStartLock.current=false;setNotice("عاد التطبيق من Google دون رمز جلسة. لم يصل رمز المصادقة إلى التطبيق؛ تحقق من رابط إعادة التوجيه في Supabase ثم أعد المحاولة.");setOauthBusy(false);}
-   }catch(error){oauthStartLock.current=false;setOauthBusy(false);await Browser.close().catch(()=>{});setNotice("تعذر إكمال تسجيل الدخول: "+(error instanceof Error?error.message:"خطأ غير معروف"));}
+   }catch(error){oauthStartLock.current=false;setOauthBusy(false);await Browser.close().catch(()=>{});setNotice(tx("تعذر إكمال تسجيل الدخول: ","Could not complete sign-in: ")+(error instanceof Error?error.message:tx("خطأ غير معروف","Unknown error")));}
   };
   if(Capacitor.isNativePlatform()){deepLinkListener=CapacitorApp.addListener("appUrlOpen",({url})=>{void finishOAuth(url);});void CapacitorApp.getLaunchUrl().then(result=>{if(result?.url)void finishOAuth(result.url);}).catch(()=>{});}
   supabase.auth.getSession().then(({data})=>{const u=data.session?.user??null;setUser(u);if(u){loadEconomy(true);void enforceMfaIfNeeded();}});
@@ -252,17 +252,17 @@ export default function App(){
   else if(!Capacitor.isNativePlatform()){oauthStartLock.current=false;setOauthBusy(false);}
  }
  async function linkProvider(provider:"google"|"discord"|"facebook"){
-  if(!supabase||!user){setNotice("سجّل الدخول أولاً لربط منصة.");return;}
+  if(!supabase||!user){setNotice(tx("سجّل الدخول أولاً لربط منصة.","Sign in first to link a provider."));return;}
   if(oauthStartLock.current)return;
   oauthStartLock.current=true;setOauthBusy(true);
   try{
    const {data:current,error:currentError}=await supabase.auth.getUser();
-   if(currentError||!current.user||current.user.id!==user.id){throw new Error("انتهت جلسة الحساب أو تغيّرت. سجّل الدخول مجدداً قبل ربط المنصة.");}
+   if(currentError||!current.user||current.user.id!==user.id){throw new Error(tx("انتهت جلسة الحساب أو تغيّرت. سجّل الدخول مجدداً قبل ربط المنصة.","The account session expired or changed. Sign in again before linking a provider."));}
    const {data:existing,error:identityError}=await supabase.auth.getUserIdentities();
    if(identityError)throw identityError;
    const identities=existing.identities??[];setLinkedIdentities(identities);
    if(identities.some((identity:any)=>identity.provider===provider)){
-    setNotice("منصة "+provider+" مرتبطة بهذا الحساب بالفعل.");oauthStartLock.current=false;setOauthBusy(false);return;
+    setNotice(tx("منصة "+provider+" مرتبطة بهذا الحساب بالفعل.",""+provider+" is already linked to this account."));oauthStartLock.current=false;setOauthBusy(false);return;
    }
    const redirectTo=Capacitor.isNativePlatform()?"com.funkshelf.app://auth/callback":window.location.origin;
    localStorage.setItem("fs-pending-identity-link",JSON.stringify({provider,userId:user.id,startedAt:Date.now()}));
@@ -271,32 +271,32 @@ export default function App(){
    const {data,error}=await supabase.auth.linkIdentity({provider,options});
    if(error){localStorage.removeItem("fs-pending-identity-link");throw error;}
    if(Capacitor.isNativePlatform()&&data.url){await Browser.open({url:data.url});}
-   else if(!Capacitor.isNativePlatform()){setNotice("أكمل الموافقة في صفحة المنصة؛ ستعود إلى FunkShelf بعد نجاح الربط.");}
+   else if(!Capacitor.isNativePlatform()){setNotice(tx("أكمل الموافقة في صفحة المنصة؛ ستعود إلى FunkShelf بعد نجاح الربط.","Complete the authorization on the provider page. You will return to FunkShelf when linking succeeds."));}
   }catch(error){
    localStorage.removeItem("fs-pending-identity-link");const message=error instanceof Error?error.message:"خطأ غير معروف";
-   if(/manual.*link|identity.*link.*disabled/i.test(message))setNotice("ربط المنصات يحتاج تفعيل Allow manual linking في إعدادات Supabase Auth.");
-   else if(/provider.*not enabled|unsupported provider/i.test(message))setNotice("مزود "+provider+" غير مفعّل في Supabase Auth بعد.");
-   else setNotice("تعذر ربط المنصة: "+message);
+   if(/manual.*link|identity.*link.*disabled/i.test(message))setNotice(tx("ربط المنصات يحتاج تفعيل Allow manual linking في إعدادات Supabase Auth.","Provider linking requires Allow manual linking to be enabled in Supabase Auth."));
+   else if(/provider.*not enabled|unsupported provider/i.test(message))setNotice(tx("مزود "+provider+" غير مفعّل في Supabase Auth بعد.","The "+provider+" provider is not enabled in Supabase Auth."));
+   else setNotice(tx("تعذر ربط المنصة: ","Could not link provider: ")+message);
    oauthStartLock.current=false;setOauthBusy(false);
   }
  }
  async function loadLinkedIdentities(){
   if(!supabase||!user)return;
   const {data,error}=await supabase.auth.getUserIdentities();
-  if(error){setNotice("تعذر تحميل المنصات المرتبطة: "+error.message);return;}
+  if(error){setNotice(tx("تعذر تحميل المنصات المرتبطة: ","Could not load linked providers: ")+error.message);return;}
   setLinkedIdentities(data.identities??[]);
  }
  async function unlinkProviderIdentity(identity:any){
   if(!supabase||!user)return;
   const latest=await supabase.auth.getUserIdentities();
-  if(latest.error){setNotice("تعذر التحقق من وسائل الدخول: "+latest.error.message);return;}
+  if(latest.error){setNotice(tx("تعذر التحقق من وسائل الدخول: ","Could not verify sign-in methods: ")+latest.error.message);return;}
   const identities=latest.data.identities??[];setLinkedIdentities(identities);
-  if(identities.length<=1){setNotice("لا يمكن إزالة آخر وسيلة تسجيل دخول من حسابك.");return;}
-  if(!identities.some((item:any)=>item.id===identity.id)){setNotice("هذه الوسيلة لم تعد مرتبطة بالحساب. حدّث القائمة وحاول مجدداً.");return;}
-  if(!window.confirm("هل تريد فك ربط "+identity.provider+" من حساب FunkShelf؟"))return;
+  if(identities.length<=1){setNotice(tx("لا يمكن إزالة آخر وسيلة تسجيل دخول من حسابك.","You cannot remove the last sign-in method from your account."));return;}
+  if(!identities.some((item:any)=>item.id===identity.id)){setNotice(tx("هذه الوسيلة لم تعد مرتبطة بالحساب. حدّث القائمة وحاول مجدداً.","This provider is no longer linked. Refresh the list and try again."));return;}
+  if(!window.confirm(tx("هل تريد فك ربط "+identity.provider+" من حساب FunkShelf؟","Unlink "+identity.provider+" from your FunkShelf account?")))return;
   const {error}=await supabase.auth.unlinkIdentity(identity);
-  if(error){setNotice("تعذر فك الربط: "+error.message);return;}
-  await loadLinkedIdentities();setNotice("تم فك ربط المنصة مع الحفاظ على حسابك وبياناتك.");
+  if(error){setNotice(tx("تعذر فك الربط: ","Could not unlink provider: ")+error.message);return;}
+  await loadLinkedIdentities();setNotice(tx("تم فك ربط المنصة مع الحفاظ على حسابك وبياناتك.","Provider unlinked. Your account and data were preserved."));
  }
  async function searchMembers(){if(!supabase){setNotice("خدمة المجتمع غير متاحة الآن.");return;}let req=supabase.from("user_profiles").select("user_id,username,display_name,bio,avatar_url,updated_at").order("updated_at",{ascending:false}).limit(60);if(memberQuery.trim()){const term=memberQuery.trim().replace(/^@/,"").replace(/[%_(),.]/g,"");req=req.or("username.ilike.%"+term+"%,display_name.ilike.%"+term+"%");}const {data,error}=await req;if(error){setNotice("تعذر تحميل ملفات الأعضاء: "+error.message);return;}setPublicMembers((data??[]).filter((p:any)=>p.user_id!==user?.id));}
  async function openPublicProfile(profile:any){if(!supabase)return;setViewedMember(profile);setViewedCosmetics({});setModal("public-profile");const {data,error}=await supabase.from("user_cosmetic_preferences").select("slot,cosmetic_id").eq("user_id",profile.user_id);if(error){setNotice("تعذر تحميل زينة هذا الملف: "+error.message);return;}setViewedCosmetics(Object.fromEntries((data??[]).map((x:any)=>[x.slot,x.cosmetic_id])));}
