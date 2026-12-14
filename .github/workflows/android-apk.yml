@@ -168,7 +168,9 @@ jobs:
           s = p.read_text()
           permission = '    <uses-permission android:name="android.permission.RECORD_AUDIO" />'
           if "android.permission.RECORD_AUDIO" not in s:
-              s = re.sub(r'(<manifest[^>]*>)', r'\\1\\n' + permission, s, count=1)
+              s, count = re.subn(r'(<manifest[^>]*>)', lambda match: match.group(1) + "\\n" + permission, s, count=1)
+          if count != 1:
+              raise SystemExit("Could not insert microphone permission into AndroidManifest.xml")
               p.write_text(s)
           PY
 
