@@ -61,7 +61,7 @@ export default function App(){
     }));
     let permission=await PushNotifications.checkPermissions();
     if(active&&(permission.receive==="prompt"||permission.receive==="prompt-with-rationale"))permission=await PushNotifications.requestPermissions();
-    if(active&&permission.receive==="granted")await PushNotifications.register();
+    if(active&&permission.receive==="granted"){await PushNotifications.createChannel({id:"default",name:"FunkShelf",description:"FunkShelf messages and alerts",importance:5,visibility:1,sound:"default",vibration:true});await PushNotifications.register();}
     else if(active&&permission.receive==="denied")setNotice(tx("إشعارات FunkShelf متوقفة. يمكنك تفعيلها من إعدادات الهاتف.","FunkShelf notifications are disabled. You can enable them in your phone settings."));
    }catch(error){console.warn("FCM setup failed",error);}
   })();
