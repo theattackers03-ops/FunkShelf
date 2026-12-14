@@ -1276,34 +1276,3 @@ button:after,.primary-btn:after,.secondary-btn:after,.icon-btn:after,.profile-bt
 .bottom-nav .bottom-nav-item{position:relative;z-index:1!important;}
 .bottom-nav .bottom-nav-item:active{transform:translateY(1px);}
 @media(max-width:600px){.bottom-nav-glass{height:calc(100% - 10px)!important;width:calc(100% / 7 - 5px)!important;border-radius:13px!important}}
-
-/* Mobile rendering performance: keep the glass/neon look without expensive continuous blur and repaint effects. */
-@media (max-width: 700px) {
-  body { background-attachment: scroll !important; }
-  .topbar, .bottom-nav, .bottom-nav-glass,
-  .secondary-btn, .icon-btn, .profile-btn, .shop-open,
-  .favorite-fab, .modal-backdrop, .offline-screen {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-  .bottom-nav { background: color-mix(in srgb,var(--panel) 97%,var(--bg)) !important; }
-  .bottom-nav-glass {
-    background: linear-gradient(145deg,#ffffff48 0%,color-mix(in srgb,var(--pink) 24%,#ffffff12) 42%,color-mix(in srgb,var(--lime) 20%,#070b16) 100%) !important;
-    box-shadow: inset 0 2px 3px #ffffff88, inset 0 -4px 8px #05081666, 0 4px 0 color-mix(in srgb,var(--lime) 32%,#080b18), 0 6px 12px #0008 !important;
-  }
-  .hero:before, .art-glow { animation: none !important; }
-  .art-glow { filter: none !important; opacity: .12 !important; }
-  .founder-signature { animation: none !important; }
-  .profile-avatar-frame.frame-astral-sovereign,
-  .profile-avatar-frame.frame-astral-sovereign:before { animation: none !important; }
-  .mod-card, .mod-cover img, .profile-card, .social-person,
-  .cosmetic-card, .shop-card, .feature-card { transition-duration: .12s !important; }
-}
-@media (hover: none) {
-  .mod-card:hover, .mod-cover img:hover, .profile-card:hover,
-  .social-person:hover, .cosmetic-card:hover, .shop-card:hover,
-  .feature-card:hover { transform: none !important; }
-  button:after, .primary-btn:after, .secondary-btn:after,
-  .icon-btn:after, .profile-btn:after, .shop-open:after,
-  .category:after, .download-fab:after { display: none !important; }
-}
