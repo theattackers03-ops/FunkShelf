@@ -78,6 +78,41 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Configure Firebase for Android push notifications
+        env:
+          FIREBASE_GOOGLE_SERVICES_JSON: ${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          raw = os.environ.get("FIREBASE_GOOGLE_SERVICES_JSON", "").strip()
+          if not raw:
+              raise SystemExit("Missing FIREBASE_GOOGLE_SERVICES_JSON GitHub Actions secret")
+          data = json.loads(raw)
+          if not isinstance(data, dict) or "project_info" not in data or "client" not in data:
+              raise SystemExit("Invalid google-services.json secret")
+          Path("android/app/google-services.json").write_text(json.dumps(data, indent=2) + "\\n")
+          print("Firebase Android configuration created.")
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("android/build.gradle")
+          app = Path("android/app/build.gradle")
+          r = root.read_text()
+          a = app.read_text()
+          dependency = "classpath 'com.google.gms:google-services:4.4.4'"
+          if dependency not in r:
+              marker = "dependencies {"
+              if marker not in r:
+                  raise SystemExit("Missing root Gradle dependencies block")
+              r = r.replace(marker, marker + "\\n        " + dependency, 1)
+              root.write_text(r)
+          if "com.google.gms.google-services" not in a:
+              a += "\\napply plugin: 'com.google.gms.google-services'\\n"
+              app.write_text(a)
+          PY
+
       - name: Add native Wi-Fi settings action
         run: python3 scripts/setup-wifi-settings.py
 
@@ -87,7 +122,10 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Apply FunkShelf colors to Android system bars\n        run: python3 scripts/setup-system-bars.py\n\n      - name: Set Android app version
+      - name: Apply FunkShelf colors to Android system bars
+        run: python3 scripts/setup-system-bars.py
+
+      - name: Set Android app version
         run: |
           python3 - <<'PY'
           from pathlib import Path
