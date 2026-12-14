@@ -1097,3 +1097,18 @@ html{background:var(--fs-system-bar)!important}
 .notification-pref small,.notification-pref-help{font-size:11px;color:var(--muted);line-height:1.5}
 .notification-pref input{width:20px;height:20px;flex:0 0 auto;accent-color:#2699d0;cursor:pointer}
 .notification-pref-help{display:block;margin:0 0 10px}
+
+
+/* Redeem reward celebration */
+.redeem-prize-modal{text-align:center;position:relative;overflow:hidden;padding:12px 4px 4px}
+.prize-confetti{font-size:27px;letter-spacing:12px;color:#52d7ff;text-shadow:0 0 18px #38bdf899;animation:prize-confetti-pop .9s ease-out both}
+.prize-icon{width:88px;height:88px;margin:12px auto 16px;border-radius:25px;display:grid;place-items:center;font-size:35px;font-weight:1000;color:#eafaff;background:linear-gradient(145deg,#0d2840,#116e9b);border:1px solid #54d9ff99;box-shadow:0 0 30px #22b8ed55, inset 0 1px 12px #ffffff22;animation:prize-icon-in .65s cubic-bezier(.2,1.4,.4,1) both}
+.prize-name{display:block;font-size:19px;color:var(--text);margin:12px auto 18px}
+.prize-balance{font-size:26px;font-weight:1000;color:#5ee5ff;text-shadow:0 0 20px #2dcaff77;display:flex;flex-direction:column;gap:7px;margin:12px 0 20px}
+.prize-balance small{font-size:12px;color:var(--muted);text-shadow:none}
+@keyframes prize-icon-in{0%{opacity:0;transform:scale(.25) rotate(-18deg)}65%{opacity:1;transform:scale(1.13) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes prize-confetti-pop{0%{opacity:0;transform:translateY(16px) scale(.5)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.token-fly-effect{position:fixed;z-index:9999;top:52%;left:50%;pointer-events:none;font-weight:1000;font-size:22px;color:#70eaff;text-shadow:0 0 12px #21c9ff,0 0 28px #21c9ff;animation:token-fly-to-balance 1.05s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes token-fly-to-balance{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}12%{opacity:1}72%{opacity:1;transform:translate(calc(50vw - 58px),calc(-50vh + 38px)) scale(.42)}100%{opacity:0;transform:translate(calc(50vw - 58px),calc(-50vh + 38px)) scale(.12)}}
+.token-pill-pop{animation:token-pill-pop .42s ease-out}
+@keyframes token-pill-pop{0%{transform:scale(1)}45%{transform:scale(1.2);filter:drop-shadow(0 0 12px #35d9ff)}100%{transform:scale(1)}}
