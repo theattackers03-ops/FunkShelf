@@ -100,7 +100,7 @@ xml = manifest.read_text()
 # FunkShelf to request APK installs from its own app settings page.
 install_permission = '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'
 if install_permission not in xml:
-    xml = xml.replace("<application", install_permission + "\\n    <application", 1)
+    xml = xml.replace("<application", install_permission + "\n    <application", 1)
 
 if "funkshelf_file_paths" not in xml:
     provider = """
@@ -114,7 +114,7 @@ if "funkshelf_file_paths" not in xml:
                 android:resource="@xml/funkshelf_file_paths" />
         </provider>
 """
-    xml = xml.replace("</application>", provider + "\\n    </application>")
+    xml = xml.replace("</application>", provider + "\n    </application>")
 manifest.write_text(xml)
 
 resources = Path("android/app/src/main/res/xml")
