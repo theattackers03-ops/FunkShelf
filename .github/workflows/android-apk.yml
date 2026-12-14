@@ -159,6 +159,19 @@ jobs:
       - name: Sync final web assets to Android
         run: npx cap sync android
 
+      - name: Add microphone permission for voice messages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permission = '    <uses-permission android:name="android.permission.RECORD_AUDIO" />'
+          if "android.permission.RECORD_AUDIO" not in s:
+              s = re.sub(r'(<manifest[^>]*>)', r'\\1\\n' + permission, s, count=1)
+              p.write_text(s)
+          PY
+
       - name: Register OAuth deep link
         run: |
           python3 - <<'PY'
