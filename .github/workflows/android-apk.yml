@@ -92,7 +92,7 @@ jobs:
           data = json.loads(raw)
           if not isinstance(data, dict) or "project_info" not in data or "client" not in data:
               raise SystemExit("Invalid google-services.json secret")
-          Path("android/app/google-services.json").write_text(json.dumps(data, indent=2) + "\\n")
+          Path("android/app/google-services.json").write_text(json.dumps(data, indent=2) + "\n")
           print("Firebase Android configuration created.")
           PY
           python3 - <<'PY'
