@@ -1088,3 +1088,12 @@ html{background:var(--fs-system-bar)!important}
 .streak-day.next{border-color:#a855f7;box-shadow:0 0 12px #8b5cf633}
 .streak-reset-note{display:block;margin-top:10px}
 @media(max-width:380px){.streak-day span{font-size:8px}.streak-day b{font-size:14px}.login-streak-days{gap:3px}}
+
+
+/* Per-category notification preferences */
+.notification-pref{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 2px;border-top:1px solid var(--line);cursor:pointer}
+.notification-pref span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.notification-pref b{font-size:13px;color:var(--text)}
+.notification-pref small,.notification-pref-help{font-size:11px;color:var(--muted);line-height:1.5}
+.notification-pref input{width:20px;height:20px;flex:0 0 auto;accent-color:#2699d0;cursor:pointer}
+.notification-pref-help{display:block;margin:0 0 10px}
