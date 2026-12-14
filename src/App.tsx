@@ -10,7 +10,6 @@ import { App as CapacitorApp } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
 import { FileTransfer } from "@capacitor/file-transfer";
 import { Directory, Filesystem } from "@capacitor/filesystem";
-import { Share } from "@capacitor/share";
 type WifiSettingsPlugin = {openWifiSettings():Promise<void>};
 type ApkInstallerPlugin = {installApk(options:{fileUri:string}):Promise<{permissionRequired:boolean}>};
 const WifiSettings = registerPlugin("WifiSettings") as unknown as WifiSettingsPlugin;
