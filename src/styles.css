@@ -1136,3 +1136,8 @@ html{background:var(--fs-system-bar)!important}
 @keyframes founder-signature-glow{0%,100%{filter:brightness(1);box-shadow:0 0 10px #48cfff55,inset 0 0 9px #f5d47b22}50%{filter:brightness(1.3);box-shadow:0 0 18px #48cfff99,0 0 24px #e7bd5b55,inset 0 0 12px #f5d47b44}}
 
 .cosmetic-owned-label{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:max-content;max-width:100%;padding:5px 11px;border:1px solid #35d9a477;border-radius:999px;background:#123b3344;color:#79f0c4;font-size:12px;font-weight:800;letter-spacing:.2px}
+
+.token-gain-side{position:absolute;right:-8px;top:-12px;z-index:3;padding:2px 6px;border-radius:999px;background:linear-gradient(120deg,#0b8f72,#36e0b1);color:#fff;font-size:10px;font-weight:1000;line-height:1.25;box-shadow:0 0 12px #35e0b188;pointer-events:none;animation:token-gain-side-pop 1.15s cubic-bezier(.2,.75,.25,1) both}
+.token-pill{position:relative;overflow:visible}
+.token-balance-number{font-variant-numeric:tabular-nums;transition:filter .2s ease}
+@keyframes token-gain-side-pop{0%{opacity:0;transform:translateY(9px) scale(.45)}18%{opacity:1;transform:translateY(0) scale(1.12)}72%{opacity:1;transform:translateY(-4px) scale(1)}100%{opacity:0;transform:translateY(-12px) scale(.92)}}
