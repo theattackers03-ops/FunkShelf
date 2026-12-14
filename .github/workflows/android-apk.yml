@@ -106,10 +106,10 @@ jobs:
               marker = "dependencies {"
               if marker not in r:
                   raise SystemExit("Missing root Gradle dependencies block")
-              r = r.replace(marker, marker + "\\n        " + dependency, 1)
+              r = r.replace(marker, marker + "\n        " + dependency, 1)
               root.write_text(r)
           if "com.google.gms.google-services" not in a:
-              a += "\\napply plugin: 'com.google.gms.google-services'\\n"
+              a += "\napply plugin: 'com.google.gms.google-services'\n"
               app.write_text(a)
           PY
 
