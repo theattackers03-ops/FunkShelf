@@ -516,7 +516,7 @@ html{overflow-y:auto;-webkit-overflow-scrolling:touch}
   box-shadow:inset 0 2px 3px #ffffffa8,inset 0 -3px 4px #020812,0 2px 0 #24618d,0 4px 8px #0009;
 }
 .profile-preview{
-  background-image:linear-gradient(135deg,#07111e,#10283c 55%,#080d14)!important;
+  background-image:linear-gradient(135deg,#07111e,#10283c 55%,#080d14);
 }
 .profile-preview .profile-avatar-frame{
   background:conic-gradient(from 20deg,#8be9ff,#287fc0,#071a2c,#39c9e8,#8be9ff);
