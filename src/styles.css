@@ -1233,10 +1233,10 @@ button:after,.primary-btn:after,.secondary-btn:after,.icon-btn:after,.profile-bt
 .bottom-nav-glass{
   position:absolute;z-index:0;left:var(--glass-x,50%);top:50%;
   width:clamp(46px,calc(100% / 7 - 8px),58px);height:46px;border-radius:15px;pointer-events:none;
-  opacity:0;transform:translate(-50%,-50%) scale(.96);
-  background:linear-gradient(145deg,#ffffff55 0%,color-mix(in srgb,var(--pink) 25%,#ffffff12) 42%,color-mix(in srgb,var(--lime) 20%,#ffffff08) 100%);
-  border:1px solid color-mix(in srgb,var(--pink) 52%,#ffffff70);
-  box-shadow:0 0 14px color-mix(in srgb,var(--lime) 30%,transparent),inset 0 1px 8px #ffffff55,0 4px 12px #0004;
+  opacity:1;transform:translate(-50%,-50%) scale(1);
+  background:linear-gradient(145deg,rgba(255,255,255,.42) 0%,color-mix(in srgb,var(--pink) 30%,rgba(255,255,255,.22)) 42%,color-mix(in srgb,var(--lime) 25%,rgba(255,255,255,.16)) 100%);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 0 18px color-mix(in srgb,var(--lime) 38%,transparent),inset 0 1px 12px rgba(255,255,255,.68),inset 0 -5px 12px rgba(255,255,255,.12),0 4px 14px #0005;
   backdrop-filter:blur(14px) saturate(1.7);-webkit-backdrop-filter:blur(14px) saturate(1.7);
   transition:left .2s cubic-bezier(.2,.8,.2,1),opacity .12s ease,transform .12s ease;
 }
