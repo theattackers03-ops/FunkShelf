@@ -90,7 +90,7 @@ if "ApkInstallerPlugin.class" not in source:
         if "import android.os.Bundle;" not in source:
             source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;")
         source = re.sub(
-            r"public class MainActivity extends BridgeActivity\\s*\\{",
+            r"public class MainActivity extends BridgeActivity\s*\{",
             "public class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(Bundle savedInstanceState) {\n        registerPlugin(ApkInstallerPlugin.class);\n        super.onCreate(savedInstanceState);\n    }",
             source, count=1
         )
