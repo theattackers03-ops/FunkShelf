@@ -151,18 +151,18 @@ jobs:
           p.write_text("\n".join(lines) + "\n")
           PY
 
-      - name: Configure the signed Android Release variant
+      - name: Configure Release signing for compatible updates
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
           path = Path("android/app/build.gradle")
           source = path.read_text()
-          android_match = re.search(r"(?m)^android\\s*\\{", source)
-          if not android_match:
+          android_marker = "android {"
+          if android_marker not in source:
               raise SystemExit("Could not locate the Android Gradle configuration.")
           if "signingConfigs {" not in source:
-              signing = """\\n    signingConfigs {
+              signing = """
+              signingConfigs {
                   release {
                       storeFile file(System.getProperty('user.home') + '/.android/debug.keystore')
                       storePassword 'android'
@@ -170,17 +170,20 @@ jobs:
                       keyPassword 'android'
                   }
               }
-          """
-              source = source[:android_match.end()] + signing + source[android_match.end():]
-          release_match = re.search(r"(?m)^(\\s*)release\\s*\\{", source)
-          if not release_match:
-              raise SystemExit("Could not locate the release build type.")
-          after_brace = release_match.end()
-          if "signingConfig signingConfigs.release" not in source[after_brace:after_brace+300]:
-              indent = release_match.group(1) + "    "
-              source = source[:after_brace] + "\\n" + indent + "signingConfig signingConfigs.release" + source[after_brace:]
+              """
+              source = source.replace(android_marker, android_marker + "\n" + signing, 1)
+          release_marker = "        release {"
+          if release_marker not in source:
+              raise SystemExit("Could not locate the Android release build type.")
+          release_start = source.index(release_marker)
+          release_end = source.find("\n        }", release_start)
+          if release_end < 0:
+              raise SystemExit("Could not locate the end of the Android release build type.")
+          release_block = source[release_start:release_end]
+          if "signingConfig signingConfigs.release" not in release_block:
+              source = source[:release_start] + release_marker + "\n            signingConfig signingConfigs.release" + source[release_start + len(release_marker):]
           path.write_text(source)
-          print("Release build will use the same signing identity as existing FunkShelf installations.")
+          print("Release build uses the existing FunkShelf signing identity.")
           PY
       - name: Generate square launcher icon choices and native switcher
         run: python3 scripts/setup-launcher-icons.py

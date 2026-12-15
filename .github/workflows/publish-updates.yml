@@ -51,11 +51,11 @@ jobs:
       - name: Prepare APK files
         if: steps.version.outputs.publish == 'true'
         run: |
-          test -s release-files/app-debug.apk
-          cp release-files/app-debug.apk FunkShelf.apk
-          cp release-files/app-debug.apk docs/FunkShelf.apk
+          test -s release-files/app-release.apk
+          cp release-files/app-release.apk FunkShelf.apk
+          cp release-files/app-release.apk docs/FunkShelf.apk
 
-      - name: Publish GitHub Beta release
+      - name: Publish GitHub Stable release
         if: steps.version.outputs.publish == 'true'
         uses: softprops/action-gh-release@v2
         with:

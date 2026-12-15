@@ -105,7 +105,6 @@ jobs:
           print("Arabic/English isolation and camera regression checks passed.")
           PY
       - name: Build web assets
-
         env:
           VITE_SUPABASE_URL: https://ydwrsqhmervtmyiykesf.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_JrELecZ8RyjQ8HUEV-ZDdQ_kRtPnTbZ

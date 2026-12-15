@@ -13,14 +13,16 @@ permissions:
 
 concurrency:
   group: funkshelf-download-site
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout website
+      - name: Checkout latest website
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Validate download page markup and JavaScript
         run: |
