@@ -33,7 +33,7 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
-import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.Permission;\nimport com.getcapacitor.annotation.PermissionCallback;
 
 @CapacitorPlugin(name = "MediaGallery", permissions = {
     @Permission(alias = "media", strings = {
@@ -46,7 +46,7 @@ public class MediaGalleryPlugin extends Plugin {
     @PluginMethod
     public void getMedia(PluginCall call) {
         if (getPermissionState("media") != com.getcapacitor.PermissionState.GRANTED) {
-            requestPermissionForAlias("media", call, "loadMedia");
+            requestPermissionForAlias("media", call, "mediaPermissionsCallback");
             return;
         }
         loadMedia(call);
@@ -123,7 +123,7 @@ public class MediaGalleryPlugin extends Plugin {
     @PluginMethod
     public void getMediaFile(PluginCall call) {
         if (getPermissionState("media") != com.getcapacitor.PermissionState.GRANTED) {
-            requestPermissionForAlias("media", call, "loadMediaFile");
+            requestPermissionForAlias("media", call, "mediaFilePermissionsCallback");
             return;
         }
         loadMediaFile(call);
