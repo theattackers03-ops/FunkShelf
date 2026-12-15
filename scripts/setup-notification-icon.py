@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Install a monochrome FS small icon for Android status-bar notifications."""
+"""Install the white monochrome FS notification small icon for Android."""
 from pathlib import Path
+import xml.etree.ElementTree as ET
+
+ANDROID_NS = "http://schemas.android.com/apk/res/android"
+ET.register_namespace("android", ANDROID_NS)
+A = "{" + ANDROID_NS + "}"
 
 drawable = Path("android/app/src/main/res/drawable")
 drawable.mkdir(parents=True, exist_ok=True)
@@ -19,12 +24,22 @@ drawable.mkdir(parents=True, exist_ok=True)
 manifest = Path("android/app/src/main/AndroidManifest.xml")
 if not manifest.exists():
     raise SystemExit("AndroidManifest.xml was not generated")
-lines = manifest.read_text(encoding="utf-8").splitlines()
-name = "com.google.firebase.messaging.default_notification_icon"
-lines = [line for line in lines if name not in line]
-app_index = next((i for i, line in enumerate(lines) if "<application" in line), None)
-if app_index is None:
-    raise SystemExit("Could not find Android application element")
-lines.insert(app_index + 1, '        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_funkshelf" />')
-manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
-print("FS monochrome notification icon configured for Firebase push notifications.")
+
+tree = ET.parse(manifest)
+root = tree.getroot()
+app = root.find("application")
+if app is None:
+    raise SystemExit("Android application element was not found")
+
+key = "com.google.firebase.messaging.default_notification_icon"
+for node in list(app.findall("meta-data")):
+    if node.get(A + "name") == key:
+        app.remove(node)
+
+ET.SubElement(app, "meta-data", {
+    A + "name": key,
+    A + "resource": "@drawable/ic_stat_funkshelf",
+})
+ET.indent(tree, space="    ")
+tree.write(manifest, encoding="utf-8", xml_declaration=True)
+print("Configured the white FS monochrome icon for Firebase notification status-bar alerts.")
