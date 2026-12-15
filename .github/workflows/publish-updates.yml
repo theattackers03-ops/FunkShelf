@@ -84,7 +84,7 @@ jobs:
               "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk",
               "releaseUrl": f"https://github.com/theattackers03-ops/FunkShelf/releases/download/{os.environ['TAG_NAME']}/FunkShelf.apk"
           }
-          Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n")
+          Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
           PY
 
       - name: Commit latest version metadata
