@@ -592,7 +592,7 @@ async function equipCosmetic(item:any){
   const nav=bottomNavRef.current;if(!nav)return;
   const navRect=nav.getBoundingClientRect();const glassRect=event.currentTarget.getBoundingClientRect();
   glassDragRef.current={pointerId:event.pointerId,startX:event.clientX,startLeft:glassRect.left+glassRect.width/2-navRect.left,dragged:false};
-  event.currentTarget.setPointerCapture(event.pointerId);event.preventDefault();
+  event.currentTarget.setPointerCapture(event.pointerId);nav.classList.add("glass-dragging");event.preventDefault();
  }
  function handleGlassPointerMove(event:ReactPointerEvent<HTMLSpanElement>){
   const drag=glassDragRef.current;const nav=bottomNavRef.current;
@@ -612,7 +612,7 @@ async function equipCosmetic(item:any){
   const items=Array.from(nav.querySelectorAll<HTMLElement>(".bottom-nav-item"));
   let nearest:HTMLElement|null=null;let best=Number.POSITIVE_INFINITY;
   for(const item of items){const rect=item.getBoundingClientRect();const distance=Math.abs(rect.left+rect.width/2-center);if(distance<best){best=distance;nearest=item;}}
-  glassDragRef.current=null;
+  glassDragRef.current=null;nav.classList.remove("glass-dragging");
   if(nearest){
    const rect=nearest.getBoundingClientRect();
    nav.style.setProperty("--glass-x",(rect.left+rect.width/2-navRect.left)+"px");
@@ -623,7 +623,7 @@ async function equipCosmetic(item:any){
  function handleGlassPointerCancel(event:ReactPointerEvent<HTMLSpanElement>){
   const drag=glassDragRef.current;if(!drag||drag.pointerId!==event.pointerId)return;
   glassDragRef.current=null;
-  const nav=bottomNavRef.current;const active=nav?.querySelector<HTMLElement>('[data-nav-key="'+activeNavKey+'"]');
+  const nav=bottomNavRef.current;nav?.classList.remove("glass-dragging");const active=nav?.querySelector<HTMLElement>('[data-nav-key="'+activeNavKey+'"]');
   if(nav&&active){const nr=nav.getBoundingClientRect();const ir=active.getBoundingClientRect();nav.style.setProperty("--glass-x",(ir.left+ir.width/2-nr.left)+"px");}
  }
  return <div className="app-shell">
