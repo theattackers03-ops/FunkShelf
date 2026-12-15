@@ -121,6 +121,20 @@ jobs:
             echo "::warning::SUPABASE_SERVICE_ROLE_KEY is not configured; update push was skipped."
             exit 0
           fi
+          python3 - <<'PY'
+          import os, json, base64
+          token = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
+          parts = token.split(".")
+          if len(parts) == 3:
+              try:
+                  payload = parts[1] + "=" * (-len(parts[1]) % 4)
+                  claims = json.loads(base64.urlsafe_b64decode(payload))
+                  print("Push credential format: JWT; alg=" + str(claims.get("alg", "n/a")) + "; role=" + str(claims.get("role", "n/a")))
+              except Exception:
+                  print("Push credential format: malformed JWT")
+          else:
+              print("Push credential format: non-JWT key")
+          PY
           payload=$(python3 - <<'PY'
           import json, os
           v = os.environ["VERSION_NAME"]
