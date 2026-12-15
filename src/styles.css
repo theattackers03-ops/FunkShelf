@@ -1388,3 +1388,19 @@ button:after,.primary-btn:after,.secondary-btn:after,.icon-btn:after,.profile-bt
 .weekly-mission-row strong{white-space:nowrap;color:var(--accent)}
 .weekly-mission-row button{white-space:nowrap;min-width:78px}
 @media(max-width:420px){.weekly-mission-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.weekly-mission-row button{grid-column:1/-1;width:100%}}
+
+
+/* Horizontal, finger-draggable Liquid Glass navigation selector */
+.bottom-nav{--glass-x:7.14%}
+.bottom-nav .bottom-nav-glass{
+  z-index:2!important;
+  pointer-events:auto!important;
+  touch-action:none!important;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  will-change:left,transform;
+}
+.bottom-nav .bottom-nav-glass:active{cursor:grabbing}
+.bottom-nav .bottom-nav-item{z-index:1!important}
