@@ -1722,8 +1722,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 /* Message overflow menu: delete, copy, forward. */
 .ig-message-bubble{position:relative}
-.ig-message-menu-trigger{display:inline-grid;place-items:center;float:inline-end;width:27px;height:25px;margin:0 0 0 5px;padding:3px;border:0;border-radius:7px;background:transparent;color:inherit;opacity:.72;cursor:pointer}
-.ig-message-menu-trigger:hover,.ig-message-menu-trigger:focus-visible{opacity:1;background:rgba(127,127,127,.16)}
 .ig-message-menu{position:absolute;z-index:35;inset-inline-end:5px;bottom:calc(100% - 4px);display:flex;flex-direction:column;min-width:148px;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 12px 32px rgba(0,0,0,.28)}
 .ig-message-menu button{display:flex;align-items:center;gap:9px;width:100%;min-height:39px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:13px;text-align:start;cursor:pointer}
 .ig-message-menu button:hover{background:var(--surface,rgba(127,127,127,.12))}
@@ -1732,7 +1730,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 
 /* Message reactions, long-press actions, and readable text in both themes. */
-.ig-message-bubble{color:var(--text)!important;-webkit-user-select:text;user-select:text}
+.ig-message-bubble,.ig-message-bubble *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-user-drag:none!important}
 .ig-message-bubble p{color:inherit!important}
 .ig-message-menu{touch-action:pan-y}
 .ig-reaction-picker{display:flex;align-items:center;justify-content:space-around;gap:3px;padding:5px 3px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
