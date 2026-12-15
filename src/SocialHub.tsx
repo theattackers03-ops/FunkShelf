@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { registerPlugin } from "@capacitor/core";
 import { Search, UserPlus, Check, X, MessageCircle, Send, ArrowLeft, Users, ImagePlus, Film, Mic, Square, Paperclip, Eye, Download, Trash2, Camera, Copy, Forward, Zap, SwitchCamera, Video, Aperture, RotateCcw, Sticker } from "lucide-react";
 
 type Profile = { user_id:string; username?:string|null; display_name:string|null; bio:string|null; avatar_url:string|null; banner_url?:string|null };
@@ -7,6 +8,11 @@ type Friendship = { id:string; requester_id:string; addressee_id:string; status:
 type MessageReaction = { id:string; message_id:string; user_id:string; emoji:string };
 type Message = { id:string; sender_id:string; recipient_id:string; body:string; created_at:string; reply_to_id?:string|null; attachment_path?:string|null; attachment_type?:string|null; attachment_name?:string|null; attachment_url?:string|null; deleted_at?:string|null; view_once?:boolean; viewed_at?:string|null; view_limit?:number; view_count?:number };
 type UserSticker = { id:string; user_id:string; storage_path:string; label:string; created_at:string };
+
+type GalleryItem={id:string;name:string;mimeType:string;dateAdded:number;bucket:string;thumbnail?:string};
+type NativeGalleryPlugin={getMedia(options:{kind:"image"|"video"}):Promise<{items:GalleryItem[]}>;getMediaFile(options:{id:string;kind:"image"|"video"}):Promise<{base64:string;mimeType:string;name:string}>};
+const NativeMediaGallery=registerPlugin<NativeGalleryPlugin>("MediaGallery");
+
 
 let stickerSegmenterPromise: Promise<any> | null = null;
 async function createAutoCutoutSticker(file:File):Promise<Blob>{
@@ -134,6 +140,14 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  const [pendingImage,setPendingImage]=useState<File|null>(null);
  const [showImageModePicker,setShowImageModePicker]=useState(false);
  const [stickerCreationMode,setStickerCreationMode]=useState(false);
+ const [galleryOpen,setGalleryOpen]=useState(false);
+ const [galleryKind,setGalleryKind]=useState<"image"|"video">("image");
+ const [galleryItems,setGalleryItems]=useState<GalleryItem[]>([]);
+ const [galleryLoading,setGalleryLoading]=useState(false);
+ const [galleryAlbum,setGalleryAlbum]=useState("all");
+ const [gallerySelected,setGallerySelected]=useState<GalleryItem|null>(null);
+ const [galleryBusy,setGalleryBusy]=useState(false);
+
  const [cameraOpen,setCameraOpen]=useState(false);
  const [cameraFacing,setCameraFacing]=useState<"environment"|"user">("environment");
  const [cameraFilter,setCameraFilter]=useState("none");
@@ -202,6 +216,27 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  async function removeSavedSticker(sticker:UserSticker){if(!client)return;const {error}=await client.from("user_stickers").delete().eq("id",sticker.id).eq("user_id",userId);if(error){onNotice(tx("تعذر حذف الستيكر من مكتبتك.","Could not remove sticker from your library."));return;}setMyStickers(prev=>prev.filter(item=>item.id!==sticker.id));setStickerUrls(prev=>{const next={...prev};delete next[sticker.id];return next;});}
  async function createMessage(body:string,path:string|null,type:string|null,name:string|null,viewLimit=0,replyId:string|null=replyTo?.id??null):Promise<boolean>{if(!client||!selected)return false;const friend=selected;const tempId="local-"+Date.now()+"-"+Math.random().toString(36).slice(2);const optimistic:Message={id:tempId,sender_id:userId,recipient_id:friend.user_id,body,created_at:new Date().toISOString(),attachment_path:path,attachment_type:type,attachment_name:name,view_once:viewLimit===1,view_limit:viewLimit,view_count:0,reply_to_id:replyId};setMessages(prev=>[...prev,optimistic]);const {data:sent,error}=await client.from("direct_messages").insert({sender_id:userId,recipient_id:friend.user_id,body,attachment_path:path,attachment_type:type,attachment_name:name,view_once:viewLimit===1,view_limit:viewLimit,view_count:0,reply_to_id:replyId}).select("id,sender_id,recipient_id,body,created_at,reply_to_id,attachment_path,attachment_type,attachment_name,deleted_at,view_once,viewed_at,view_limit,view_count").single();if(error||!sent){setMessages(prev=>prev.filter(m=>m.id!==tempId));if(body)setDraft(body);onNotice(tx("تعذر حفظ الرسالة: ","Could not save the message: ")+(error?.message||"Unknown error"));return false;}let saved:Message=sent as Message;if(path&&viewLimit===0){const {data:link,error:linkError}=await client.storage.from("chat-attachments").createSignedUrl(path,3600);if(linkError)console.warn("Attachment link creation failed",linkError.message);saved={...saved,attachment_url:link?.signedUrl??null};}setMessages(prev=>prev.map(m=>m.id===tempId?saved:m).filter((m,i,all)=>all.findIndex(x=>x.id===m.id)===i));if(replyId===replyTo?.id)setReplyTo(null);void client.functions.invoke("send-push-notification",{body:{kind:"messages",message_id:sent.id}}).then(({error:pushError})=>{if(pushError)console.warn("Message push failed",pushError.message);});return true;}
  async function sendAttachment(file:File,type:"image"|"audio"|"file",viewLimit=0){if(!client||!selected||uploading)return;if(type==="image"&&!file.type.startsWith("image/")){onNotice(tx("اختر صورة صالحة.","Choose a valid image."));return;}if(type==="audio"&&!file.type.startsWith("audio/")){onNotice(tx("اختر ملفاً صوتياً صالحاً.","Choose a valid audio file."));return;}let uploadFile=file;if(type==="image"&&file.size>700*1024){try{const bitmap=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext("2d");if(ctx){ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,"image/webp",0.78));if(blob&&blob.size<file.size)uploadFile=new File([blob],file.name.replace(/\.[^.]+$/, "")+".webp",{type:"image/webp"});}bitmap.close();}catch(err){console.warn("Image optimization skipped",err);}}const max=type==="image"?10:15;if(uploadFile.size>max*1024*1024){onNotice(tx("حجم الملف كبير جداً. الحد الأقصى 15 ميغابايت.","File is too large. The maximum size is 15 MB."));return;}setUploading(true);const ext=(uploadFile.name.split(".").pop()||(type==="image"?"jpg":type==="audio"?"webm":"bin")).replace(/[^a-z0-9]/gi,"").slice(0,8)||"bin";const path=userId+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;const contentType=(uploadFile.type||"application/octet-stream").split(";")[0].trim().toLowerCase();try{const {error:uploadError}=await client.storage.from("chat-attachments").upload(path,uploadFile,{contentType,upsert:false});if(uploadError){onNotice(tx("تعذر رفع الملف: ","Could not upload the file: ")+uploadError.message);return;}const saved=await createMessage("",path,type,uploadFile.name,viewLimit);if(!saved){const {error:cleanupError}=await client.storage.from("chat-attachments").remove([path]);if(cleanupError)console.warn("Orphan attachment cleanup failed",cleanupError.message);}}catch(error:any){onNotice(tx("تعذر إرسال المرفق: ","Could not send attachment: ")+(error?.message||"Unknown error"));}finally{setUploading(false);}}
+
+ async function openNativeGallery(kind:"image"|"video"="image",forSticker=false){
+  setGalleryKind(kind);setGalleryAlbum("all");setGallerySelected(null);setStickerCreationMode(forSticker);setGalleryOpen(true);setGalleryLoading(true);
+  try{const result=await NativeMediaGallery.getMedia({kind});setGalleryItems(result.items??[]);}
+  catch(error:any){setGalleryOpen(false);onNotice(tx("تعذر فتح المعرض الداخلي. تحقق من أذونات الصور والفيديو.","Could not open the in-app gallery. Check photo and video permissions."));if(kind==="image"&&!forSticker)imageInput.current?.click();else if(kind==="video")videoStickerInput.current?.click();}
+  finally{setGalleryLoading(false);}
+ }
+ async function selectNativeGalleryItem(item:GalleryItem){
+  if(galleryBusy)return;setGalleryBusy(true);
+  try{
+   const result=await NativeMediaGallery.getMediaFile({id:item.id,kind:galleryKind});
+   const raw=atob(result.base64);const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+   const file=new File([bytes],result.name||item.name,{type:result.mimeType||item.mimeType});
+   setGalleryOpen(false);setGallerySelected(null);
+   if(galleryKind==="image"){setPendingImage(file);setShowImageModePicker(true);}
+   else if(stickerCreationMode){void createVideoSticker(file);}
+   else{await sendAttachment(file,"file");}
+  }catch(error:any){onNotice(tx("تعذر تحميل الملف المحدد: ","Could not load the selected media: ")+(error?.message||""));}
+  finally{setGalleryBusy(false);}
+ }
+
  async function onMediaPicked(e:ChangeEvent<HTMLInputElement>,type:"image"|"audio"|"file"){const file=e.target.files?.[0];e.target.value="";if(!file)return;if(type==="image"){if(!stickerCreationMode)setStickerCreationMode(false);setPendingImage(file);setShowImageModePicker(true);return;}await sendAttachment(file,type);}
  function startReply(message:Message){if(message.deleted_at)return;setReplyTo(message);setOpenMessageMenu(null);setTimeout(()=>document.querySelector<HTMLInputElement>(".ig-compose input:not([type=file])")?.focus(),40);}
  function onMessageTouchStart(e:React.TouchEvent<HTMLDivElement>,m:Message){if(longPressTimer.current)clearTimeout(longPressTimer.current);longPressActivated.current=false;swipeStart.current={id:m.id,x:e.touches[0].clientX,y:e.touches[0].clientY};longPressTimer.current=setTimeout(()=>{longPressActivated.current=true;lastMessageTap.current=null;swipeStart.current=null;setOpenMessageMenu(m.id);},520);}
@@ -306,14 +341,26 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
       )}{messages.length===0&&<p className="ig-empty">{tx("هذه بداية محادثتكما. أرسل رسالة!","This is the beginning of your conversation. Say hello!")}</p>}</div>
     </div>
     {replyTo&&<div className="ig-reply-compose"><div><b>{tx("الرد على","Replying to")} {replyTo.sender_id===userId?tx("أنت","you"):display(selected)}</b><span>{replyTo.body||replyTo.attachment_name||tx("مرفق","Attachment")}</span></div><button type="button" aria-label={tx("إلغاء الرد","Cancel reply")} onClick={()=>setReplyTo(null)}>×</button></div>}
-    {stickerPickerOpen&&<section className="ig-sticker-tray" aria-label={tx("ملصقاتي","My stickers")}><div className="ig-sticker-picker-header"><b>{tx("ملصقاتي","My Stickers")}</b><button type="button" onClick={()=>setStickerPickerOpen(false)} aria-label={tx("إغلاق","Close")}>×</button></div><div className="ig-sticker-grid">{myStickers.map(sticker=><div className="ig-sticker-cell" key={sticker.id}><button type="button" className="ig-sticker-send" onClick={()=>void sendSavedSticker(sticker)} title={tx("إرسال الستيكر","Send sticker")}>{sticker.storage_path.match(/\\.(mp4|webm|mov)$/i)?<video src={stickerUrls[sticker.id]||""} muted autoPlay loop playsInline preload="metadata"/>:<img src={stickerUrls[sticker.id]||""} alt={sticker.label}/>}</button><button type="button" className="ig-sticker-remove" onClick={()=>void removeSavedSticker(sticker)} aria-label={tx("حذف الستيكر","Remove sticker")}>×</button></div>)}</div>{myStickers.length===0&&<p className="ig-sticker-empty">{tx("لا توجد ملصقات بعد. أنشئ ملصقاً من صورة.","No stickers yet. Create one from a photo.")}</p>}<div className="ig-sticker-create-actions"><button type="button" className="ig-sticker-create" onClick={()=>{setStickerCreationMode(true);imageInput.current?.click();}}><ImagePlus size={17}/>{tx("إنشاء ملصق صورة","Create image sticker")}</button><button type="button" className="ig-sticker-create" onClick={()=>videoStickerInput.current?.click()} disabled={stickerProcessing}><Film size={17}/>{tx("إنشاء ستيكر فيديو","Create video sticker")}</button></div></section>}
+    {stickerPickerOpen&&<section className="ig-sticker-tray" aria-label={tx("ملصقاتي","My stickers")}><div className="ig-sticker-picker-header"><b>{tx("ملصقاتي","My Stickers")}</b><button type="button" onClick={()=>setStickerPickerOpen(false)} aria-label={tx("إغلاق","Close")}>×</button></div><div className="ig-sticker-grid">{myStickers.map(sticker=><div className="ig-sticker-cell" key={sticker.id}><button type="button" className="ig-sticker-send" onClick={()=>void sendSavedSticker(sticker)} title={tx("إرسال الستيكر","Send sticker")}>{sticker.storage_path.match(/\\.(mp4|webm|mov)$/i)?<video src={stickerUrls[sticker.id]||""} muted autoPlay loop playsInline preload="metadata"/>:<img src={stickerUrls[sticker.id]||""} alt={sticker.label}/>}</button><button type="button" className="ig-sticker-remove" onClick={()=>void removeSavedSticker(sticker)} aria-label={tx("حذف الستيكر","Remove sticker")}>×</button></div>)}</div>{myStickers.length===0&&<p className="ig-sticker-empty">{tx("لا توجد ملصقات بعد. أنشئ ملصقاً من صورة.","No stickers yet. Create one from a photo.")}</p>}<div className="ig-sticker-create-actions"><button type="button" className="ig-sticker-create" onClick={()=>void openNativeGallery("image",true)}><ImagePlus size={17}/>{tx("إنشاء ملصق صورة","Create image sticker")}</button><button type="button" className="ig-sticker-create" onClick={()=>void openNativeGallery("video",true)} disabled={stickerProcessing}><Film size={17}/>{tx("إنشاء ستيكر فيديو","Create video sticker")}</button></div></section>}
+
+    {galleryOpen&&<div className="fs-gallery-backdrop" role="dialog" aria-modal="true" aria-label={tx("معرض FunkShelf","FunkShelf Gallery")}>
+      <section className="fs-gallery">
+        <header className="fs-gallery-header"><div><b>{tx("المعرض","Gallery")}</b><small>{tx("صورك وفيديوهاتك على الجهاز","Photos and videos on your device")}</small></div><button type="button" onClick={()=>setGalleryOpen(false)} aria-label={tx("إغلاق","Close")}>×</button></header>
+        <div className="fs-gallery-tabs"><button type="button" className={galleryKind==="image"?"active":""} onClick={()=>{setGalleryKind("image");setGallerySelected(null);void openNativeGallery("image",stickerCreationMode);}}>{tx("الصور","Photos")}</button><button type="button" className={galleryKind==="video"?"active":""} onClick={()=>{setGalleryKind("video");setGallerySelected(null);void openNativeGallery("video",stickerCreationMode);}}>{tx("الفيديوهات","Videos")}</button></div>
+        <div className="fs-gallery-albums"><select value={galleryAlbum} onChange={e=>setGalleryAlbum(e.target.value)}><option value="all">{tx("كل الألبومات","All albums")}</option>{Array.from(new Set(galleryItems.map(item=>item.bucket))).map(album=><option key={album} value={album}>{album}</option>)}</select><span>{galleryItems.filter(item=>galleryAlbum==="all"||item.bucket===galleryAlbum).length} {tx("عنصر","items")}</span></div>
+        {galleryLoading?<div className="fs-gallery-loading"><span className="fs-gallery-spinner"/>{tx("جارٍ تحميل الصور...","Loading media...")}</div>:<div className="fs-gallery-grid">{galleryItems.filter(item=>galleryAlbum==="all"||item.bucket===galleryAlbum).map(item=><button type="button" key={item.id} className={gallerySelected?.id===item.id?"selected":""} onClick={()=>setGallerySelected(item)}><img src={item.thumbnail?"data:image/jpeg;base64,"+item.thumbnail:""} alt={item.name}/>{galleryKind==="video"&&<span className="fs-gallery-video-mark"><Film size={16}/></span>}<small>{item.name}</small></button>)}</div>}
+        {!galleryLoading&&galleryItems.length===0&&<p className="fs-gallery-empty">{tx("لا توجد وسائط في هذا الألبوم.","No media found in this album.")}</p>}
+        <footer className="fs-gallery-footer"><span>{gallerySelected?gallerySelected.name:tx("اختر صورة أو فيديو","Select a photo or video")}</span><button type="button" disabled={!gallerySelected||galleryBusy} onClick={()=>gallerySelected&&void selectNativeGalleryItem(gallerySelected)}>{galleryBusy?tx("جارٍ التحميل...","Loading..."):tx("متابعة","Continue")}</button></footer>
+      </section>
+    </div>}
+
     <form className="ig-compose" onSubmit={sendMessage}>
       <input ref={imageInput} hidden type="file" accept="image/*" onChange={e=>void onMediaPicked(e,"image")}/><input ref={videoStickerInput} hidden type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>{const file=e.target.files?.[0];e.target.value="";if(file)void createVideoSticker(file);}}/>
       
       <input ref={fileInput} hidden type="file" accept="*/*" onChange={e=>void onMediaPicked(e,"file")}/>
       <button type="button" title={tx("فتح الكاميرا المباشرة","Open live camera")} onClick={()=>void startInAppCamera("environment")} disabled={uploading}><Camera size={21}/></button>
       <button type="button" title={tx("ملصقاتي","My stickers")} onClick={()=>setStickerPickerOpen(true)} disabled={uploading}><Sticker size={21}/></button>
-      <button type="button" title={tx("اختيار صورة","Choose photo")} onClick={()=>imageInput.current?.click()} disabled={uploading}><ImagePlus size={21}/></button>
+      <button type="button" title={tx("اختيار صورة","Choose photo")} onClick={()=>void openNativeGallery("image",false)} disabled={uploading}><ImagePlus size={21}/></button>
       <button type="button" title={tx("إرفاق ملف","Attach file")} onClick={()=>fileInput.current?.click()} disabled={uploading}><Paperclip size={20}/></button>
       <button type="button" className={recording?"is-recording":""} title={recording?tx("إيقاف التسجيل","Stop recording"):tx("تسجيل صوت","Record voice")} onClick={()=>void toggleRecording()} disabled={uploading}>{recording?<Square size={19}/>:<Mic size={20}/>}</button>
       <div className="ig-input-wrap"><input value={draft} onChange={e=>setDraft(e.target.value)} maxLength={4000} placeholder={uploading?tx("جارٍ الرفع...","Uploading..."):tx("اكتب رسالة...","Message...")}/><button type="submit" disabled={uploading||!draft.trim()} aria-label={tx("إرسال","Send")}><Send size={20}/></button></div>
