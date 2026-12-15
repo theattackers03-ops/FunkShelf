@@ -51,7 +51,7 @@ footer{margin-top:23px;color:#9a86ad;font-size:11px;line-height:1.8}
 <path d="M17 48l8-12 7 13M132 42l7-10 4 14M19 130l9-5M132 128l9 5" fill="none" stroke="#ff28c8" stroke-width="3" stroke-linecap="round"/>
 </svg>
 <h1>Funk<span>Shelf</span></h1>
-<p class="tag">كل موداتك المفضلة في مكان واحد.<br>حمّل أحدث إصدار من تطبيق FunkShelf للأندرويد.</p>
+<p class="tag" id="tagline">كل موداتك المفضلة في مكان واحد.<br>حمّل أحدث إصدار من تطبيق FunkShelf للأندرويد.</p>
 <div class="pill" id="version">قناة الاختبار Beta · جارٍ التحقق من أحدث إصدار…</div>
 <a class="download" id="download" href="https://funkshelf-download.pages.dev/FunkShelf.apk" aria-label="تحميل تحديث FunkShelf APK">⬇ تحميل التحديث الآن APK</a>
 <a class="secondary" id="release" href="#changelog">تفاصيل التحديث</a>
@@ -61,5 +61,11 @@ footer{margin-top:23px;color:#9a86ad;font-size:11px;line-height:1.8}
 <footer>FunkShelf · THE FNF MOD UNIVERSE<br>إذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.</footer>
 </main>
 <script>
+const requestedProfile=new URLSearchParams(location.search).get('profile');
+if(requestedProfile){
+ document.getElementById('tagline').innerHTML='هذا رابط ملف <b>@'+requestedProfile.replace(/[&<>"']/g,'')+'</b> على FunkShelf.<br>حمّل التطبيق لفتح الملف الشخصي مباشرة.';
+ document.getElementById('download').textContent='⬇ تحميل FunkShelf لفتح الملف الشخصي';
+ document.querySelector('footer').textContent='بعد تثبيت FunkShelf، افتح رابط الملف الشخصي مرة أخرى داخل التطبيق لعرض الحساب مباشرة.';
+}
 fetch('./latest.json?cache='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('no version');return r.json()}).then(d=>{document.getElementById('version').textContent='إصدار تجريبي Beta: '+d.versionName;document.getElementById('download').href=d.apkUrl;document.getElementById('download').textContent='⬇ تحميل التحديث '+d.versionName+' APK';document.getElementById('release').href='#changelog';document.getElementById('release-notes').textContent='الإصدار '+d.versionName+' متاح الآن. يتم تنزيل ملف APK مباشرة من موقع FunkShelf.';document.getElementById('release-channel').textContent='قناة التحديث: '+(d.channel||'Beta')+' · رقم البناء '+d.versionCode;document.getElementById('status').textContent='ملف APK التجريبي متاح. ثبّت التحديث فوق النسخة الحالية ولا تحذفها.'}).catch(()=>{document.getElementById('version').textContent='معلومات الإصدار غير متاحة مؤقتاً';document.getElementById('status').textContent='يمكنك فتح صفحة الإصدارات والمحاولة مجدداً.'});
 </script></body></html>
