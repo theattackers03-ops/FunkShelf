@@ -44,11 +44,12 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  const cameraVideo=useRef<HTMLVideoElement>(null);
  const cameraStream=useRef<MediaStream|null>(null);
  const videoRecorder=useRef<MediaRecorder|null>(null);
+ const videoRecordingStream=useRef<MediaStream|null>(null);
  const videoChunks=useRef<Blob[]>([]);
  const videoFrame=useRef<number>(0);
  const videoDrawing=useRef(false);
  useEffect(()=>{if(!cameraOpen||!cameraStream.current||!cameraVideo.current)return;cameraVideo.current.srcObject=cameraStream.current;void cameraVideo.current.play().catch(()=>{});},[cameraOpen,cameraFacing]);
- useEffect(()=>()=>{videoDrawing.current=false;cameraStream.current?.getTracks().forEach(track=>track.stop());},[]);
+ useEffect(()=>()=>{videoDrawing.current=false;videoRecordingStream.current?.getTracks().forEach(track=>track.stop());cameraStream.current?.getTracks().forEach(track=>track.stop());},[]);
  const [openMessageMenu,setOpenMessageMenu]=useState<string|null>(null);
  const [forwardMessage,setForwardMessage]=useState<Message|null>(null);
  const [showForwardPicker,setShowForwardPicker]=useState(false);
@@ -98,10 +99,65 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  function onMessageTouchStart(e:React.TouchEvent<HTMLDivElement>,m:Message){if(longPressTimer.current)clearTimeout(longPressTimer.current);swipeStart.current={id:m.id,x:e.touches[0].clientX,y:e.touches[0].clientY};longPressTimer.current=setTimeout(()=>setOpenMessageMenu(m.id),520);}
  function onMessageTouchEnd(e:React.TouchEvent<HTMLDivElement>,m:Message){if(longPressTimer.current)clearTimeout(longPressTimer.current);const start=swipeStart.current;swipeStart.current=null;if(!start||start.id!==m.id||m.deleted_at)return;const touch=e.changedTouches[0];const dx=touch.clientX-start.x;const dy=touch.clientY-start.y;if(Math.abs(dx)>=68&&Math.abs(dx)>Math.abs(dy)*1.25){lastMessageTap.current=null;if(m.sender_id!==userId)startReply(m);return;}if(Math.abs(dx)>24||Math.abs(dy)>24)return;const now=Date.now();const previous=lastMessageTap.current;if(previous&&previous.id===m.id&&now-previous.time<=320&&Math.abs(touch.clientX-previous.x)<=32&&Math.abs(touch.clientY-previous.y)<=32){lastMessageTap.current=null;void toggleReaction(m,reactionChoices[0]);return;}lastMessageTap.current={id:m.id,time:now,x:touch.clientX,y:touch.clientY};}
  async function startInAppCamera(facing: "environment"|"user"=cameraFacing){setCameraError("");if(!navigator.mediaDevices?.getUserMedia){setCameraError(tx("الكاميرا المباشرة غير مدعومة في هذا المتصفح أو الإصدار.","Live camera is not supported in this browser or app version."));setCameraOpen(true);return;}try{cameraStream.current?.getTracks().forEach(t=>t.stop());const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}}});cameraStream.current=stream;setCameraFacing(facing);setCameraOpen(true);}catch(error:any){setCameraError(error?.name==="NotAllowedError"?tx("اسمح لـ FunkShelf باستخدام الكاميرا من إعدادات الهاتف.","Allow FunkShelf to use the camera in your phone settings."):tx("تعذر تشغيل الكاميرا: ","Could not start camera: ")+(error?.message||""));setCameraOpen(true);}}
- function closeInAppCamera(){if(videoRecorder.current&&videoRecorder.current.state!=="inactive"){videoRecorder.current.onstop=null;videoRecorder.current.stop();}videoDrawing.current=false;if(videoFrame.current)cancelAnimationFrame(videoFrame.current);cameraStream.current?.getTracks().forEach(t=>t.stop());cameraStream.current=null;setCameraRecording(false);setCameraTorch(false);setCameraOpen(false);}
+ function closeInAppCamera(){if(videoRecorder.current&&videoRecorder.current.state!=="inactive"){videoRecorder.current.onstop=null;videoRecorder.current.stop();}videoRecordingStream.current?.getTracks().forEach(t=>t.stop());videoRecordingStream.current=null;videoDrawing.current=false;if(videoFrame.current)cancelAnimationFrame(videoFrame.current);cameraStream.current?.getTracks().forEach(t=>t.stop());cameraStream.current=null;setCameraRecording(false);setCameraTorch(false);setCameraOpen(false);}
  async function toggleCameraTorch(){const track=cameraStream.current?.getVideoTracks()[0] as (MediaStreamTrack & {applyConstraints?:(c:MediaTrackConstraints)=>Promise<void>;getCapabilities?:()=>any})|undefined;if(!track?.applyConstraints||!(track.getCapabilities?.() as any)?.torch){onNotice(tx("الفلاش غير مدعوم في هذه الكاميرا.","Flash is not supported by this camera."));return;}try{await track.applyConstraints({advanced:[{torch:!cameraTorch} as any]});setCameraTorch(v=>!v);}catch{onNotice(tx("تعذر تشغيل الفلاش على هذا الجهاز.","Could not toggle flash on this device."));}}
- async function captureCameraPhoto(){const video=cameraVideo.current;if(!video||!video.videoWidth)return;const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;const ctx=canvas.getContext("2d");if(!ctx)return;ctx.filter=cameraPortrait?"contrast(1.06) saturate(1.08) brightness(1.03)":cameraFilter;ctx.drawImage(video,0,0,canvas.width,canvas.height);if(cameraFacing==="user"){ctx.translate(canvas.width,0);ctx.scale(-1,1);}ctx.drawImage(video,0,0,canvas.width,canvas.height);const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,"image/jpeg",0.92));if(!blob){onNotice(tx("تعذر التقاط الصورة.","Could not capture the photo."));return;}const file=new File([blob],"funkshelf-camera-"+Date.now()+".jpg",{type:"image/jpeg"});closeInAppCamera();setPendingImage(file);setShowImageModePicker(true);}
- async function startCameraVideo(){const video=cameraVideo.current;if(!video||!cameraStream.current)return;try{const audio=await navigator.mediaDevices.getUserMedia({audio:true});const canvas=document.createElement("canvas");canvas.width=video.videoWidth||1280;canvas.height=video.videoHeight||720;const ctx=canvas.getContext("2d");if(!ctx){audio.getTracks().forEach(t=>t.stop());return;}videoDrawing.current=true;const draw=()=>{if(!videoDrawing.current)return;ctx.filter=cameraPortrait?"contrast(1.06) saturate(1.08)":cameraFilter;ctx.drawImage(video,0,0,canvas.width,canvas.height);videoFrame.current=requestAnimationFrame(draw);};setCameraRecording(true);draw();const combined=new MediaStream([...canvas.captureStream(30).getVideoTracks(),...audio.getAudioTracks()]);const mime=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));const recorder=new MediaRecorder(combined,mime?{mimeType:mime}:undefined);videoChunks.current=[];recorder.ondataavailable=e=>{if(e.data.size)videoChunks.current.push(e.data);};recorder.onstop=()=>{videoDrawing.current=false;cancelAnimationFrame(videoFrame.current);audio.getTracks().forEach(t=>t.stop());combined.getTracks().forEach(t=>t.stop());setCameraRecording(false);const blob=new Blob(videoChunks.current,{type:recorder.mimeType||"video/webm"});if(blob.size>15*1024*1024){onNotice(tx("الفيديو أكبر من الحد المسموح (15 ميغابايت).","Video exceeds the 15 MB upload limit."));return;}const file=new File([blob],"funkshelf-video-"+Date.now()+".webm",{type:blob.type});closeInAppCamera();void sendAttachment(file,"file");};videoRecorder.current=recorder;recorder.start(250);}catch(error:any){setCameraRecording(false);onNotice(error?.name==="NotAllowedError"?tx("اسمح باستخدام الميكروفون لتسجيل صوت الفيديو.","Allow microphone access to record video audio."):tx("تعذر بدء الفيديو: ","Could not start video: ")+(error?.message||""));}}
+ async function captureCameraPhoto(){const video=cameraVideo.current;if(!video||!video.videoWidth)return;const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;const ctx=canvas.getContext("2d");if(!ctx)return;ctx.save();ctx.filter=cameraPortrait?"contrast(1.06) saturate(1.08) brightness(1.03)":cameraFilter;if(cameraFacing==="user"){ctx.translate(canvas.width,0);ctx.scale(-1,1);}ctx.drawImage(video,0,0,canvas.width,canvas.height);ctx.restore();const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,"image/jpeg",0.92));if(!blob){onNotice(tx("تعذر التقاط الصورة.","Could not capture the photo."));return;}const file=new File([blob],"funkshelf-camera-"+Date.now()+".jpg",{type:"image/jpeg"});closeInAppCamera();setPendingImage(file);setShowImageModePicker(true);}
+ async function startCameraVideo(){
+  const video=cameraVideo.current;
+  if(!video||!cameraStream.current)return;
+  let audio:MediaStream|null=null;
+  let combined:MediaStream|null=null;
+  try{
+   audio=await navigator.mediaDevices.getUserMedia({audio:true});
+   const canvas=document.createElement("canvas");
+   canvas.width=video.videoWidth||1280;
+   canvas.height=video.videoHeight||720;
+   const ctx=canvas.getContext("2d");
+   if(!ctx){audio.getTracks().forEach(t=>t.stop());return;}
+   videoDrawing.current=true;
+   const draw=()=>{
+    if(!videoDrawing.current)return;
+    ctx.save();
+    ctx.filter=cameraPortrait?"contrast(1.06) saturate(1.08)":cameraFilter;
+    if(cameraFacing==="user"){ctx.translate(canvas.width,0);ctx.scale(-1,1);}
+    ctx.drawImage(video,0,0,canvas.width,canvas.height);
+    ctx.restore();
+    videoFrame.current=requestAnimationFrame(draw);
+   };
+   setCameraRecording(true);
+   draw();
+   combined=new MediaStream([...canvas.captureStream(30).getVideoTracks(),...audio.getAudioTracks()]);
+   videoRecordingStream.current=combined;
+   const mime=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+   const recorderInstance=new MediaRecorder(combined,mime?{mimeType:mime}:undefined);
+   videoChunks.current=[];
+   recorderInstance.ondataavailable=e=>{if(e.data.size)videoChunks.current.push(e.data);};
+   recorderInstance.onerror=()=>{onNotice(tx("حدث خطأ أثناء تسجيل الفيديو.","An error occurred while recording video."));};
+   recorderInstance.onstop=()=>{
+    videoDrawing.current=false;
+    if(videoFrame.current)cancelAnimationFrame(videoFrame.current);
+    audio?.getTracks().forEach(t=>t.stop());
+    combined?.getTracks().forEach(t=>t.stop());
+    videoRecordingStream.current=null;
+    setCameraRecording(false);
+    const blob=new Blob(videoChunks.current,{type:recorderInstance.mimeType||"video/webm"});
+    if(blob.size>15*1024*1024){onNotice(tx("الفيديو أكبر من الحد المسموح (15 ميغابايت).","Video exceeds the 15 MB upload limit."));return;}
+    const file=new File([blob],"funkshelf-video-"+Date.now()+".webm",{type:blob.type});
+    closeInAppCamera();
+    void sendAttachment(file,"file");
+   };
+   videoRecorder.current=recorderInstance;
+   recorderInstance.start(250);
+  }catch(error:any){
+   audio?.getTracks().forEach(t=>t.stop());
+   combined?.getTracks().forEach(t=>t.stop());
+   videoRecordingStream.current=null;
+   videoDrawing.current=false;
+   if(videoFrame.current)cancelAnimationFrame(videoFrame.current);
+   setCameraRecording(false);
+   onNotice(error?.name==="NotAllowedError"?tx("اسمح باستخدام الميكروفون لتسجيل صوت الفيديو.","Allow microphone access to record video audio."):tx("تعذر بدء الفيديو: ","Could not start video: ")+(error?.message||""));
+  }
+ }
  function stopCameraVideo(){if(videoRecorder.current&&videoRecorder.current.state!=="inactive")videoRecorder.current.stop();}
  function chooseImageMode(viewLimit:number){const file=pendingImage;setPendingImage(null);setShowImageModePicker(false);if(file)void sendAttachment(file,"image",viewLimit);}
  async function openLimitedImage(message:Message){if(!client||!message.attachment_path)return;const limit=message.view_limit??(message.view_once?1:0);if(limit===0||(message.view_count??0)>=limit)return;const {data:link,error:linkError}=await client.storage.from("chat-attachments").createSignedUrl(message.attachment_path,20);if(linkError||!link?.signedUrl){onNotice(tx("تعذر فتح الصورة. ربما انتهت المشاهدات المتاحة.","Could not open the photo. Its available views may be used up."));return;}const {data,error}=await client.rpc("consume_direct_message_photo_view",{p_message_id:message.id});if(error||!data){onNotice(tx("انتهت المشاهدات المتاحة لهذه الصورة.","This photo has no views remaining."));return;}const stamp=new Date().toISOString();setMessages(prev=>prev.map(m=>m.id===message.id?{...m,view_count:(m.view_count??0)+1,viewed_at:m.viewed_at||stamp}:m));setPreviewImage({url:link.signedUrl,name:message.attachment_name||"funkshelf-image",viewOnce:true});}

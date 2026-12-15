@@ -1,4 +1,4 @@
-name: Publish FunkShelf Beta updates
+name: Publish FunkShelf Stable release
 
 on:
   workflow_run:
@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: funkshelf-beta-update-publishing
+  group: funkshelf-download-site
   cancel-in-progress: false
 
 jobs:
@@ -43,7 +43,7 @@ jobs:
         if: steps.version.outputs.publish == 'true'
         uses: actions/download-artifact@v4
         with:
-          name: FunkShelf-debug-apk
+          name: FunkShelf-release-apk
           path: release-files
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
@@ -59,10 +59,10 @@ jobs:
         if: steps.version.outputs.publish == 'true'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: beta-v1.1.${{ github.event.workflow_run.run_number }}
-          name: FunkShelf Beta 1.1.${{ github.event.workflow_run.run_number }}
-          prerelease: true
-          make_latest: false
+          tag_name: v1.1.${{ github.event.workflow_run.run_number }}
+          name: FunkShelf 1.1.${{ github.event.workflow_run.run_number }}
+          prerelease: false
+          make_latest: true
           files: FunkShelf.apk
           fail_on_unmatched_files: true
 
@@ -71,7 +71,7 @@ jobs:
         env:
           VERSION_CODE: ${{ github.event.workflow_run.run_number }}
           VERSION_NAME: 1.1.${{ github.event.workflow_run.run_number }}
-          TAG_NAME: beta-v1.1.${{ github.event.workflow_run.run_number }}
+          TAG_NAME: v1.1.${{ github.event.workflow_run.run_number }}
         run: |
           python3 - <<'PY'
           import json, os
@@ -79,7 +79,7 @@ jobs:
           version = int(os.environ["VERSION_CODE"])
           data = {
               "app": "FunkShelf",
-              "channel": "beta",
+              "channel": "stable",
               "versionName": os.environ["VERSION_NAME"],
               "versionCode": version,
               "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk",
@@ -95,7 +95,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/latest.json
           if ! git diff --cached --quiet; then
-            git commit -m "Publish FunkShelf Beta version metadata"
+            git commit -m "Publish FunkShelf stable release metadata"
             git push origin HEAD:main
           fi
 

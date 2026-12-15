@@ -50,7 +50,62 @@ jobs:
           print("Download page controls and required IDs validated.")
           PY
           node --check /tmp/funkshelf-download-page.js
+      - name: Audit Arabic and English separation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          app = Path("src/App.tsx").read_text(encoding="utf-8")
+          social = Path("src/SocialHub.tsx").read_text(encoding="utf-8")
+          auth = Path("src/AuthSecurity.tsx").read_text(encoding="utf-8")
+          site = Path("docs/index.html").read_text(encoding="utf-8")
+          required_app = [
+              'document.documentElement.lang=language',
+              'document.documentElement.dir=language==="ar"?"rtl":"ltr"',
+              'language==="ar"?ar:en',
+              'setLanguage(v=>v==="ar"?"en":"ar")'
+          ]
+          missing = [item for item in required_app if item not in app]
+          if missing:
+              raise SystemExit(f"App language switch/direction checks failed: {missing}")
+          required_site = [
+              'ar:{', 'en:{',
+              "document.documentElement.lang=language",
+              "document.documentElement.dir=language==='ar'?'rtl':'ltr'",
+              "localStorage.setItem('fs-language',language)"
+          ]
+          missing = [item for item in required_site if item not in site]
+          if missing:
+              raise SystemExit(f"Download site language checks failed: {missing}")
+          reversed_pairs = [
+              'tx("Original","أصلي")',
+              'tx("Crossover","تقاطع")',
+              'tx("YOUR PERSONAL SHELF","رفّك الشخصي")',
+              'tx("YOUR FUNKSHELF COLLECTION","مجموعتك في FunkShelf")'
+          ]
+          found = [item for item in reversed_pairs if item in app]
+          if found:
+              raise SystemExit(f"Arabic/English translation order is reversed: {found}")
+          for forbidden in [
+              'setNotice("Connect Supabase in deployment settings first.")',
+              'setNotice("Sign in and connect Supabase to submit a mod.")',
+              'setNotice(error?.message??"Welcome back!")',
+              '>Sign out</button>'
+          ]:
+              if forbidden in app:
+                  raise SystemExit(f"Hard-coded untranslated UI remains: {forbidden}")
+          capture_start = social.find("async function captureCameraPhoto()")
+          capture_end = social.find("async function startCameraVideo()", capture_start)
+          capture = social[capture_start:capture_end]
+          if capture_start < 0 or capture.count("ctx.drawImage(video") != 1:
+              raise SystemExit("Front-camera photo capture must draw the image exactly once.")
+          if "videoRecordingStream.current?.getTracks().forEach" not in social:
+              raise SystemExit("Camera recording streams must be stopped during cleanup.")
+          if 'tx("المصادقة الثنائية","TWO-FACTOR AUTHENTICATION")' not in auth:
+              raise SystemExit("Two-factor security heading is not localized.")
+          print("Arabic/English isolation and camera regression checks passed.")
+          PY
       - name: Build web assets
+
         env:
           VITE_SUPABASE_URL: https://ydwrsqhmervtmyiykesf.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_JrELecZ8RyjQ8HUEV-ZDdQ_kRtPnTbZ

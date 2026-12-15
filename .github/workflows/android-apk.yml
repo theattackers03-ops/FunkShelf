@@ -46,13 +46,13 @@ jobs:
       - name: Install Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Restore stable debug signing key for test upgrades
+      - name: Restore stable FunkShelf signing key for compatible updates
         uses: actions/cache@v4
         with:
           path: ~/.android/debug.keystore
           key: funkshelf-debug-keystore-v1
 
-      - name: Restore permanent Android signing key
+      - name: Restore the existing FunkShelf Android signing key
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
@@ -151,6 +151,37 @@ jobs:
           p.write_text("\n".join(lines) + "\n")
           PY
 
+      - name: Configure the signed Android Release variant
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("android/app/build.gradle")
+          source = path.read_text()
+          android_match = re.search(r"(?m)^android\\s*\\{", source)
+          if not android_match:
+              raise SystemExit("Could not locate the Android Gradle configuration.")
+          if "signingConfigs {" not in source:
+              signing = """\\n    signingConfigs {
+                  release {
+                      storeFile file(System.getProperty('user.home') + '/.android/debug.keystore')
+                      storePassword 'android'
+                      keyAlias 'androiddebugkey'
+                      keyPassword 'android'
+                  }
+              }
+          """
+              source = source[:android_match.end()] + signing + source[android_match.end():]
+          release_match = re.search(r"(?m)^(\\s*)release\\s*\\{", source)
+          if not release_match:
+              raise SystemExit("Could not locate the release build type.")
+          after_brace = release_match.end()
+          if "signingConfig signingConfigs.release" not in source[after_brace:after_brace+300]:
+              indent = release_match.group(1) + "    "
+              source = source[:after_brace] + "\\n" + indent + "signingConfig signingConfigs.release" + source[after_brace:]
+          path.write_text(source)
+          print("Release build will use the same signing identity as existing FunkShelf installations.")
+          PY
       - name: Generate square launcher icon choices and native switcher
         run: python3 scripts/setup-launcher-icons.py
 
@@ -216,21 +247,33 @@ jobs:
               p.write_text(s)
           PY
 
-      - name: Build debug APK
+      - name: Build signed Android Release APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: ./gradlew clean assembleRelease
 
-      - name: Upload APK
+      - name: Verify APK package, version, and signature
+        env:
+          EXPECTED_VERSION_CODE: ${{ github.run_number }}
+          EXPECTED_VERSION_NAME: 1.1.${{ github.run_number }}
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          test -x "$APKSIGNER"
+          BADGING="$("$AAPT" dump badging "$APK")"
+          grep -F "name='com.funkshelf.app' versionCode='$EXPECTED_VERSION_CODE' versionName='$EXPECTED_VERSION_NAME'" <<< "$BADGING"
+          if grep -q '^application-debuggable' <<< "$BADGING"; then
+            echo "::error::The Release APK is marked debuggable."
+            exit 1
+          fi
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+
+      - name: Upload signed Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: FunkShelf-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: FunkShelf-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
-
-      - name: Back up the stable Android debug signing key
-        uses: actions/upload-artifact@v4
-        with:
-          name: FunkShelf-debug-signing-key-backup-${{ github.run_number }}
-          path: ~/.android/debug.keystore
-          if-no-files-found: error
-          retention-days: 90
+          retention-days: 30
