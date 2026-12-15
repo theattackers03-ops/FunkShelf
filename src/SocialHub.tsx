@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { Search, UserPlus, Check, X, MessageCircle, Send, ArrowLeft, Users, ImagePlus, Mic, Square, Paperclip, Eye, Download, Trash2, Camera, Copy, Forward, Zap, SwitchCamera, Video, Aperture, RotateCcw, Sticker } from "lucide-react";
+import { Search, UserPlus, Check, X, MessageCircle, Send, ArrowLeft, Users, ImagePlus, Film, Mic, Square, Paperclip, Eye, Download, Trash2, Camera, Copy, Forward, Zap, SwitchCamera, Video, Aperture, RotateCcw, Sticker } from "lucide-react";
 
 type Profile = { user_id:string; username?:string|null; display_name:string|null; bio:string|null; avatar_url:string|null; banner_url?:string|null };
 type Friendship = { id:string; requester_id:string; addressee_id:string; status:"pending"|"accepted"|"declined" };
