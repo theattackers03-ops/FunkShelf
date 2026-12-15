@@ -114,6 +114,14 @@ export default function App(){
      if(data.kind==="friend_request"){setModal("social");return;}
      void openNotifications();
     }));
+    handles.push(await LocalNotifications.addListener("localNotificationActionPerformed",event=>{
+     const data=event.notification.extra??{};
+     if(data.kind==="app_updates"||data.versionCode){void inspectAppUpdate(true);return;}
+     if(data.kind==="bug_report"){setPendingAdminNotification(true);return;}
+     if(data.kind==="messages"&&typeof data.senderId==="string"){setPendingChatUserId(data.senderId);setModal("social");return;}
+     if(data.kind==="friend_request"){setModal("social");return;}
+     void openNotifications();
+    }));
     handles.push(await PushNotifications.addListener("pushNotificationReceived",event=>{
      const notification=event.notification;
      void (async()=>{try{const permission=await LocalNotifications.checkPermissions();if(permission.display==="granted")await LocalNotifications.schedule({notifications:[{id:Math.floor(Date.now()%2147483000),title:notification.title||"FunkShelf",body:notification.body||"",schedule:{at:new Date(Date.now()+300)},channelId:"default",extra:notification.data??{}}]});}catch(error){console.warn("Foreground notification display failed",error);}})();
