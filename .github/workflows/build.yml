@@ -62,7 +62,8 @@ jobs:
               'document.documentElement.lang=language',
               'document.documentElement.dir=language==="ar"?"rtl":"ltr"',
               'language==="ar"?ar:en',
-              'setLanguage(v=>v==="ar"?"en":"ar")'
+              'onClick={()=>setLanguage("ar")}' ,
+              'onClick={()=>setLanguage("en")}'
           ]
           missing = [item for item in required_app if item not in app]
           if missing:
