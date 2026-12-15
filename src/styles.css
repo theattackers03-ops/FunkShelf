@@ -1404,3 +1404,14 @@ button:after,.primary-btn:after,.secondary-btn:after,.icon-btn:after,.profile-bt
 }
 .bottom-nav .bottom-nav-glass:active{cursor:grabbing}
 .bottom-nav .bottom-nav-item{z-index:1!important}
+
+
+/* Keep the glass pill directly under the finger while dragging; animate only the snap. */
+.bottom-nav.glass-dragging .bottom-nav-glass{
+  transition:none!important;
+}
+.bottom-nav:not(.glass-dragging) .bottom-nav-glass{
+  transition:left .24s cubic-bezier(.2,.8,.2,1),opacity .12s ease,transform .12s ease!important;
+}
+html{scroll-behavior:smooth}
+button,a{-webkit-tap-highlight-color:transparent}
