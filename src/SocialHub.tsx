@@ -12,7 +12,7 @@ let stickerSegmenterPromise: Promise<any> | null = null;
 async function createAutoCutoutSticker(file:File):Promise<Blob>{
  const {FilesetResolver,ImageSegmenter}=await import("@mediapipe/tasks-vision");
  if(!stickerSegmenterPromise){
-  stickerSegmenterPromise=FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm").then((vision:any)=>ImageSegmenter.createFromOptions(vision,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/image_segmenter/deeplab_v3/float32/latest/deeplab_v3.tflite",delegate:"GPU"},runningMode:"IMAGE",outputCategoryMask:false,outputConfidenceMasks:true})).catch(()=>FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm").then((vision:any)=>ImageSegmenter.createFromOptions(vision,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/image_segmenter/deeplab_v3/float32/latest/deeplab_v3.tflite",delegate:"CPU"},runningMode:"IMAGE",outputCategoryMask:false,outputConfidenceMasks:true})));
+  stickerSegmenterPromise=FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm").then((vision:any)=>ImageSegmenter.createFromOptions(vision,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/image_segmenter/deeplab_v3/float32/latest/deeplab_v3.tflite",delegate:"CPU"},runningMode:"IMAGE",outputCategoryMask:false,outputConfidenceMasks:true}));
  }
  const segmenter=await stickerSegmenterPromise;
  const bitmap=await createImageBitmap(file);
@@ -20,10 +20,10 @@ async function createAutoCutoutSticker(file:File):Promise<Blob>{
  const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
  const ctx=canvas.getContext("2d");if(!ctx){bitmap.close();throw new Error("Canvas unavailable");}
  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
- const result=await new Promise<any>((resolve,reject)=>{try{segmenter.segment(canvas,(value:any)=>resolve(value));}catch(error){reject(error);}});
+ const result=segmenter.segment(canvas);
  const masks=result?.confidenceMasks??[];if(masks.length<2)throw new Error("No foreground mask returned");
  const maskWidth=masks[0].width,maskHeight=masks[0].height;
- const dataMasks=masks.slice(1).map((mask:any)=>mask.getAsFloat32Array());
+ const dataMasks=masks.slice(1).map((mask:any)=>{const data=new Float32Array(mask.getAsFloat32Array());mask.close();return data;});if(masks[0])masks[0].close();
  const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);let kept=0;
  for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){
   const mx=Math.min(maskWidth-1,Math.floor(x*maskWidth/canvas.width));
