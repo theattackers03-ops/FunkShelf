@@ -1845,3 +1845,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-sticker-empty{margin:18px 6px;text-align:center;color:var(--muted);font-size:13px}
 .ig-sticker-create{min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);font-weight:700}
 @media(max-width:380px){.ig-sticker-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ig-sticker-picker-card{padding:11px}}
+
+/* Sticker tray is docked to the message composer like Instagram, not a modal */
+.ig-sticker-tray{flex:0 0 auto;display:flex;flex-direction:column;gap:10px;max-height:min(34dvh,270px);padding:11px 13px 9px;border-top:1px solid var(--line);background:var(--panel);animation:ig-menu-in .16s ease-out both}
+.ig-sticker-tray .ig-sticker-grid{grid-template-columns:repeat(6,minmax(0,1fr));max-height:190px;overflow-y:auto}
+.ig-sticker-tray .ig-sticker-create{width:100%;min-height:36px;font-size:12px}
+.ig-sticker-tray .ig-sticker-picker-header button{font-size:22px}
+@media(max-width:420px){.ig-sticker-tray{padding:9px 10px 7px}.ig-sticker-tray .ig-sticker-grid{grid-template-columns:repeat(5,minmax(0,1fr));max-height:156px}}
