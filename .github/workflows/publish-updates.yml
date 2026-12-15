@@ -125,8 +125,13 @@ jobs:
             -H "Content-Type: application/json" \
             -H "x-funkshelf-internal-key: $SUPABASE_SERVICE_ROLE_KEY" \
             --data "$payload")
-          status="${response##*
-
+          status="${response##*$'\n'}"
+          body="${response%$'\n'*}"
+          echo "$body"
+          if [[ ! "$status" =~ ^2[0-9][0-9]$ ]]; then
+            echo "::error::App update push failed with HTTP $status. Check Supabase internal-key verification and function logs."
+            exit 1
+          fi
       - name: Deploy download website to Cloudflare Pages
         if: steps.version.outputs.publish == 'true' && env.CF_PAGES_DEPLOY_ENABLED == 'true'
         env:
