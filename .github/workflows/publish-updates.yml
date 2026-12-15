@@ -9,6 +9,7 @@ on:
 permissions:
   actions: read
   contents: write
+  id-token: write
 
 concurrency:
   group: funkshelf-beta-update-publishing
@@ -114,27 +115,14 @@ jobs:
         if: steps.version.outputs.publish == 'true'
         continue-on-error: true
         env:
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           VERSION_NAME: 1.1.${{ github.event.workflow_run.run_number }}
         run: |
-          if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
-            echo "::warning::SUPABASE_SERVICE_ROLE_KEY is not configured; update push was skipped."
+          oidc_response=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=funkshelf-update-publisher")
+          oidc_token=$(python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])' <<< "$oidc_response")
+          if [ -z "$oidc_token" ]; then
+            echo "::warning::Could not obtain GitHub Actions OIDC token; update push was skipped."
             exit 0
           fi
-          python3 - <<'PY'
-          import os, json, base64
-          token = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
-          parts = token.split(".")
-          if len(parts) == 3:
-              try:
-                  payload = parts[1] + "=" * (-len(parts[1]) % 4)
-                  claims = json.loads(base64.urlsafe_b64decode(payload))
-                  print("Push credential format: JWT; alg=" + str(claims.get("alg", "n/a")) + "; role=" + str(claims.get("role", "n/a")))
-              except Exception:
-                  print("Push credential format: malformed JWT")
-          else:
-              print("Push credential format: non-JWT key")
-          PY
           payload=$(python3 - <<'PY'
           import json, os
           v = os.environ["VERSION_NAME"]
@@ -147,12 +135,12 @@ jobs:
           }))
           PY
           )
-          response=$(curl -sS -w '\\n%{http_code}' -X POST "https://ydwrsqhmervtmyiykesf.supabase.co/functions/v1/send-push-notification" \
+          response=$(curl -sS -w '\n%{http_code}' -X POST "https://ydwrsqhmervtmyiykesf.supabase.co/functions/v1/send-push-notification" \
             -H "Content-Type: application/json" \
-            -H "x-funkshelf-internal-key: $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "x-funkshelf-github-oidc: $oidc_token" \
             --data "$payload")
-          status="${response##*$'\\n'}"
-          body="${response%$'\\n'*}"
+          status="${response##*$'\n'}"
+          body="${response%$'\n'*}"
           echo "$body"
           if [[ ! "$status" =~ ^2[0-9][0-9]$ ]]; then
             echo "::warning::Update push failed with HTTP $status; the APK and latest-version metadata remain published."
