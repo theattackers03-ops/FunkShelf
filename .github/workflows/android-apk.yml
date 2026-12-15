@@ -119,6 +119,9 @@ jobs:
       - name: Add native APK installer action
         run: python3 scripts/setup-apk-installer.py
 
+      - name: Configure FS status-bar notification icon
+        run: python3 scripts/setup-notification-icon.py
+
       - name: Sync Capacitor
         run: npx cap sync android
 
