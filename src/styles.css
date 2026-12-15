@@ -1782,3 +1782,27 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(max-width:600px){
   .language-toggle{min-width:38px!important;padding-inline:7px!important}
 }
+
+
+/* Quoted replies and swipe-to-reply affordance */
+.ig-reply-quote{
+ display:flex;flex-direction:column;gap:3px;width:100%;max-width:100%;
+ margin:0 0 8px;padding:8px 10px;text-align:start;
+ border:0;border-inline-start:3px solid var(--accent,#38bdf8);
+ border-radius:8px;background:color-mix(in srgb,var(--accent,#38bdf8) 13%,transparent);
+ color:inherit;cursor:pointer;overflow:hidden;
+}
+.ig-reply-quote b{font-size:11px;color:var(--accent,#38bdf8)}
+.ig-reply-quote span{font-size:12px;opacity:.82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ig-reply-compose{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ margin:0 10px 8px;padding:9px 12px;
+ border:1px solid var(--border-color,var(--line,#28415f));border-inline-start:3px solid var(--accent,#38bdf8);
+ border-radius:12px;background:var(--surface-2,var(--panel2,#12223b));color:var(--text-color,var(--text,#f4f8ff));
+}
+.ig-reply-compose>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ig-reply-compose b{font-size:12px;color:var(--accent,#38bdf8)}
+.ig-reply-compose span{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(72vw,440px)}
+.ig-reply-compose>button{flex:0 0 30px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+.ig-message-bubble{touch-action:pan-y}
+.ig-reply-quote:focus-visible,.ig-reply-compose>button:focus-visible{outline:2px solid var(--accent,#38bdf8);outline-offset:2px}
