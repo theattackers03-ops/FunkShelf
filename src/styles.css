@@ -1852,3 +1852,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-sticker-tray .ig-sticker-create{width:100%;min-height:36px;font-size:12px}.ig-sticker-create-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ig-sticker-tray .ig-sticker-picker-header button{font-size:22px}
 @media(max-width:420px){.ig-sticker-tray{padding:9px 10px 7px}.ig-sticker-tray .ig-sticker-grid{grid-template-columns:repeat(5,minmax(0,1fr));max-height:156px}}
+
+
+/* Instagram-style oversized emoji burst on long press. */
+.ig-reaction-burst{position:fixed;inset:0;z-index:180;display:grid;place-items:center;pointer-events:none;overflow:hidden}.ig-reaction-burst span{display:block;font-size:clamp(104px,30vw,180px);line-height:1;filter:drop-shadow(0 12px 22px rgba(0,0,0,.28));transform-origin:center;animation:ig-reaction-burst-pop .82s cubic-bezier(.16,.82,.24,1) both}@keyframes ig-reaction-burst-pop{0%{opacity:0;transform:scale(.12) rotate(-18deg)}22%{opacity:1;transform:scale(1.28) rotate(8deg)}42%{transform:scale(.92) rotate(-5deg)}62%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{opacity:0;transform:scale(1.65) translateY(-24px) rotate(8deg)}}@media(prefers-reduced-motion:reduce){.ig-reaction-burst span{animation-duration:.01ms}}
