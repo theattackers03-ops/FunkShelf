@@ -184,6 +184,23 @@ jobs:
           print("Android microphone and audio-settings permissions configured.")
           PY
 
+      - name: Add camera permission for live camera
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permission = "android.permission.CAMERA"
+          if f'android:name="{permission}"' not in s:
+              line = f'    <uses-permission android:name="{permission}" />'
+              s, count = re.subn(r'(<manifest[^>]*>)', lambda match: match.group(1) + "\\n" + line, s, count=1)
+              if count != 1:
+                  raise SystemExit("Could not insert CAMERA permission into AndroidManifest.xml")
+              p.write_text(s)
+          print("Android camera permission configured.")
+          PY
+
       - name: Register OAuth deep link
         run: |
           python3 - <<'PY'
