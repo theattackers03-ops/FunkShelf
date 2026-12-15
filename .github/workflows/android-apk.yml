@@ -194,7 +194,7 @@ jobs:
           permission = "android.permission.CAMERA"
           if f'android:name="{permission}"' not in s:
               line = f'    <uses-permission android:name="{permission}" />'
-              s, count = re.subn(r'(<manifest[^>]*>)', lambda match: match.group(1) + "\\n" + line, s, count=1)
+              s, count = re.subn(r'(<manifest[^>]*>)', lambda match: match.group(1) + "\n" + line, s, count=1)
               if count != 1:
                   raise SystemExit("Could not insert CAMERA permission into AndroidManifest.xml")
               p.write_text(s)
