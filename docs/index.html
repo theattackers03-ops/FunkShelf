@@ -15,7 +15,12 @@ h1{font-size:clamp(30px,8vw,42px);letter-spacing:-1px;margin:0}h1 span{backgroun
 .tag{color:var(--muted);line-height:1.9;white-space:pre-line;margin:10px 0 20px}
 .pill{display:inline-flex;padding:8px 14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;font-size:13px;margin:0 0 18px}
 .download{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:17px;background:linear-gradient(100deg,var(--accent),var(--accent2));color:#061321;text-decoration:none;font-weight:900;font-size:17px;box-shadow:0 10px 30px #b52cff44}
-.download:hover{filter:brightness(1.1);transform:translateY(-1px)}\n.preferences{display:flex;justify-content:flex-end;gap:8px;margin:0 0 18px}\n.preference{min-height:38px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font:700 12px system-ui;cursor:pointer}\n.preference:focus-visible,.download:focus-visible,.secondary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}\n:root[dir="rtl"] .features{direction:rtl}\n:root[dir="ltr"] .features{direction:ltr}
+.download:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.preferences{display:flex;justify-content:flex-end;gap:8px;margin:0 0 18px}
+.preference{min-height:38px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font:700 12px system-ui;cursor:pointer}
+.preference:focus-visible,.download:focus-visible,.secondary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+:root[dir="rtl"] .features{direction:rtl}
+:root[dir="ltr"] .features{direction:ltr}
 .secondary{display:block;color:var(--accent2);text-decoration:none;margin:17px auto 0;font-size:13px}.secondary:hover{color:#ff75df}
 .status{min-height:22px;margin-top:13px;color:var(--muted);font-size:13px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:25px 0 0}
@@ -65,8 +70,8 @@ footer{margin-top:23px;color:var(--muted);font-size:11px;line-height:1.8}
 const translations={
  ar:{
   language:"EN",themeAuto:"◐ تلقائي",themeLight:"☀ فاتح",themeDark:"☾ داكن",
-  title:"FunkShelf — مركز التحميل",tagline:"كل موداتك المفضلة في مكان واحد.\\nحمّل أحدث إصدار من تطبيق FunkShelf للأندرويد.",
-  profileStart:"هذا رابط ملف ",profileEnd:" على FunkShelf.\\nحمّل التطبيق لفتح الملف الشخصي مباشرة.",
+  title:"FunkShelf — مركز التحميل",tagline:"كل موداتك المفضلة في مكان واحد.\nحمّل أحدث إصدار من تطبيق FunkShelf للأندرويد.",
+  profileStart:"هذا رابط ملف ",profileEnd:" على FunkShelf.\nحمّل التطبيق لفتح الملف الشخصي مباشرة.",
   checking:"قناة الاختبار Beta · جارٍ التحقق من أحدث إصدار…",unavailable:"معلومات الإصدار غير متاحة مؤقتاً",
   download:"⬇ تحميل التحديث الآن APK",downloadVersion:"⬇ تحميل التحديث {version} APK",
   profileDownload:"⬇ تحميل FunkShelf لفتح الملف الشخصي",release:"تفاصيل التحديث",notes:"يتم تنزيل ملف APK مباشرة من موقع FunkShelf. يمكنك تثبيته فوق الإصدار السابق دون حذف التطبيق.",
@@ -74,14 +79,14 @@ const translations={
   channel:"قناة التحديث: {channel} · رقم البناء {code}",status:"ملف APK التجريبي متاح. ثبّت التحديث فوق النسخة الحالية ولا تحذفها.",
   error:"تعذّر جلب معلومات الإصدار. يمكنك المحاولة مجدداً لاحقاً.",
   mods:"مودات وإضافات",community:"مجتمع اللاعبين",updates:"تحديثات مستمرة",
-  footer:"FunkShelf · THE FNF MOD UNIVERSE\\nإذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.",
+  footer:"FunkShelf · THE FNF MOD UNIVERSE\nإذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.",
   profileFooter:"بعد تثبيت FunkShelf، افتح رابط الملف الشخصي مرة أخرى داخل التطبيق لعرض الحساب مباشرة.",
   channelBeta:"تجريبية Beta",channelStable:"رسمية Stable"
  },
  en:{
   language:"عربي",themeAuto:"◐ System",themeLight:"☀ Light",themeDark:"☾ Dark",
-  title:"FunkShelf — Download Center",tagline:"All your favourite mods in one place.\\nDownload the latest FunkShelf Android app.",
-  profileStart:"This is the FunkShelf profile link for ",profileEnd:".\\nInstall the app to open this profile directly.",
+  title:"FunkShelf — Download Center",tagline:"All your favourite mods in one place.\nDownload the latest FunkShelf Android app.",
+  profileStart:"This is the FunkShelf profile link for ",profileEnd:".\nInstall the app to open this profile directly.",
   checking:"Beta channel · Checking the latest version…",unavailable:"Version information is temporarily unavailable",
   download:"⬇ Download APK",downloadVersion:"⬇ Download update {version} APK",
   profileDownload:"⬇ Download FunkShelf to open profile",release:"Release details",notes:"The APK is downloaded directly from the FunkShelf site. Install it over your previous version without uninstalling the app.",
@@ -89,7 +94,7 @@ const translations={
   channel:"Update channel: {channel} · Build {code}",status:"Beta APK is available. Install over your current version; do not uninstall it.",
   error:"Could not retrieve version information. Please try again later.",
   mods:"Mods & add-ons",community:"Player community",updates:"Regular updates",
-  footer:"FunkShelf · THE FNF MOD UNIVERSE\\nIf the download does not start, tap the download button again. Allow installs from this source when Android asks.",
+  footer:"FunkShelf · THE FNF MOD UNIVERSE\nIf the download does not start, tap the download button again. Allow installs from this source when Android asks.",
   profileFooter:"After installing FunkShelf, open the profile link again inside the app to view the account directly.",
   channelBeta:"Beta",channelStable:"Stable"
  }
