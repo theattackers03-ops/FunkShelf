@@ -1,8 +1,8 @@
 {
   "app": "FunkShelf",
   "channel": "beta",
-  "versionName": "1.1.368",
-  "versionCode": 368,
+  "versionName": "1.1.375",
+  "versionCode": 375,
   "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk",
-  "releaseUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/tag/beta-v1.1.368"
+  "releaseUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/tag/beta-v1.1.375"
 }
