@@ -1706,3 +1706,15 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-image-viewer-toolbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .ig-image-viewer-toolbar button{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid #ffffff35;border-radius:13px;background:#ffffff12;color:#fff;cursor:pointer}
 .ig-image-viewer>img{display:block;max-width:100%;max-height:calc(100% - 64px);width:auto;height:auto;object-fit:contain;border-radius:8px}
+
+
+/* Camera capture and Instagram-style view-once photo choices */
+.chat-view-once-trigger{display:flex;align-items:center;gap:8px;max-width:260px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface,rgba(127,127,127,.12));color:var(--text);font:inherit;font-size:13px;text-align:start;cursor:pointer}
+.chat-view-once-trigger:disabled{opacity:.7;cursor:default}
+.ig-image-mode-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(10px)}
+.ig-image-mode-card{width:min(100%,360px);display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);box-shadow:0 20px 70px #0007}
+.ig-image-mode-card>b{font-size:16px;margin-bottom:4px}
+.ig-image-mode-card>button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--surface,rgba(127,127,127,.1));color:var(--text);text-align:start;font:inherit;cursor:pointer}
+.ig-image-mode-card>button span{display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:600}
+.ig-image-mode-card>button small{font-size:11px;font-weight:400;color:var(--muted)}
+.ig-image-mode-card>button.ig-image-mode-cancel{justify-content:center;min-height:42px;background:transparent;color:var(--muted);font-size:13px}
