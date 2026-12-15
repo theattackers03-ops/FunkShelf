@@ -1755,3 +1755,30 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-reaction-custom-row button,.ig-reaction-editor-actions>button:last-child{border:0;border-radius:10px;background:var(--neon,var(--lime));color:#06111a;padding:9px 15px;font-weight:800}
 .ig-reaction-editor-actions{display:flex;gap:8px;justify-content:flex-end}
 .ig-reaction-editor-actions button:disabled{opacity:.45}
+
+
+/* Release-readiness navigation alignment: use the real number of visible destinations. */
+.bottom-nav{
+  grid-template-columns:repeat(var(--glass-count,6),minmax(0,1fr))!important;
+}
+.bottom-nav .bottom-nav-glass{
+  width:calc(100% / var(--glass-count,6) - 7px)!important;
+  pointer-events:auto!important;
+}
+@media(max-width:600px){
+  .bottom-nav .bottom-nav-glass{
+    width:calc(100% / var(--glass-count,6) - 5px)!important;
+  }
+}
+.language-toggle{
+  flex:0 0 auto!important;
+  min-width:42px!important;
+  width:auto!important;
+  padding-inline:9px!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  letter-spacing:.2px;
+}
+@media(max-width:600px){
+  .language-toggle{min-width:38px!important;padding-inline:7px!important}
+}
