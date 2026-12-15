@@ -91,6 +91,9 @@ export default function App(){
     const permission=await PushNotifications.checkPermissions();
     if(permission.receive!=="granted")return;
     await PushNotifications.createChannel({id:"default",name:"FunkShelf",description:"FunkShelf messages and alerts",importance:5,visibility:1,sound:"default",vibration:true});
+    await LocalNotifications.createChannel({id:"default",name:"FunkShelf",description:"FunkShelf messages and alerts",importance:5,visibility:1,sound:"default",vibration:true});
+    const localPermission=await LocalNotifications.checkPermissions();
+    if(localPermission.display==="prompt")await LocalNotifications.requestPermissions();
     await PushNotifications.register();
     const saved=localStorage.getItem("fs-fcm-token");
     if(saved&&user?.id&&supabase){
