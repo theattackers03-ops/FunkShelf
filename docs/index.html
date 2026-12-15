@@ -26,11 +26,11 @@ h1{font-size:clamp(30px,8vw,42px);letter-spacing:-1px;margin:0}h1 span{backgroun
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:25px 0 0}
 .feature{padding:12px 5px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);font-size:12px}
 .feature b{display:block;color:var(--accent2);font-size:18px;margin-bottom:4px}
-footer{margin-top:23px;color:var(--muted);font-size:11px;line-height:1.8}
+footer{margin-top:23px;color:var(--muted);font-size:11px;line-height:1.8;white-space:pre-line}
 @media(max-width:420px){body{padding:13px}main{padding:25px 17px 22px;border-radius:24px}.mark{width:124px;height:124px}}
 </style></head>
-<body><main><div class="preferences" aria-label="Page preferences"><button class="preference" id="language-toggle" type="button">EN</button><button class="preference" id="theme-toggle" type="button">◐ Auto</button></div>
-<svg class="mark" viewBox="0 0 160 160" role="img" aria-label="FunkShelf purple headphone mascot">
+<body><main><div class="preferences" id="page-preferences" aria-label="تفضيلات الصفحة"><button class="preference" id="language-toggle" type="button">EN</button><button class="preference" id="theme-toggle" type="button">◐ Auto</button></div>
+<svg class="mark" id="brand-mark" viewBox="0 0 160 160" role="img" aria-label="شعار FunkShelf">
 <defs>
  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2b0750"/><stop offset=".55" stop-color="#8e12d8"/><stop offset="1" stop-color="#160523"/></linearGradient>
  <radialGradient id="flame"><stop stop-color="#ff28c8" stop-opacity=".9"/><stop offset="1" stop-color="#b52cff" stop-opacity="0"/></radialGradient>
@@ -62,14 +62,14 @@ footer{margin-top:23px;color:var(--muted);font-size:11px;line-height:1.8}
 <a class="download" id="download" href="https://funkshelf-download.pages.dev/FunkShelf.apk" aria-label="تحميل تحديث FunkShelf APK">⬇ تحميل التحديث الآن APK</a>
 <a class="secondary" id="release" href="#changelog">تفاصيل التحديث</a>
 <div class="status" id="status" aria-live="polite"></div>
-<section id="changelog" class="feature" style="margin-top:14px;text-align:right"><b style="font-size:15px">تفاصيل التحديث</b><p id="release-notes" style="margin:8px 0 0;line-height:1.8">يتم تنزيل ملف APK مباشرة من موقع FunkShelf. يمكنك تثبيته فوق الإصدار السابق دون حذف التطبيق.</p><p id="release-channel" style="margin:6px 0 0">قناة التحديث: Beta</p></section>
+<section id="changelog" class="feature" style="margin-top:14px;text-align:right"><b id="changelog-title" style="font-size:15px">تفاصيل التحديث</b><p id="release-notes" style="margin:8px 0 0;line-height:1.8">يتم تنزيل ملف APK مباشرة من موقع FunkShelf. يمكنك تثبيته فوق الإصدار السابق دون حذف التطبيق.</p><p id="release-channel" style="margin:6px 0 0">قناة التحديث: Beta</p></section>
 <div class="features"><div class="feature"><b>FNF</b><span id="feature-mods">مودات وإضافات</span></div><div class="feature"><b>FS</b><span id="feature-community">مجتمع اللاعبين</span></div><div class="feature"><b>↻</b><span id="feature-updates">تحديثات مستمرة</span></div></div>
 <footer id="footer-note">FunkShelf · THE FNF MOD UNIVERSE<br>إذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.</footer>
 </main>
 <script>
 const translations={
  ar:{
-  language:"EN",themeAuto:"◐ تلقائي",themeLight:"☀ فاتح",themeDark:"☾ داكن",
+  language:"EN",preferences:"تفضيلات الصفحة",brandLabel:"شعار FunkShelf",metaDescription:"حمّل أحدث إصدار من FunkShelf للأندرويد.",changelogTitle:"تفاصيل التحديث",themeAuto:"◐ تلقائي",themeLight:"☀ فاتح",themeDark:"☾ داكن",
   title:"FunkShelf — مركز التحميل",tagline:"كل موداتك المفضلة في مكان واحد.\nحمّل أحدث إصدار من تطبيق FunkShelf للأندرويد.",
   profileStart:"هذا رابط ملف ",profileEnd:" على FunkShelf.\nحمّل التطبيق لفتح الملف الشخصي مباشرة.",
   checking:"قناة الاختبار Beta · جارٍ التحقق من أحدث إصدار…",unavailable:"معلومات الإصدار غير متاحة مؤقتاً",
@@ -84,7 +84,7 @@ const translations={
   channelBeta:"تجريبية Beta",channelStable:"رسمية Stable"
  },
  en:{
-  language:"عربي",themeAuto:"◐ System",themeLight:"☀ Light",themeDark:"☾ Dark",
+  language:"عربي",preferences:"Page preferences",brandLabel:"FunkShelf logo",metaDescription:"Download the latest FunkShelf Android app.",changelogTitle:"Release details",themeAuto:"◐ System",themeLight:"☀ Light",themeDark:"☾ Dark",
   title:"FunkShelf — Download Center",tagline:"All your favourite mods in one place.\nDownload the latest FunkShelf Android app.",
   profileStart:"This is the FunkShelf profile link for ",profileEnd:".\nInstall the app to open this profile directly.",
   checking:"Beta channel · Checking the latest version…",unavailable:"Version information is temporarily unavailable",
@@ -119,6 +119,12 @@ function render(){
  document.documentElement.lang=language;
  document.documentElement.dir=language==='ar'?'rtl':'ltr';
  document.title=t.title;
+ const description=document.querySelector('meta[name="description"]');if(description)description.content=t.metaDescription;
+ byId('page-preferences').setAttribute('aria-label',t.preferences);
+ byId('brand-mark').setAttribute('aria-label',t.brandLabel);
+ byId('changelog-title').textContent=t.changelogTitle;
+ byId('language-toggle').setAttribute('aria-label',t.language);
+ byId('theme-toggle').setAttribute('aria-label',t.themeAuto+' / '+t.themeLight+' / '+t.themeDark);
  byId('language-toggle').textContent=t.language;
  byId('tagline').textContent=requestedProfile?t.profileStart+'@'+safeProfile+t.profileEnd:t.tagline;
  byId('release').textContent=t.release;
