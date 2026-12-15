@@ -57,7 +57,39 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  useEffect(()=>{if(!client||!userId||!initialFriendUserId)return;let active=true;void client.from("user_profiles").select("user_id,username,display_name,bio,avatar_url,banner_url").eq("user_id",initialFriendUserId).maybeSingle().then(({data})=>{if(active&&data){setSelected(data as Profile);onInitialFriendOpened?.();}});return()=>{active=false;};},[client,userId,initialFriendUserId,onInitialFriendOpened]);
  const display=(p:Profile|null)=>p?.display_name?.trim()||tx("عضو FunkShelf","FunkShelf member");
  return <div className="social-hub">
-  {selected?<><button className="secondary-btn" onClick={()=>setSelected(null)}><ArrowLeft size={16}/>{tx("العودة للأصدقاء","Back to friends")}</button><h2><MessageCircle size={20}/> {tx("محادثة مع","Chat with")} {display(selected)}</h2><div className="chat-messages">{messages.map(m=><div key={m.id} className={"chat-bubble "+(m.sender_id===userId?"mine":"theirs")}>{m.body&&<p>{m.body}</p>}{m.attachment_url&&m.attachment_type==="image"&&<a href={m.attachment_url} target="_blank" rel="noreferrer"><img className="chat-attachment-image" src={m.attachment_url} alt={m.attachment_name||tx("صورة","Image")}/></a>}{m.attachment_url&&m.attachment_type==="audio"&&<audio className="chat-attachment-audio" controls preload="metadata" src={m.attachment_url}/ >}{m.attachment_url&&m.attachment_type==="file"&&<a className="chat-attachment-file" href={m.attachment_url} target="_blank" rel="noreferrer" download={m.attachment_name||undefined}><Paperclip size={15}/> {m.attachment_name||tx("تنزيل الملف","Download file")}</a>}{m.attachment_path&&!m.attachment_url&&<small>{tx("المرفق غير متاح حالياً.","Attachment is not currently available.")}</small>}<small>{new Date(m.created_at).toLocaleString(language==="ar"?"ar":"en")}</small></div>)}{messages.length===0&&<p className="empty">{tx("ابدأ المحادثة برسالة ترسلها لصديقك.","Start the conversation by sending your friend a message.")}</p>}</div><form className="chat-compose" onSubmit={sendMessage}><input value={draft} onChange={e=>setDraft(e.target.value)} maxLength={4000} placeholder={tx("اكتب رسالتك...","Write a message...")}/><input ref={imageInput} hidden type="file" accept="image/*" onChange={e=>void onMediaPicked(e,"image")}/><input ref={fileInput} hidden type="file" accept="*/*" onChange={e=>void onMediaPicked(e,"file")}/><button type="button" className="secondary-btn chat-tool-btn" title={tx("إرسال صورة","Send image")} onClick={()=>imageInput.current?.click()} disabled={uploading}><ImagePlus size={17}/></button><button type="button" className="secondary-btn chat-tool-btn" title={tx("إرسال ملف","Send file")} onClick={()=>fileInput.current?.click()} disabled={uploading}><Paperclip size={17}/></button><button type="button" className={recording?"secondary-btn recording-btn":"secondary-btn chat-tool-btn"} title={recording?tx("إيقاف التسجيل","Stop recording"):tx("تسجيل رسالة صوتية","Record voice message")} onClick={()=>void toggleRecording()} disabled={uploading}>{recording?<Square size={16}/>:<Mic size={17}/>}</button><button className="primary-btn" disabled={uploading||!draft.trim()}><Send size={17}/></button>{uploading&&<small>{tx("جارٍ الرفع...","Uploading...")}</small>}</form></>:<>
+  {selected?<section className="ig-chat">
+    <header className="ig-chat-header">
+      <button className="ig-back" onClick={()=>setSelected(null)} aria-label={tx("العودة","Back")}><ArrowLeft size={21}/></button>
+      <button className="ig-chat-person" onClick={()=>onShowProfile?.(selected)}>
+       <span className="ig-avatar">{selected.avatar_url?<img src={selected.avatar_url} alt=""/>:<Users size={20}/>}<i/></span>
+       <span><b>{display(selected)}</b><small>@{selected.username||"user"}</small></span>
+      </button>
+      <div className="ig-header-actions"><button type="button" title={tx("معلومات الملف الشخصي","Profile information")} onClick={()=>onShowProfile?.(selected)}><Eye size={20}/></button></div>
+    </header>
+    <div className="ig-chat-scroll">
+      <div className="ig-profile-intro">
+       <span className="ig-large-avatar">{selected.avatar_url?<img src={selected.avatar_url} alt=""/>:<Users size={34}/>}</span>
+       <b>{display(selected)}</b><small>@{selected.username||"user"} · FunkShelf</small>
+       <button type="button" onClick={()=>onShowProfile?.(selected)}>{tx("عرض الملف الشخصي","View profile")}</button>
+      </div>
+      <div className="ig-message-list">{messages.map(m=><div key={m.id} className={"ig-message-row "+(m.sender_id===userId?"outgoing":"incoming")}><div className="ig-message-bubble">
+       {m.body&&<p>{m.body}</p>}
+       {m.attachment_url&&m.attachment_type==="image"&&<a href={m.attachment_url} target="_blank" rel="noreferrer"><img className="chat-attachment-image" src={m.attachment_url} alt={m.attachment_name||tx("صورة","Image")}/></a>}
+       {m.attachment_url&&m.attachment_type==="audio"&&<audio className="chat-attachment-audio" controls preload="metadata" src={m.attachment_url}/>}
+       {m.attachment_url&&m.attachment_type==="file"&&<a className="chat-attachment-file" href={m.attachment_url} target="_blank" rel="noreferrer" download={m.attachment_name||undefined}><Paperclip size={15}/> {m.attachment_name||tx("تنزيل الملف","Download file")}</a>}
+       {m.attachment_path&&!m.attachment_url&&<small>{tx("المرفق غير متاح حالياً.","Attachment is not currently available.")}</small>}
+       <small className="ig-message-time">{new Date(m.created_at).toLocaleTimeString(language==="ar"?"ar":"en",{hour:"2-digit",minute:"2-digit"})}</small>
+      </div></div>)}{messages.length===0&&<p className="ig-empty">{tx("هذه بداية محادثتكما. أرسل رسالة!","This is the beginning of your conversation. Say hello!")}</p>}</div>
+    </div>
+    <form className="ig-compose" onSubmit={sendMessage}>
+      <input ref={imageInput} hidden type="file" accept="image/*" onChange={e=>void onMediaPicked(e,"image")}/>
+      <input ref={fileInput} hidden type="file" accept="*/*" onChange={e=>void onMediaPicked(e,"file")}/>
+      <button type="button" title={tx("إرسال صورة","Send photo")} onClick={()=>imageInput.current?.click()} disabled={uploading}><ImagePlus size={21}/></button>
+      <button type="button" title={tx("إرفاق ملف","Attach file")} onClick={()=>fileInput.current?.click()} disabled={uploading}><Paperclip size={20}/></button>
+      <button type="button" className={recording?"is-recording":""} title={recording?tx("إيقاف التسجيل","Stop recording"):tx("تسجيل صوت","Record voice")} onClick={()=>void toggleRecording()} disabled={uploading}>{recording?<Square size={19}/>:<Mic size={20}/>}</button>
+      <div className="ig-input-wrap"><input value={draft} onChange={e=>setDraft(e.target.value)} maxLength={4000} placeholder={uploading?tx("جارٍ الرفع...","Uploading..."):tx("اكتب رسالة...","Message...")}/><button type="submit" disabled={uploading||!draft.trim()} aria-label={tx("إرسال","Send")}><Send size={20}/></button></div>
+    </form>
+   </section>:<>
    <h2><Users size={21}/> {tx("الأصدقاء والمحادثات","Friends & chats")}</h2>
    <form className="friend-search" onSubmit={searchPeople}><input value={term} onChange={e=>setTerm(e.target.value)} placeholder={tx("ابحث عن صديق باسم المستخدم (Username)...","Search friends by username...")} required/><button className="primary-btn" disabled={busy}><Search size={17}/> {tx("بحث","Search")}</button></form>
    {results.length>0&&<><h3>{tx("نتائج البحث","Search results")}</h3><div className="social-list">{results.map(p=><div className="social-person" key={p.user_id}><img src={p.avatar_url||""} alt="" onError={e=>{e.currentTarget.style.visibility="hidden";}}/><div><b>{display(p)}</b><small>@{p.username}</small><small>{p.bio||tx("مستخدم FunkShelf","FunkShelf user")}</small></div><button className="secondary-btn" onClick={()=>sendRequest(p)}><UserPlus size={16}/> {tx("إضافة","Add")}</button></div>)}</div></>}
