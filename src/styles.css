@@ -1636,3 +1636,17 @@ button,a{-webkit-tap-highlight-color:transparent}
   .ig-chat .ig-compose{gap:1px!important;padding-left:5px!important;padding-right:5px!important}
   .ig-chat .ig-compose > button{flex-basis:34px!important;width:34px!important;min-width:34px!important}
 }
+
+
+/* Private in-app image viewer and Instagram-style unsend controls */
+.chat-image-preview-trigger{display:block;max-width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:start}
+.chat-image-preview-trigger .chat-attachment-image{pointer-events:none}
+.ig-unsend-button{display:inline-grid;place-items:center;float:inline-end;margin:3px 0 0 8px;padding:3px;border:0;border-radius:6px;background:transparent;color:inherit;opacity:.7;cursor:pointer}
+.ig-unsend-button:hover{opacity:1;background:#0001}
+.ig-deleted-message{font-size:12px!important;font-style:italic;opacity:.72;display:flex;align-items:center;gap:7px}
+.ig-deleted-message i{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5}
+.ig-image-viewer{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));background:#05060af5;backdrop-filter:blur(12px)}
+.ig-image-viewer-toolbar{width:100%;max-width:1000px;display:flex;align-items:center;gap:12px;padding:8px 2px 14px;color:#fff}
+.ig-image-viewer-toolbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.ig-image-viewer-toolbar button{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid #ffffff35;border-radius:13px;background:#ffffff12;color:#fff;cursor:pointer}
+.ig-image-viewer>img{display:block;max-width:100%;max-height:calc(100% - 64px);width:auto;height:auto;object-fit:contain;border-radius:8px}
