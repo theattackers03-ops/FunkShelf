@@ -142,7 +142,7 @@ export default function App(){
    }catch(error){console.warn("FCM setup failed",error);}
   })();
   return()=>{active=false;for(const handle of handles)void handle.remove();};
- },[user?.id,language]);
+ },[user?.id,language,selectedIcon]);
  const UPDATE_PAGE_URL="https://funkshelf-download.pages.dev/";
  const UPDATE_INFO_URL=UPDATE_PAGE_URL+"latest.json";
  const CURRENT_APP_VERSION_CODE=0;
