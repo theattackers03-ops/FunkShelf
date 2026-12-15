@@ -39,6 +39,60 @@ async function createAutoCutoutSticker(file:File):Promise<Blob>{
  if(!blob)throw new Error("Could not create sticker image");return blob;
 }
 
+
+let stickerVideoSegmenterPromise: Promise<any> | null = null;
+async function createAutoCutoutVideoSticker(file:File):Promise<Blob>{
+ const {FilesetResolver,ImageSegmenter}=await import("@mediapipe/tasks-vision");
+ if(!MediaRecorder.isTypeSupported("video/webm;codecs=vp9"))throw new Error("Transparent animated stickers are not supported by this Android browser yet");
+ if(!stickerVideoSegmenterPromise){
+  stickerVideoSegmenterPromise=FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm").then((vision:any)=>ImageSegmenter.createFromOptions(vision,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/image_segmenter/deeplab_v3/float32/latest/deeplab_v3.tflite",delegate:"CPU"},runningMode:"VIDEO",outputCategoryMask:false,outputConfidenceMasks:true}));
+ }
+ const segmenter=await stickerVideoSegmenterPromise;
+ const video=document.createElement("video");video.muted=true;video.playsInline=true;video.preload="auto";
+ const url=URL.createObjectURL(file);video.src=url;
+ let stream:MediaStream|null=null;let raf=0;
+ try{
+  await new Promise<void>((resolve,reject)=>{video.onloadedmetadata=()=>resolve();video.onerror=()=>reject(new Error("Could not read video"));});
+  if(!Number.isFinite(video.duration)||video.duration<=0||video.duration>8)throw new Error("Video stickers must be 8 seconds or shorter");
+  const scale=Math.min(1,480/Math.max(video.videoWidth,video.videoHeight));
+  const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(video.videoWidth*scale));canvas.height=Math.max(1,Math.round(video.videoHeight*scale));
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)throw new Error("Canvas unavailable");
+  stream=canvas.captureStream(12);
+  const recorder=new MediaRecorder(stream,{mimeType:"video/webm;codecs=vp9",videoBitsPerSecond:900000});const chunks:BlobPart[]=[];
+  const recorded=new Promise<Blob>((resolve,reject)=>{recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder.onerror=()=>reject(new Error("Could not encode animated sticker"));recorder.onstop=()=>{const blob=new Blob(chunks,{type:"video/webm"});if(blob.size)resolve(blob);else reject(new Error("Empty animated sticker"));};});
+  let frameBusy=false;let lastTimestamp=-1;
+  const draw=()=>{
+   if(video.paused||video.ended)return;
+   if(!frameBusy&&video.readyState>=2){
+    frameBusy=true;
+    try{
+     const timestamp=Math.max(lastTimestamp+1,Math.round(video.currentTime*1000));lastTimestamp=timestamp;
+     const result=segmenter.segmentForVideo(video,timestamp);
+     ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(video,0,0,canvas.width,canvas.height);
+     const masks=result?.confidenceMasks??[];
+     if(masks.length>1){
+      const width=masks[0].width,height=masks[0].height;
+      const data=masks.slice(1).map((mask:any)=>{const values=new Float32Array(mask.getAsFloat32Array());mask.close();return values;});masks[0].close();
+      const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+      for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){
+       const mi=Math.min(height-1,Math.floor(y*height/canvas.height))*width+Math.min(width-1,Math.floor(x*width/canvas.width));
+       let confidence=0;for(const mask of data)confidence=Math.max(confidence,mask[mi]??0);
+       const index=(y*canvas.width+x)*4+3;pixels.data[index]=Math.round(pixels.data[index]*Math.max(0,Math.min(1,(confidence-0.22)/0.48)));
+      }
+      ctx.putImageData(pixels,0,0);
+     }else{for(const mask of masks)mask.close();}
+    }catch(error){console.warn("Video segmentation frame failed",error);}
+    finally{frameBusy=false;}
+   }
+   if(!video.ended&&!video.paused)raf=requestAnimationFrame(draw);
+  };
+  recorder.start(250);await video.play();draw();
+  await new Promise<void>(resolve=>{video.onended=()=>resolve();video.ontimeupdate=()=>{if(video.currentTime>=video.duration-0.04){video.pause();resolve();}};});
+  if(recorder.state!=="inactive")recorder.stop();
+  return await recorded;
+ }finally{cancelAnimationFrame(raf);stream?.getTracks().forEach(track=>track.stop());video.pause();video.removeAttribute("src");video.load();URL.revokeObjectURL(url);}
+}
+
 export default function SocialHub({client,userId,language="ar",onNotice,initialFriendUserId,onInitialFriendOpened,onShowProfile,onTokenBalanceChange}:{client:SupabaseClient|null;userId:string;language?:"ar"|"en";onNotice:(message:string)=>void;initialFriendUserId?:string|null;onInitialFriendOpened?:()=>void;onShowProfile?:(profile:Profile)=>void;onTokenBalanceChange?:(balance:number)=>void}){ const tx=(ar:string,en:string)=>language==="ar"?ar:en;
  const [term,setTerm]=useState("");
  const [results,setResults]=useState<Profile[]>([]);
@@ -141,7 +195,7 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  async function sendMessage(e:FormEvent){e.preventDefault();if(!client||!selected||!draft.trim())return;const body=draft.trim();setDraft("");await createMessage(body,null,null,null,0,replyTo?.id??null);}
  async function storeSticker(file:File,sourceMessageId:string|null=null):Promise<UserSticker>{if(!client)throw new Error("Chat is unavailable");const ext=file.type.includes("webm")?"webm":file.type.includes("mp4")?"mp4":file.type.includes("quicktime")?"mov":file.type.includes("webp")?"webp":file.type.includes("jpeg")?"jpg":"png";const path=userId+"/stickers/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;const {error:uploadError}=await client.storage.from("chat-attachments").upload(path,file,{contentType:file.type||"image/png",upsert:false});if(uploadError)throw uploadError;const label=(file.name.replace(/\\.[^.]+$/,"").trim()||tx("ملصق جديد","New sticker")).slice(0,80);const {data,error}=await client.from("user_stickers").insert({user_id:userId,storage_path:path,label,source_message_id:sourceMessageId}).select("id,user_id,storage_path,label,created_at").single();if(error||!data){await client.storage.from("chat-attachments").remove([path]);throw error||new Error("Could not save sticker");}const sticker=data as UserSticker;const {data:link}=await client.storage.from("chat-attachments").createSignedUrl(path,3600);if(link?.signedUrl)setStickerUrls(prev=>({...prev,[sticker.id]:link.signedUrl}));setMyStickers(prev=>[sticker,...prev]);return sticker;}
  async function saveMessageAsSticker(message:Message){if(!client||!message.attachment_path||message.attachment_type!=="sticker"||stickerSaving)return;setStickerSaving(true);try{let url=message.attachment_url;if(!url){const {data,error}=await client.storage.from("chat-attachments").createSignedUrl(message.attachment_path,120);if(error||!data?.signedUrl)throw error||new Error("Sticker unavailable");url=data.signedUrl;}const response=await fetch(url);if(!response.ok)throw new Error("Could not download sticker");const blob=await response.blob();const file=new File([blob],message.attachment_name||"sticker.png",{type:blob.type||"image/png"});await storeSticker(file,message.id);setOpenMessageMenu(null);onNotice(tx("أُضيف الستيكر إلى ملصقاتك.","Sticker added to My Stickers."));}catch(error:any){onNotice(tx("تعذر حفظ الستيكر: ","Could not save sticker: ")+(error?.message||""));}finally{setStickerSaving(false);}}
- async function createVideoSticker(file:File){if(!client||!selected||stickerProcessing)return;if(!file.type.startsWith("video/")){onNotice(tx("اختر ملف فيديو صالحاً.","Choose a valid video file."));return;}if(file.size>15*1024*1024){onNotice(tx("حجم الفيديو يجب ألا يتجاوز 15 ميغابايت.","Video must be 15 MB or smaller."));return;}setStickerProcessing(true);try{const duration=await new Promise<number>((resolve,reject)=>{const video=document.createElement("video");const url=URL.createObjectURL(file);video.preload="metadata";video.onloadedmetadata=()=>{const value=video.duration;URL.revokeObjectURL(url);resolve(value);};video.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Could not read video"));};video.src=url;});if(!Number.isFinite(duration)||duration>8){onNotice(tx("مدة ستيكر الفيديو يجب ألا تتجاوز 8 ثوانٍ.","Video stickers must be 8 seconds or shorter."));return;}const saved=await storeSticker(file);const sent=await createMessage("",saved.storage_path,"sticker",saved.label,0,null);if(sent){setStickerPickerOpen(false);onNotice(tx("تم إرسال فيديو الستيكر وحفظه في ملصقاتك.","Video sticker sent and saved to My Stickers."));}}catch(error:any){onNotice(tx("تعذر إنشاء ستيكر الفيديو: ","Could not create video sticker: ")+(error?.message||""));}finally{setStickerProcessing(false);}}
+ async function createVideoSticker(file:File){if(!client||!selected||stickerProcessing)return;if(!file.type.startsWith("video/")){onNotice(tx("اختر ملف فيديو صالحاً.","Choose a valid video file."));return;}if(file.size>15*1024*1024){onNotice(tx("حجم الفيديو يجب ألا يتجاوز 15 ميغابايت.","Video must be 15 MB or smaller."));return;}setStickerProcessing(true);try{onNotice(tx("جارٍ عزل الشخص وإزالة الخلفية من إطارات الفيديو...","AI is separating the subject from each video frame..."));const transparentBlob=await createAutoCutoutVideoSticker(file);const cleanName=(file.name.replace(/\\.[^.]+$/,"").trim()||"animated-sticker")+".webm";const transparentFile=new File([transparentBlob],cleanName,{type:"video/webm"});const saved=await storeSticker(transparentFile);const sent=await createMessage("",saved.storage_path,"sticker",saved.label,0,null);if(sent){setStickerPickerOpen(false);onNotice(tx("تم إنشاء الستيكر المتحرك بخلفية شفافة وإرساله وحفظه.","Transparent animated sticker created, sent, and saved."));}}catch(error:any){console.warn("Animated sticker cutout failed",error);onNotice(tx("تعذر إنشاء الستيكر المتحرك: ","Could not create animated sticker: ")+(error?.message||""));}finally{setStickerProcessing(false);}}
  async function createFullImageSticker(file:File){if(!client||!selected||stickerProcessing)return;setStickerProcessing(true);try{const saved=await storeSticker(file);const sent=await createMessage("",saved.storage_path,"sticker",saved.label,0,null);if(sent){setStickerPickerOpen(false);onNotice(tx("تم إرسال الصورة كاملة كستيكر وحفظها في ملصقاتك.","Full image sent as a sticker and saved to My Stickers."));}}catch(error:any){onNotice(tx("تعذر إنشاء الستيكر: ","Could not create sticker: ")+(error?.message||""));}finally{setStickerProcessing(false);}}
  async function createAndSendSticker(file:File){if(!client||!selected||stickerProcessing)return;setStickerProcessing(true);try{onNotice(tx("جارٍ قصّ العنصر من الصورة...","Cutting the subject from the photo..."));const blob=await createAutoCutoutSticker(file);const baseName=file.name.replace(/\\.[^.]+$/,"").trim()||"sticker";const stickerFile=new File([blob],baseName+"-sticker.png",{type:"image/png"});const saved=await storeSticker(stickerFile);const sent=await createMessage("",saved.storage_path,"sticker",saved.label,0,null);if(sent){setStickerPickerOpen(false);onNotice(tx("تم إنشاء الستيكر وإرساله وحفظه في مكتبتك.","Sticker created, sent, and saved to your library."));}}catch(error:any){console.warn("Sticker cutout failed",error);onNotice(tx("تعذر قصّ الصورة تلقائياً. جرّب صورة أوضح يظهر فيها العنصر بوضوح.","Automatic cutout failed. Try a clearer photo with a distinct subject."));}finally{setStickerProcessing(false);}}
  async function sendSavedSticker(sticker:UserSticker){if(!client||!selected||uploading)return;const ok=await createMessage("",sticker.storage_path,"sticker",sticker.label,0,null);if(ok)setStickerPickerOpen(false);}
