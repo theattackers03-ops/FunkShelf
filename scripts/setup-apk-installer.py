@@ -73,30 +73,39 @@ public class ApkInstallerPlugin extends Plugin {{
 }}
 """)
 
-if "ApkInstallerPlugin.class" not in source:
-    if "registerPlugin(WifiSettingsPlugin.class);" in source:
-        source = source.replace(
-            "registerPlugin(WifiSettingsPlugin.class);",
-            "registerPlugin(WifiSettingsPlugin.class);\n        registerPlugin(ApkInstallerPlugin.class);"
-        )
-    elif "public void onCreate(Bundle savedInstanceState)" in source:
-        source = source.replace(
-            "public void onCreate(Bundle savedInstanceState) {",
-            "public void onCreate(Bundle savedInstanceState) {\n        registerPlugin(ApkInstallerPlugin.class);"
-        )
-    else:
-        if "import com.getcapacitor.BridgeActivity;" not in source:
-            source = source.replace("package " + package + ";", "package " + package + ";\n\nimport com.getcapacitor.BridgeActivity;")
-        if "import android.os.Bundle;" not in source:
-            source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;")
-        source = re.sub(
-            r"public class MainActivity extends BridgeActivity\s*\{",
-            "public class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(Bundle savedInstanceState) {\n        registerPlugin(ApkInstallerPlugin.class);\n        super.onCreate(savedInstanceState);\n    }",
-            source, count=1
-        )
-    if "ApkInstallerPlugin.class" not in source:
-        raise SystemExit("Could not register ApkInstallerPlugin")
-    activity.write_text(source)
+# Capacitor local plugins must be registered before BridgeActivity.onCreate().
+# Replace any previous registration lines first, then add both local plugins exactly once.
+source = source.replace("        registerPlugin(WifiSettingsPlugin.class);\\n", "")
+source = source.replace("        registerPlugin(ApkInstallerPlugin.class);\\n", "")
+if "import com.getcapacitor.BridgeActivity;" not in source:
+    source = source.replace("package " + package + ";", "package " + package + ";\\n\\nimport com.getcapacitor.BridgeActivity;")
+if "import android.os.Bundle;" not in source:
+    source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\\nimport android.os.Bundle;")
+registration = """    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(WifiSettingsPlugin.class);
+        registerPlugin(ApkInstallerPlugin.class);
+        super.onCreate(savedInstanceState);
+    }"""
+if "public void onCreate(Bundle savedInstanceState)" in source:
+    source = re.sub(
+        r"    @Override\\s+public void onCreate\\(Bundle savedInstanceState\\)\\s*\\{.*?\\n    \\}",
+        registration,
+        source,
+        count=1,
+        flags=re.S
+    )
+else:
+    source = re.sub(
+        r"(public class MainActivity extends BridgeActivity\\s*\\{)",
+        r"\\1\\n" + registration,
+        source,
+        count=1
+    )
+if "registerPlugin(ApkInstallerPlugin.class);" not in source or "registerPlugin(WifiSettingsPlugin.class);" not in source:
+    raise SystemExit("Could not register both local Capacitor plugins in MainActivity")
+activity.write_text(source)
+print("Verified local Android plugins are registered in MainActivity before super.onCreate().")
 
 manifest = Path("android/app/src/main/AndroidManifest.xml")
 xml = manifest.read_text()
