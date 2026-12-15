@@ -1722,7 +1722,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 /* Message overflow menu: delete, copy, forward. */
 .ig-message-bubble{position:relative}
-.ig-message-menu{position:absolute;z-index:35;inset-inline-end:5px;bottom:calc(100% - 4px);display:flex;flex-direction:column;min-width:148px;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.ig-message-menu-dismiss{position:fixed;inset:0;z-index:34;width:100vw;height:100dvh;padding:0;border:0;background:transparent;cursor:default}.ig-message-menu{position:absolute;z-index:35;inset-inline-end:5px;bottom:calc(100% + 8px);display:flex;flex-direction:column;width:min(230px,calc(100vw - 28px));max-width:calc(100vw - 28px);max-height:min(62vh,420px);overflow-y:auto;overscroll-behavior:contain;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 12px 32px rgba(0,0,0,.28)}
 .ig-message-menu button{display:flex;align-items:center;gap:9px;width:100%;min-height:39px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:13px;text-align:start;cursor:pointer}
 .ig-message-menu button:hover{background:var(--surface,rgba(127,127,127,.12))}
 .ig-message-menu button.danger{color:#ef626d}
