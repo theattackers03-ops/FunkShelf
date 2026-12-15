@@ -7,7 +7,7 @@ if len(activities) != 1:
     raise SystemExit(f"Expected exactly one MainActivity.java, found {len(activities)}")
 activity = activities[0]
 source = activity.read_text()
-match = re.search(r"^package\\s+([\\w.]+);", source, re.M)
+match = re.search(r"^package\s+([\w.]+);", source, re.M)
 if not match:
     raise SystemExit("Could not determine MainActivity package")
 package = match.group(1)
@@ -164,13 +164,13 @@ public class MediaGalleryPlugin extends Plugin {
 
 if "MediaGalleryPlugin.class" not in source:
     if "import com.getcapacitor.BridgeActivity;" not in source:
-        source = source.replace("package " + package + ";", "package " + package + ";\\n\\nimport com.getcapacitor.BridgeActivity;")
+        source = source.replace("package " + package + ";", "package " + package + ";\n\nimport com.getcapacitor.BridgeActivity;")
     if "import android.os.Bundle;" not in source:
-        source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\\nimport android.os.Bundle;")
+        source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;")
     if "public void onCreate(Bundle savedInstanceState)" in source:
-        source = re.sub(r"(public void onCreate\\(Bundle savedInstanceState\\)\\s*\\{)", r"\\1\\n        registerPlugin(MediaGalleryPlugin.class);", source, count=1)
+        source = re.sub(r"(public void onCreate\(Bundle savedInstanceState\)\s*\{)", r"\1\n        registerPlugin(MediaGalleryPlugin.class);", source, count=1)
     else:
-        source = re.sub(r"(public class MainActivity extends BridgeActivity\\s*\\{)", r"\\1\\n    @Override\\n    public void onCreate(Bundle savedInstanceState) {\\n        registerPlugin(MediaGalleryPlugin.class);\\n        super.onCreate(savedInstanceState);\\n    }", source, count=1)
+        source = re.sub(r"(public class MainActivity extends BridgeActivity\s*\{)", r"\1\n    @Override\n    public void onCreate(Bundle savedInstanceState) {\n        registerPlugin(MediaGalleryPlugin.class);\n        super.onCreate(savedInstanceState);\n    }", source, count=1)
     if "MediaGalleryPlugin.class" not in source:
         raise SystemExit("Could not register MediaGalleryPlugin")
     activity.write_text(source)
@@ -184,6 +184,6 @@ permissions = [
 ]
 for permission in permissions:
     if f'android:name="{permission}"' not in xml:
-        xml = xml.replace("<application", f'<uses-permission android:name="{permission}" />\\n    <application', 1)
+        xml = xml.replace("<application", f'<uses-permission android:name="{permission}" />\n    <application', 1)
 manifest.write_text(xml)
 print("Registered FunkShelf native in-app media gallery and Android media permissions.")
