@@ -5,25 +5,26 @@
 <meta name="theme-color" content="#080b12"><meta name="description" content="حمّل أحدث إصدار من FunkShelf، مكتبة مودات Friday Night Funkin.">
 <title>FunkShelf — مركز التحميل</title>
 <style>
-:root{color-scheme:dark;--bg:#05020d;--panel:#0d0719;--panel2:#170b29;--line:#482078;--purple:#b52cff;--pink:#ff28c8;--muted:#b9a8cb;--cyan:#43d9ff}
+:root{color-scheme:dark;--bg:#050914;--panel:#0c1527;--panel2:#12223b;--line:#28415f;--purple:#3989ff;--pink:#29d7f2;--muted:#a8bad1;--cyan:#43d9ff;--text:#f4f8ff;--accent:#3989ff;--accent2:#29d7f2}
+:root[data-theme="light"]{color-scheme:light;--bg:#edf4ff;--panel:#ffffff;--panel2:#e4efff;--line:#ccd9ec;--purple:#2366cf;--pink:#078da9;--muted:#536780;--cyan:#087fba;--text:#15243a;--accent:#2366cf;--accent2:#078da9}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#35105b 0,transparent 48%),radial-gradient(ellipse at 50% 100%,#19082e 0,transparent 55%),linear-gradient(180deg,#05020d,#090414);color:#fff8ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
-main{width:min(100%,500px);text-align:center;padding:30px 24px 26px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(155deg,#170b29f2,#0d0719f2);box-shadow:0 28px 100px #000b,0 0 55px #b52cff18}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 28%,transparent) 0,transparent 48%),radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--accent2) 15%,transparent) 0,transparent 55%),linear-gradient(180deg,var(--bg),var(--panel2));color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,500px);text-align:center;padding:30px 24px 26px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(155deg,color-mix(in srgb,var(--panel) 96%,transparent),color-mix(in srgb,var(--panel2) 96%,transparent));box-shadow:0 28px 100px #000b,0 0 55px #b52cff18}
 .mark{width:138px;height:138px;margin:0 auto 18px;display:block;filter:drop-shadow(0 0 18px #b52cff77) drop-shadow(0 12px 22px #0008)}
-h1{font-size:clamp(30px,8vw,42px);letter-spacing:-1px;margin:0}h1 span{background:linear-gradient(90deg,#b52cff,#ff28c8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{color:var(--muted);line-height:1.9;margin:10px 0 20px}
-.pill{display:inline-flex;padding:8px 14px;border:1px solid #7131a0;background:#241039;color:#e7c4ff;border-radius:999px;font-size:13px;margin:0 0 18px}
-.download{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:17px;background:linear-gradient(100deg,#b52cff,#ff28c8);color:#16051f;text-decoration:none;font-weight:900;font-size:17px;box-shadow:0 10px 30px #b52cff44}
-.download:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.secondary{display:block;color:#e0baff;text-decoration:none;margin:17px auto 0;font-size:13px}.secondary:hover{color:#ff75df}
-.status{min-height:22px;margin-top:13px;color:#cbb9dc;font-size:13px}
+h1{font-size:clamp(30px,8vw,42px);letter-spacing:-1px;margin:0}h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--muted);line-height:1.9;white-space:pre-line;margin:10px 0 20px}
+.pill{display:inline-flex;padding:8px 14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;font-size:13px;margin:0 0 18px}
+.download{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:17px;background:linear-gradient(100deg,var(--accent),var(--accent2));color:#061321;text-decoration:none;font-weight:900;font-size:17px;box-shadow:0 10px 30px #b52cff44}
+.download:hover{filter:brightness(1.1);transform:translateY(-1px)}\n.preferences{display:flex;justify-content:flex-end;gap:8px;margin:0 0 18px}\n.preference{min-height:38px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font:700 12px system-ui;cursor:pointer}\n.preference:focus-visible,.download:focus-visible,.secondary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}\n:root[dir="rtl"] .features{direction:rtl}\n:root[dir="ltr"] .features{direction:ltr}
+.secondary{display:block;color:var(--accent2);text-decoration:none;margin:17px auto 0;font-size:13px}.secondary:hover{color:#ff75df}
+.status{min-height:22px;margin-top:13px;color:var(--muted);font-size:13px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:25px 0 0}
-.feature{padding:12px 5px;border:1px solid #482078;border-radius:14px;background:#10081d;color:#d9c9e8;font-size:12px}
-.feature b{display:block;color:#e05bff;font-size:18px;margin-bottom:4px}
-footer{margin-top:23px;color:#9a86ad;font-size:11px;line-height:1.8}
+.feature{padding:12px 5px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);font-size:12px}
+.feature b{display:block;color:var(--accent2);font-size:18px;margin-bottom:4px}
+footer{margin-top:23px;color:var(--muted);font-size:11px;line-height:1.8}
 @media(max-width:420px){body{padding:13px}main{padding:25px 17px 22px;border-radius:24px}.mark{width:124px;height:124px}}
 </style></head>
-<body><main>
+<body><main><div class="preferences" aria-label="Page preferences"><button class="preference" id="language-toggle" type="button">EN</button><button class="preference" id="theme-toggle" type="button">◐ Auto</button></div>
 <svg class="mark" viewBox="0 0 160 160" role="img" aria-label="FunkShelf purple headphone mascot">
 <defs>
  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2b0750"/><stop offset=".55" stop-color="#8e12d8"/><stop offset="1" stop-color="#160523"/></linearGradient>
@@ -57,15 +58,84 @@ footer{margin-top:23px;color:#9a86ad;font-size:11px;line-height:1.8}
 <a class="secondary" id="release" href="#changelog">تفاصيل التحديث</a>
 <div class="status" id="status" aria-live="polite"></div>
 <section id="changelog" class="feature" style="margin-top:14px;text-align:right"><b style="font-size:15px">تفاصيل التحديث</b><p id="release-notes" style="margin:8px 0 0;line-height:1.8">يتم تنزيل ملف APK مباشرة من موقع FunkShelf. يمكنك تثبيته فوق الإصدار السابق دون حذف التطبيق.</p><p id="release-channel" style="margin:6px 0 0">قناة التحديث: Beta</p></section>
-<div class="features"><div class="feature"><b>FNF</b>مودات وإضافات</div><div class="feature"><b>FS</b>مجتمع اللاعبين</div><div class="feature"><b>↻</b>تحديثات مستمرة</div></div>
-<footer>FunkShelf · THE FNF MOD UNIVERSE<br>إذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.</footer>
+<div class="features"><div class="feature"><b>FNF</b><span id="feature-mods">مودات وإضافات</span></div><div class="feature"><b>FS</b><span id="feature-community">مجتمع اللاعبين</span></div><div class="feature"><b>↻</b><span id="feature-updates">تحديثات مستمرة</span></div></div>
+<footer id="footer-note">FunkShelf · THE FNF MOD UNIVERSE<br>إذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.</footer>
 </main>
 <script>
+const translations={
+ ar:{
+  language:"EN",themeAuto:"◐ تلقائي",themeLight:"☀ فاتح",themeDark:"☾ داكن",
+  title:"FunkShelf — مركز التحميل",tagline:"كل موداتك المفضلة في مكان واحد.\\nحمّل أحدث إصدار من تطبيق FunkShelf للأندرويد.",
+  profileStart:"هذا رابط ملف ",profileEnd:" على FunkShelf.\\nحمّل التطبيق لفتح الملف الشخصي مباشرة.",
+  checking:"قناة الاختبار Beta · جارٍ التحقق من أحدث إصدار…",unavailable:"معلومات الإصدار غير متاحة مؤقتاً",
+  download:"⬇ تحميل التحديث الآن APK",downloadVersion:"⬇ تحميل التحديث {version} APK",
+  profileDownload:"⬇ تحميل FunkShelf لفتح الملف الشخصي",release:"تفاصيل التحديث",notes:"يتم تنزيل ملف APK مباشرة من موقع FunkShelf. يمكنك تثبيته فوق الإصدار السابق دون حذف التطبيق.",
+  version:"إصدار تجريبي Beta: {version}",notesVersion:"الإصدار {version} متاح الآن. يتم تنزيل ملف APK مباشرة من موقع FunkShelf.",
+  channel:"قناة التحديث: {channel} · رقم البناء {code}",status:"ملف APK التجريبي متاح. ثبّت التحديث فوق النسخة الحالية ولا تحذفها.",
+  error:"تعذّر جلب معلومات الإصدار. يمكنك المحاولة مجدداً لاحقاً.",
+  mods:"مودات وإضافات",community:"مجتمع اللاعبين",updates:"تحديثات مستمرة",
+  footer:"FunkShelf · THE FNF MOD UNIVERSE\\nإذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.",
+  profileFooter:"بعد تثبيت FunkShelf، افتح رابط الملف الشخصي مرة أخرى داخل التطبيق لعرض الحساب مباشرة.",
+  channelBeta:"تجريبية Beta",channelStable:"رسمية Stable"
+ },
+ en:{
+  language:"عربي",themeAuto:"◐ System",themeLight:"☀ Light",themeDark:"☾ Dark",
+  title:"FunkShelf — Download Center",tagline:"All your favourite mods in one place.\\nDownload the latest FunkShelf Android app.",
+  profileStart:"This is the FunkShelf profile link for ",profileEnd:".\\nInstall the app to open this profile directly.",
+  checking:"Beta channel · Checking the latest version…",unavailable:"Version information is temporarily unavailable",
+  download:"⬇ Download APK",downloadVersion:"⬇ Download update {version} APK",
+  profileDownload:"⬇ Download FunkShelf to open profile",release:"Release details",notes:"The APK is downloaded directly from the FunkShelf site. Install it over your previous version without uninstalling the app.",
+  version:"Beta version: {version}",notesVersion:"Version {version} is now available. The APK is downloaded directly from the FunkShelf site.",
+  channel:"Update channel: {channel} · Build {code}",status:"Beta APK is available. Install over your current version; do not uninstall it.",
+  error:"Could not retrieve version information. Please try again later.",
+  mods:"Mods & add-ons",community:"Player community",updates:"Regular updates",
+  footer:"FunkShelf · THE FNF MOD UNIVERSE\\nIf the download does not start, tap the download button again. Allow installs from this source when Android asks.",
+  profileFooter:"After installing FunkShelf, open the profile link again inside the app to view the account directly.",
+  channelBeta:"Beta",channelStable:"Stable"
+ }
+};
+const byId=id=>document.getElementById(id);
 const requestedProfile=new URLSearchParams(location.search).get('profile');
-if(requestedProfile){
- document.getElementById('tagline').innerHTML='هذا رابط ملف <b>@'+requestedProfile.replace(/[&<>"']/g,'')+'</b> على FunkShelf.<br>حمّل التطبيق لفتح الملف الشخصي مباشرة.';
- document.getElementById('download').textContent='⬇ تحميل FunkShelf لفتح الملف الشخصي';
- document.querySelector('footer').textContent='بعد تثبيت FunkShelf، افتح رابط الملف الشخصي مرة أخرى داخل التطبيق لعرض الحساب مباشرة.';
+const safeProfile=(requestedProfile||"").replace(/[&<>"']/g,"");
+let language=localStorage.getItem('fs-language')==='en'?'en':'ar';
+let themeMode=['light','dark','system'].includes(localStorage.getItem('fs-theme'))?localStorage.getItem('fs-theme'):'system';
+let latest=null,versionFailed=false;
+function applyTheme(){
+ const systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+ const dark=themeMode==='system'?systemDark:themeMode==='dark';
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ document.documentElement.style.colorScheme=dark?'dark':'light';
+ const t=translations[language];
+ byId('theme-toggle').textContent=themeMode==='system'?t.themeAuto:themeMode==='light'?t.themeLight:t.themeDark;
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#050914':'#edf4ff';
 }
-fetch('./latest.json?cache='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('no version');return r.json()}).then(d=>{document.getElementById('version').textContent='إصدار تجريبي Beta: '+d.versionName;document.getElementById('download').href=d.apkUrl;document.getElementById('download').textContent='⬇ تحميل التحديث '+d.versionName+' APK';document.getElementById('release').href='#changelog';document.getElementById('release-notes').textContent='الإصدار '+d.versionName+' متاح الآن. يتم تنزيل ملف APK مباشرة من موقع FunkShelf.';document.getElementById('release-channel').textContent='قناة التحديث: '+(d.channel||'Beta')+' · رقم البناء '+d.versionCode;document.getElementById('status').textContent='ملف APK التجريبي متاح. ثبّت التحديث فوق النسخة الحالية ولا تحذفها.'}).catch(()=>{document.getElementById('version').textContent='معلومات الإصدار غير متاحة مؤقتاً';document.getElementById('status').textContent='يمكنك فتح صفحة الإصدارات والمحاولة مجدداً.'});
+function render(){
+ const t=translations[language];
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==='ar'?'rtl':'ltr';
+ document.title=t.title;
+ byId('language-toggle').textContent=t.language;
+ byId('tagline').textContent=requestedProfile?t.profileStart+'@'+safeProfile+t.profileEnd:t.tagline;
+ byId('release').textContent=t.release;
+ byId('release-notes').textContent=latest?t.notesVersion.replace('{version}',latest.versionName):t.notes;
+ byId('feature-mods').textContent=t.mods;byId('feature-community').textContent=t.community;byId('feature-updates').textContent=t.updates;
+ byId('footer-note').textContent=requestedProfile?t.profileFooter:t.footer;
+ const versionText=latest?t.version.replace('{version}',latest.versionName):versionFailed?t.unavailable:t.checking;
+ byId('version').textContent=versionText;
+ byId('download').href=latest?(latest.apkUrl||'https://funkshelf-download.pages.dev/FunkShelf.apk'):'https://funkshelf-download.pages.dev/FunkShelf.apk';
+ byId('download').textContent=requestedProfile?t.profileDownload:latest?t.downloadVersion.replace('{version}',latest.versionName):t.download;
+ byId('download').setAttribute('aria-label',t.download);
+ byId('release-notes').dir=language==='ar'?'rtl':'ltr';
+ byId('changelog').style.textAlign=language==='ar'?'right':'left';
+ const channel=latest?.channel==='stable'?t.channelStable:t.channelBeta;
+ byId('release-channel').textContent=latest?t.channel.replace('{channel}',channel).replace('{code}',latest.versionCode):'';
+ byId('status').textContent=latest?t.status:versionFailed?t.error:'';
+ applyTheme();
+}
+byId('language-toggle').addEventListener('click',()=>{language=language==='ar'?'en':'ar';localStorage.setItem('fs-language',language);render();});
+byId('theme-toggle').addEventListener('click',()=>{themeMode=themeMode==='system'?'light':themeMode==='light'?'dark':'system';localStorage.setItem('fs-theme',themeMode);render();});
+if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeMode==='system')render();});
+if(requestedProfile){byId('download').href='https://funkshelf-download.pages.dev/FunkShelf.apk';}
+render();
+fetch('./latest.json?cache='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('no version');return r.json();}).then(d=>{latest=d;render();}).catch(()=>{versionFailed=true;render();});
 </script></body></html>
