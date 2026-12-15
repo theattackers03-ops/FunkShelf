@@ -159,19 +159,25 @@ jobs:
       - name: Sync final web assets to Android
         run: npx cap sync android
 
-      - name: Add microphone permission for voice messages
+      - name: Add microphone permissions for voice messages
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import re
           p = Path("android/app/src/main/AndroidManifest.xml")
           s = p.read_text()
-          permission = '    <uses-permission android:name="android.permission.RECORD_AUDIO" />'
-          if "android.permission.RECORD_AUDIO" not in s:
-              s, count = re.subn(r'(<manifest[^>]*>)', lambda match: match.group(1) + "\n" + permission, s, count=1)
-          if count != 1:
-              raise SystemExit("Could not insert microphone permission into AndroidManifest.xml")
-              p.write_text(s)
+          permissions = [
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+          ]
+          for permission in permissions:
+              if f'android:name="{permission}"' not in s:
+                  line = f'    <uses-permission android:name="{permission}" />'
+                  s, count = re.subn(r'(<manifest[^>]*>)', lambda match: match.group(1) + "\\n" + line, s, count=1)
+                  if count != 1:
+                      raise SystemExit(f"Could not insert {permission} into AndroidManifest.xml")
+          p.write_text(s)
+          print("Android microphone and audio-settings permissions configured.")
           PY
 
       - name: Register OAuth deep link
