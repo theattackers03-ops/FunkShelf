@@ -113,6 +113,9 @@ jobs:
               app.write_text(a)
           PY
 
+      - name: Configure monochrome FS notification status icon
+        run: python3 scripts/setup-notification-icon.py
+
       - name: Add native Wi-Fi settings action
         run: python3 scripts/setup-wifi-settings.py
 
