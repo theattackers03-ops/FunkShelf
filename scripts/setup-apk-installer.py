@@ -74,13 +74,13 @@ public class ApkInstallerPlugin extends Plugin {{
 """)
 
 # Capacitor local plugins must be registered before BridgeActivity.onCreate().
-# Replace any previous registration lines first, then add both local plugins exactly once.
-source = source.replace("        registerPlugin(WifiSettingsPlugin.class);\\n", "")
-source = source.replace("        registerPlugin(ApkInstallerPlugin.class);\\n", "")
+# Replace previous registration lines first, then add both local plugins exactly once.
+source = source.replace("        registerPlugin(WifiSettingsPlugin.class);\n", "")
+source = source.replace("        registerPlugin(ApkInstallerPlugin.class);\n", "")
 if "import com.getcapacitor.BridgeActivity;" not in source:
-    source = source.replace("package " + package + ";", "package " + package + ";\\n\\nimport com.getcapacitor.BridgeActivity;")
+    source = source.replace("package " + package + ";", "package " + package + ";\n\nimport com.getcapacitor.BridgeActivity;")
 if "import android.os.Bundle;" not in source:
-    source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\\nimport android.os.Bundle;")
+    source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;")
 registration = """    @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(WifiSettingsPlugin.class);
@@ -89,7 +89,7 @@ registration = """    @Override
     }"""
 if "public void onCreate(Bundle savedInstanceState)" in source:
     source = re.sub(
-        r"    @Override\\s+public void onCreate\\(Bundle savedInstanceState\\)\\s*\\{.*?\\n    \\}",
+        r"    @Override\s+public void onCreate\(Bundle savedInstanceState\)\s*\{.*?\n    \}",
         registration,
         source,
         count=1,
@@ -97,8 +97,8 @@ if "public void onCreate(Bundle savedInstanceState)" in source:
     )
 else:
     source = re.sub(
-        r"(public class MainActivity extends BridgeActivity\\s*\\{)",
-        r"\\1\\n" + registration,
+        r"(public class MainActivity extends BridgeActivity\s*\{)",
+        r"\1\n" + registration,
         source,
         count=1
     )
