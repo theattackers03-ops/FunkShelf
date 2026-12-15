@@ -53,7 +53,6 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  const [showForwardPicker,setShowForwardPicker]=useState(false);
  const chatHistoryArmed=useRef(false);
  const imageInput=useRef<HTMLInputElement>(null);
- const cameraInput=useRef<HTMLInputElement>(null);
  const fileInput=useRef<HTMLInputElement>(null);
  const recorder=useRef<MediaRecorder|null>(null);
  const audioChunks=useRef<Blob[]>([]);
