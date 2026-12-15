@@ -1729,3 +1729,16 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-message-menu button:hover{background:var(--surface,rgba(127,127,127,.12))}
 .ig-message-menu button.danger{color:#ef626d}
 .ig-message-menu button svg{flex:none}
+
+
+/* Message reactions, long-press actions, and readable text in both themes. */
+.ig-message-bubble{color:var(--text)!important;-webkit-user-select:text;user-select:text}
+.ig-message-bubble p{color:inherit!important}
+.ig-message-menu{touch-action:pan-y}
+.ig-reaction-picker{display:flex;align-items:center;justify-content:space-around;gap:3px;padding:5px 3px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.ig-reaction-picker button{display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border:0;border-radius:50%;background:transparent;font-size:20px;cursor:pointer}
+.ig-reaction-picker button:hover{background:var(--surface,rgba(127,127,127,.15));transform:scale(1.12)}
+.ig-message-reactions{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.ig-message-reactions button{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);font-size:13px;cursor:pointer}
+.ig-message-reactions button.selected{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 16%,var(--panel))}
+.ig-message-reactions small{font-size:10px;color:inherit}
