@@ -52,11 +52,16 @@ public class ApkInstallerPlugin extends Plugin {{
                 call.resolve(result);
                 return;
             }}
+            if (!apk.isFile() || !apk.canRead() || apk.length() < 1024 * 1024) {
+                call.reject("Downloaded APK is not readable or is incomplete");
+                return;
+            }
             Uri contentUri = FileProvider.getUriForFile(getContext(),
-                getContext().getPackageName() + ".fileprovider", apk);
-            Intent intent = new Intent(Intent.ACTION_VIEW);
-            intent.setDataAndType(contentUri, "application/vnd.android.package-archive");
+                getContext().getPackageName() + ".fileprovider", apk.getCanonicalFile());
+            Intent intent = new Intent(Intent.ACTION_INSTALL_PACKAGE);
+            intent.setData(contentUri);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            intent.setClipData(android.content.ClipData.newRawUri("FunkShelf update", contentUri));
             getContext().startActivity(intent);
             JSObject result = new JSObject();
             result.put("permissionRequired", false);
