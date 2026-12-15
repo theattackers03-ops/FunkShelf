@@ -1377,3 +1377,14 @@ button:after,.primary-btn:after,.secondary-btn:after,.icon-btn:after,.profile-bt
   .ig-chat-header{padding-left:10px;padding-right:10px}
   .ig-chat-scroll{padding:12px 12px 16px}
 }
+
+
+/* Weekly rewards and mission cards */
+.weekly-missions-panel{margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+.weekly-missions-panel .login-streak-heading{margin-bottom:12px}
+.weekly-mission-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--border)}
+.weekly-mission-row>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.weekly-mission-row small{color:var(--muted);font-size:12px}
+.weekly-mission-row strong{white-space:nowrap;color:var(--accent)}
+.weekly-mission-row button{white-space:nowrap;min-width:78px}
+@media(max-width:420px){.weekly-mission-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.weekly-mission-row button{grid-column:1/-1;width:100%}}
