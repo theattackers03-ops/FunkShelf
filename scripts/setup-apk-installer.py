@@ -52,10 +52,10 @@ public class ApkInstallerPlugin extends Plugin {{
                 call.resolve(result);
                 return;
             }}
-            if (!apk.isFile() || !apk.canRead() || apk.length() < 1024 * 1024) {
+            if (!apk.isFile() || !apk.canRead() || apk.length() < 1024 * 1024) {{
                 call.reject("Downloaded APK is not readable or is incomplete");
                 return;
-            }
+            }}
             Uri contentUri = FileProvider.getUriForFile(getContext(),
                 getContext().getPackageName() + ".fileprovider", apk.getCanonicalFile());
             Intent intent = new Intent(Intent.ACTION_INSTALL_PACKAGE);
