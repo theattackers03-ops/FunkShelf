@@ -157,11 +157,12 @@ jobs:
           from pathlib import Path
           path = Path("android/app/build.gradle")
           source = path.read_text()
-          android_marker = "android {"
-          if android_marker not in source:
-              raise SystemExit("Could not locate the Android Gradle configuration.")
-          if "signingConfigs {" not in source:
-              signing = """
+          marker = "// FunkShelf release signing configuration"
+          if marker not in source:
+              source += """
+
+          // FunkShelf release signing configuration
+          android {
               signingConfigs {
                   release {
                       storeFile file(System.getProperty('user.home') + '/.android/debug.keystore')
@@ -170,20 +171,15 @@ jobs:
                       keyPassword 'android'
                   }
               }
-              """
-              source = source.replace(android_marker, android_marker + "\n" + signing, 1)
-          release_marker = "        release {"
-          if release_marker not in source:
-              raise SystemExit("Could not locate the Android release build type.")
-          release_start = source.index(release_marker)
-          release_end = source.find("\n        }", release_start)
-          if release_end < 0:
-              raise SystemExit("Could not locate the end of the Android release build type.")
-          release_block = source[release_start:release_end]
-          if "signingConfig signingConfigs.release" not in release_block:
-              source = source[:release_start] + release_marker + "\n            signingConfig signingConfigs.release" + source[release_start + len(release_marker):]
-          path.write_text(source)
-          print("Release build uses the existing FunkShelf signing identity.")
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          """
+              path.write_text(source)
+          print("Release signing configuration appended without changing the existing Android SDK settings.")
           PY
       - name: Generate square launcher icon choices and native switcher
         run: python3 scripts/setup-launcher-icons.py
