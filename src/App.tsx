@@ -105,7 +105,7 @@ export default function App(){
   void (async()=>{
    try{
     handles.push(await PushNotifications.addListener("registration",token=>{void syncToken(token.value);}));
-    handles.push(await PushNotifications.addListener("registrationError",error=>console.warn("FCM registration error",error)));
+    handles.push(await PushNotifications.addListener("pushNotificationReceived",notification=>{const title=notification.title||"FunkShelf";const body=notification.body||"";void LocalNotifications.schedule({notifications:[{id:Math.floor(Date.now()%2147483000),title,body,channelId:"default",schedule:{at:new Date(Date.now()+300)}}]}).catch(error=>console.warn("Foreground push display failed",error));}));handles.push(await PushNotifications.addListener("registrationError",error=>console.warn("FCM registration error",error)));
     handles.push(await PushNotifications.addListener("pushNotificationActionPerformed",event=>{
      const data=event.notification.data??{};
      if(data.kind==="bug_report"){setPendingAdminNotification(true);return;}
