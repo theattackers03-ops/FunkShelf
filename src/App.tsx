@@ -177,7 +177,7 @@ export default function App(){
  async function inspectAppUpdate(showMessage=false){
   if(showMessage)setUpdateCheckBusy(true);
   try{const latest=await fetchLatestUpdateMetadata();if(!latest.versionName||!Number.isFinite(Number(latest.versionCode)))throw new Error("Invalid update metadata");setLatestAvailableVersion(String(latest.versionName));const installed=await getInstalledAppVersion();
-   if(hasNewerAppVersion(latest,installed)){setUpdateAvailable(true);setUpdateMessage(tx("يتوفر تحديث جديد: "+latest.versionName,"A new update is available: "+latest.versionName));const noticeKey="fs-update-notified-"+String(latest.versionCode);await notifyNewAppVersion(String(latest.versionName||tx("إصدار جديد","New version")),Number(latest.versionCode));return true;}
+   if(hasNewerAppVersion(latest,installed)){setUpdateAvailable(true);setUpdateMessage(tx("يتوفر تحديث جديد: "+latest.versionName,"A new update is available: "+latest.versionName));await notifyNewAppVersion(String(latest.versionName||tx("إصدار جديد","New version")),Number(latest.versionCode));return true;}
    setUpdateAvailable(false);if(showMessage)setUpdateMessage(tx("أنت تستخدم أحدث إصدار ("+installed.versionName+").","You are using the latest version ("+installed.versionName+")."));return false;
   }catch(error){console.warn("FunkShelf update check failed",error);if(showMessage)setUpdateMessage(tx("تعذّر التحقق من التحديث. تحقق من الإنترنت وحاول مجدداً.","Could not check for updates. Check your internet connection and try again."));return false;}
   finally{if(showMessage)setUpdateCheckBusy(false);}
