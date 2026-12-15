@@ -13,6 +13,43 @@ jobs:
         with:
           node-version: 24
       - run: npm install
+      - name: Validate download page markup and script
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+
+          source = Path("docs/index.html").read_text(encoding="utf-8")
+
+          class PageAudit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  if "id" in values:
+                      self.ids.append(values["id"])
+
+          parser = PageAudit()
+          parser.feed(source)
+          required = {
+              "language-toggle", "theme-toggle", "tagline", "version",
+              "download", "release", "status", "release-notes",
+              "release-channel", "feature-mods", "feature-community",
+              "feature-updates", "footer-note"
+          }
+          missing = sorted(required - set(parser.ids))
+          duplicates = sorted({value for value in parser.ids if parser.ids.count(value) > 1})
+          if missing or duplicates:
+              raise SystemExit(f"Download page markup check failed. Missing={missing}; duplicates={duplicates}")
+          match = re.search(r"<script>(.*?)</script>", source, re.S)
+          if not match:
+              raise SystemExit("Download page script block is missing")
+          Path("/tmp/funkshelf-download-page.js").write_text(match.group(1), encoding="utf-8")
+          print("Download page controls and required IDs validated.")
+          PY
+          node --check /tmp/funkshelf-download-page.js
       - name: Build web assets
         env:
           VITE_SUPABASE_URL: https://ydwrsqhmervtmyiykesf.supabase.co
