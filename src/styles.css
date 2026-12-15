@@ -1806,3 +1806,13 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-reply-compose>button{flex:0 0 30px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:22px;cursor:pointer}
 .ig-message-bubble{touch-action:pan-y}
 .ig-reply-quote:focus-visible,.ig-reply-compose>button:focus-visible{outline:2px solid var(--accent,#38bdf8);outline-offset:2px}
+
+
+.ig-camera-backdrop{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.88);backdrop-filter:blur(16px);display:grid;place-items:center;padding:14px}
+.ig-camera-card{width:min(100%,520px);max-height:94dvh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 90px #0009}
+.ig-camera-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.ig-camera-top b{display:flex;align-items:center;gap:8px}.ig-camera-top button,.ig-camera-tools button,.ig-camera-actions button,.ig-camera-filters button,.ig-camera-error button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.ig-camera-view{position:relative;background:#000;border-radius:18px;overflow:hidden;aspect-ratio:3/4;max-height:56dvh;display:grid;place-items:center}.ig-camera-view video{width:100%;height:100%;object-fit:cover}.ig-camera-mode-label{position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:999px;background:#0009;color:white;font-size:12px}
+.ig-camera-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px}.ig-camera-filters button{white-space:nowrap;font-size:12px}.ig-camera-filters button.active,.ig-camera-tools button.active{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 22%,var(--panel2))}
+.ig-camera-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.ig-camera-tools button{font-size:12px;flex-direction:column;min-height:58px}
+.ig-camera-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}.ig-camera-actions button{font-size:12px;min-height:48px;flex:1}.ig-camera-actions .photo-capture{background:var(--lime);color:#09040e;border-color:var(--lime);font-weight:800;min-height:58px}.ig-camera-actions .record-stop{background:#b51e35;color:#fff;border-color:#b51e35}.ig-camera-error{padding:28px 12px;text-align:center;display:grid;gap:16px;justify-items:center}
+@media(max-width:380px){.ig-camera-card{padding:10px}.ig-camera-tools button{font-size:11px}.ig-camera-actions button{font-size:11px;padding:8px 4px}}
