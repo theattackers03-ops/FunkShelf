@@ -123,6 +123,9 @@ jobs:
         run: python3 scripts/setup-apk-installer.py
 
 
+      - name: Add native in-app media gallery
+        run: python3 scripts/setup-media-gallery.py
+
       - name: Sync Capacitor
         run: npx cap sync android
 
