@@ -2,7 +2,7 @@ name: Publish FunkShelf Beta updates
 
 on:
   workflow_run:
-    workflows: [Build FunkShelf Android APK]
+    workflows: ["Build FunkShelf Android APK"]
     types: [completed]
     branches: [main]
 
@@ -18,28 +18,27 @@ jobs:
   publish:
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    env:
-      CF_PAGES_DEPLOY_ENABLED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
     steps:
-      - name: Checkout current main branch
+      - name: Checkout latest main
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
-      - name: Ignore an older build if a newer Beta is already published
+      - name: Determine release version
         id: version
         env:
           VERSION_CODE: ${{ github.event.workflow_run.run_number }}
         run: |
-          CURRENT_VERSION=$(python3 -c "import json; print(int(json.load(open('docs/latest.json')).get('versionCode', 0)))")
+          CURRENT_VERSION=$(python3 -c "import json; print(int(json.load(open('docs/latest.json')).get('versionCode', 0)) if __import__('os').path.exists('docs/latest.json') else 0)")
           if [ "$CURRENT_VERSION" -ge "$VERSION_CODE" ]; then
             echo "publish=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping stale Beta build $VERSION_CODE; current is $CURRENT_VERSION."
+            echo "Skipping stale build $VERSION_CODE; current published version is $CURRENT_VERSION."
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Download APK from successful Android build
+      - name: Download APK from the completed Android build
         if: steps.version.outputs.publish == 'true'
         uses: actions/download-artifact@v4
         with:
@@ -48,13 +47,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
 
-      - name: Prepare APK release and website asset
+      - name: Prepare APK files
         if: steps.version.outputs.publish == 'true'
         run: |
+          test -s release-files/app-debug.apk
           cp release-files/app-debug.apk FunkShelf.apk
           cp release-files/app-debug.apk docs/FunkShelf.apk
 
-      - name: Publish Beta APK
+      - name: Publish GitHub Beta release
         if: steps.version.outputs.publish == 'true'
         uses: softprops/action-gh-release@v2
         with:
@@ -65,7 +65,7 @@ jobs:
           files: FunkShelf.apk
           fail_on_unmatched_files: true
 
-      - name: Update Beta version information
+      - name: Write latest version metadata
         if: steps.version.outputs.publish == 'true'
         env:
           VERSION_CODE: ${{ github.event.workflow_run.run_number }}
@@ -82,12 +82,12 @@ jobs:
               "versionName": os.environ["VERSION_NAME"],
               "versionCode": version,
               "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk",
-              "releaseUrl": f"https://github.com/theattackers03-ops/FunkShelf/releases/tag/{os.environ['TAG_NAME']}"
+              "releaseUrl": f"https://github.com/theattackers03-ops/FunkShelf/releases/download/{os.environ['TAG_NAME']}/FunkShelf.apk"
           }
-          Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+          Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n")
           PY
 
-      - name: Commit Beta version information
+      - name: Commit latest version metadata
         if: steps.version.outputs.publish == 'true'
         run: |
           git config user.name "github-actions[bot]"
@@ -98,67 +98,48 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - name: Deploy download website to Cloudflare Pages
-        if: steps.version.outputs.publish == 'true' && env.CF_PAGES_DEPLOY_ENABLED == 'true'
+      - name: Deploy latest APK and metadata to Cloudflare Pages
+        if: steps.version.outputs.publish == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 pages deploy docs --project-name=funkshelf-download --branch=main
-\n'}"
-          body="${response%
-
-      - name: Deploy download website to Cloudflare Pages
-        if: steps.version.outputs.publish == 'true' && env.CF_PAGES_DEPLOY_ENABLED == 'true'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 pages deploy docs --project-name=funkshelf-download --branch=main
-\n'*}"
-          echo "$body"
-          if [[ ! "$status" =~ ^2[0-9][0-9]$ ]]; then
-            echo "::error::App update push failed with HTTP $status. Check the Supabase internal-key verification and function logs."
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID GitHub Actions secret."
             exit 1
           fi
+          npx --yes wrangler@4 pages deploy docs --project-name=funkshelf-download --branch=main
 
-      - name: Deploy download website to Cloudflare Pages
-        if: steps.version.outputs.publish == 'true' && env.CF_PAGES_DEPLOY_ENABLED == 'true'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 pages deploy docs --project-name=funkshelf-download --branch=main
-
-      - name: Send app update push notifications
-        continue-on-error: true
+      - name: Send app update notification
         if: steps.version.outputs.publish == 'true'
+        continue-on-error: true
         env:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           VERSION_NAME: 1.1.${{ github.event.workflow_run.run_number }}
         run: |
           if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
-            echo "::warning::SUPABASE_SERVICE_ROLE_KEY is not configured; app update push was skipped."
+            echo "::warning::SUPABASE_SERVICE_ROLE_KEY is not configured; update push was skipped."
             exit 0
           fi
           payload=$(python3 - <<'PY'
           import json, os
+          v = os.environ["VERSION_NAME"]
           print(json.dumps({
-              "kind": "app_updates",
-              "title": "FunkShelf update",
-              "body": f"Version {os.environ['VERSION_NAME']} is ready to install.",
-              "title_ar": "يتوفر تحديث جديد من FunkShelf",
-              "body_ar": f"الإصدار {os.environ['VERSION_NAME']} جاهز للتثبيت.",
-              "title_en": "A new FunkShelf update is available",
-              "body_en": f"Version {os.environ['VERSION_NAME']} is ready to install."
+            "kind": "app_updates",
+            "title_ar": "يتوفر تحديث جديد من FunkShelf",
+            "body_ar": f"الإصدار {v} جاهز للتثبيت.",
+            "title_en": "A new FunkShelf update is available",
+            "body_en": f"Version {v} is ready to install."
           }))
           PY
           )
-          response=$(curl -sS -w '\n%{http_code}' -X POST "https://ydwrsqhmervtmyiykesf.supabase.co/functions/v1/send-push-notification" \
+          response=$(curl -sS -w '\\n%{http_code}' -X POST "https://ydwrsqhmervtmyiykesf.supabase.co/functions/v1/send-push-notification" \
             -H "Content-Type: application/json" \
             -H "x-funkshelf-internal-key: $SUPABASE_SERVICE_ROLE_KEY" \
             --data "$payload")
-          status="${response##*$'\n'}"
-          body="${response%$'\n'*}"
+          status="${response##*$'\\n'}"
+          body="${response%$'\\n'*}"
           echo "$body"
           if [[ ! "$status" =~ ^2[0-9][0-9]$ ]]; then
-            echo "::error::App update push failed with HTTP $status. Check Supabase internal-key verification and function logs."
-            exit 1
+            echo "::warning::Update push failed with HTTP $status; the APK and latest-version metadata remain published."
           fi
