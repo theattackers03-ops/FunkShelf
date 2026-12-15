@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { Search, UserPlus, Check, X, MessageCircle, Send, ArrowLeft, Users, ImagePlus, Mic, Square, Paperclip, Eye, Download, Trash2, Camera } from "lucide-react";
+import { Search, UserPlus, Check, X, MessageCircle, Send, ArrowLeft, Users, ImagePlus, Mic, Square, Paperclip, Eye, Download, Trash2, Camera, MoreVertical, Copy, Forward } from "lucide-react";
 
 type Profile = { user_id:string; username?:string|null; display_name:string|null; bio:string|null; avatar_url:string|null; banner_url?:string|null };
 type Friendship = { id:string; requester_id:string; addressee_id:string; status:"pending"|"accepted"|"declined" };
@@ -18,6 +18,10 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  const [uploading,setUploading]=useState(false);
  const [recording,setRecording]=useState(false);
  const [previewImage,setPreviewImage]=useState<{url:string;name:string;viewOnce?:boolean} | null>(null);\n const [pendingImage,setPendingImage]=useState<File|null>(null);\n const [showImageModePicker,setShowImageModePicker]=useState(false);
+ const [openMessageMenu,setOpenMessageMenu]=useState<string|null>(null);
+ const [forwardMessage,setForwardMessage]=useState<Message|null>(null);
+ const [showForwardPicker,setShowForwardPicker]=useState(false);
+ const chatHistoryArmed=useRef(false);
  const imageInput=useRef<HTMLInputElement>(null);\n const cameraInput=useRef<HTMLInputElement>(null);
  const fileInput=useRef<HTMLInputElement>(null);
  const recorder=useRef<MediaRecorder|null>(null);
@@ -62,7 +66,7 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  return <div className="social-hub">
   {selected?<section className="ig-chat">
     <header className="ig-chat-header">
-      <button className="ig-back" onClick={()=>setSelected(null)} aria-label={tx("العودة","Back")}><ArrowLeft size={21}/></button>
+      <button className="ig-back" onClick={()=>{setSelected(null);if(chatHistoryArmed.current){chatHistoryArmed.current=false;window.history.back();}}} aria-label={tx("العودة","Back")}><ArrowLeft size={21}/></button>
       <button className="ig-chat-person" onClick={()=>onShowProfile?.(selected)}>
        <span className="ig-avatar">{selected.avatar_url?<img src={selected.avatar_url} alt=""/>:<Users size={20}/>}<i/></span>
        <span><b>{display(selected)}</b><small>@{selected.username||"user"}</small></span>
