@@ -1742,3 +1742,16 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-message-reactions button{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);font-size:13px;cursor:pointer}
 .ig-message-reactions button.selected{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 16%,var(--panel))}
 .ig-message-reactions small{font-size:10px;color:inherit}
+
+
+.ig-reaction-editor-card{width:min(440px,94vw);max-height:86vh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px #0008}
+.ig-reaction-editor-card>b{font-size:17px}
+.ig-reaction-editor-card>small{color:var(--muted);line-height:1.5}
+.ig-reaction-editor-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.ig-reaction-editor-grid button{height:42px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font-size:21px}
+.ig-reaction-editor-grid button.selected{border-color:var(--neon,var(--lime));background:color-mix(in srgb,var(--neon,var(--lime)) 20%,var(--panel));box-shadow:0 0 0 1px var(--neon,var(--lime))}
+.ig-reaction-custom-row{display:flex;gap:8px}
+.ig-reaction-custom-row input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:10px}
+.ig-reaction-custom-row button,.ig-reaction-editor-actions>button:last-child{border:0;border-radius:10px;background:var(--neon,var(--lime));color:#06111a;padding:9px 15px;font-weight:800}
+.ig-reaction-editor-actions{display:flex;gap:8px;justify-content:flex-end}
+.ig-reaction-editor-actions button:disabled{opacity:.45}
