@@ -346,7 +346,7 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
     </div>}
 
     <form className="ig-compose" onSubmit={sendMessage}>
-      <input ref={imageInput} hidden type="file" accept="image/*" onChange={e=>void onMediaPicked(e,"image")}/><input ref={videoStickerInput} hidden type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>{const file=e.target.files?.[0];e.target.value="";if(file)void createVideoSticker(file);}}/>
+      <input ref={imageInput} hidden type="file" accept="image/*" onChange={e=>void onMediaPicked(e,"image")}/><input ref={videoStickerInput} hidden type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>{const file=e.target.files?.[0];e.target.value="";setStickerCreationMode(false);if(file)void createVideoSticker(file);}}/>
       
       <input ref={fileInput} hidden type="file" accept="*/*" onChange={e=>void onMediaPicked(e,"file")}/>
       <button type="button" title={tx("فتح الكاميرا المباشرة","Open live camera")} onClick={()=>void startInAppCamera("environment")} disabled={uploading}><Camera size={21}/></button>
