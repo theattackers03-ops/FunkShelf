@@ -1886,3 +1886,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 .fs-gallery-footer button:disabled{opacity:.4}
 @media(max-width:380px){.fs-gallery-backdrop{padding:6px}.fs-gallery{height:95dvh;border-radius:18px}.fs-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.fs-gallery-header{padding:13px}.fs-gallery-footer{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){.fs-gallery-spinner{animation:none}}
+
+
+/* Simple Instagram-like sticker creation */
+.ig-sticker-help{margin:8px 2px 14px;color:var(--muted);font-size:12px;line-height:1.65}
+.ig-sticker-progress{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:12px}
+.ig-sticker-create:disabled{opacity:.55;cursor:wait}
