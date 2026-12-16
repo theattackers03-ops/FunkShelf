@@ -1892,4 +1892,15 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-sticker-help{margin:8px 2px 14px;color:var(--muted);font-size:12px;line-height:1.65}
 .ig-sticker-progress{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:12px}
 .ig-sticker-create:disabled{opacity:.55;cursor:wait}
-\n.fs-gallery-selected-check{position:absolute;top:7px;right:7px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--neon,var(--accent,#38bdf8));color:#06111c;font-size:15px;font-weight:900;box-shadow:0 2px 8px #0008}\n.ig-upload-progress{display:flex;align-items:center;gap:9px;padding:8px 14px;background:var(--panel);color:var(--muted);font-size:12px}.ig-upload-progress>div{height:5px;flex:1;min-width:45px;border-radius:99px;overflow:hidden;background:var(--line)}.ig-upload-progress>div i{display:block;height:100%;border-radius:inherit;background:var(--neon,var(--accent,#38bdf8));transition:width .2s}\n
+
+.fs-gallery-selected-check{position:absolute;top:7px;right:7px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--neon,var(--accent,#38bdf8));color:#06111c;font-size:15px;font-weight:900;box-shadow:0 2px 8px #0008}
+.ig-upload-progress{display:flex;align-items:center;gap:9px;padding:8px 14px;background:var(--panel);color:var(--muted);font-size:12px}.ig-upload-progress>div{height:5px;flex:1;min-width:45px;border-radius:99px;overflow:hidden;background:var(--line)}.ig-upload-progress>div i{display:block;height:100%;border-radius:inherit;background:var(--neon,var(--accent,#38bdf8));transition:width .2s}
+
+.chat-image-reveal{position:relative;display:block;overflow:hidden;border-radius:inherit;min-height:110px;background:linear-gradient(110deg,var(--panel2) 8%,var(--panel) 18%,var(--panel2) 33%);background-size:220% 100%;animation:chat-image-shimmer 1.35s linear infinite}
+.chat-image-reveal .chat-attachment-image{display:block;filter:blur(18px);transform:scale(1.045);opacity:.72;transition:filter .48s ease,transform .48s ease,opacity .48s ease}
+.chat-image-reveal.is-loaded{animation:none;background:transparent}
+.chat-image-reveal.is-loaded .chat-attachment-image{filter:blur(0);transform:scale(1);opacity:1}
+.chat-image-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:#11182735;color:white;text-shadow:0 1px 4px #000;font-size:12px;pointer-events:none}
+.chat-image-reveal.is-loaded .chat-image-loading{opacity:0;transition:opacity .2s ease}
+@keyframes chat-image-shimmer{to{background-position-x:-220%}}
+@media(prefers-reduced-motion:reduce){.chat-image-reveal{animation:none}.chat-image-reveal .chat-attachment-image{transition:none}}
