@@ -174,7 +174,7 @@ workflows:
           set -e
           APK="android/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-          AAPT="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          AAPT="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name aapt | head -n 1)"
           APKSIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           test -x "$AAPT"
           test -x "$APKSIGNER"
