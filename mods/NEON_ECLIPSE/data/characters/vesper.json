@@ -8,17 +8,281 @@
   "danceEvery": 1,
   "isPixel": true,
   "flipX": false,
-  "offsets": [0, 0],
-  "healthIcon": {"id": "vesper", "scale": 1},
+  "offsets": [
+    0,
+    0
+  ],
+  "healthIcon": {
+    "id": "vesper",
+    "scale": 1
+  },
   "animations": [
-    {"name": "idle", "prefix": "VESPER Idle", "frameRate": 24, "looped": true, "offsets": [0, 0]},
-    {"name": "singLEFT", "prefix": "VESPER Left", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "singDOWN", "prefix": "VESPER Down", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "singUP", "prefix": "VESPER Up", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "singRIGHT", "prefix": "VESPER Right", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "hey", "prefix": "VESPER Hey", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "cheer", "prefix": "VESPER Cheer", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "victory", "prefix": "VESPER Victory", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "defeat", "prefix": "VESPER Defeat", "frameRate": 24, "looped": false, "offsets": [0, 0]}
+    {
+      "name": "idle",
+      "prefix": "VESPER Idle",
+      "frameRate": 24,
+      "looped": true,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "VESPER Left",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "VESPER Down",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singUP",
+      "prefix": "VESPER Up",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "VESPER Right",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "hey",
+      "prefix": "VESPER Hey",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cheer",
+      "prefix": "VESPER Cheer",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "victory",
+      "prefix": "VESPER Victory",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "defeat",
+      "prefix": "VESPER Defeat",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "VESPER Left",
+      "frameRate": 24,
+      "looped": true,
+      "frameIndices": [
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singLEFT-end",
+      "prefix": "VESPER Left",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        1,
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "VESPER Left Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "VESPER Down",
+      "frameRate": 24,
+      "looped": true,
+      "frameIndices": [
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singDOWN-end",
+      "prefix": "VESPER Down",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        1,
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "VESPER Down Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "VESPER Up",
+      "frameRate": 24,
+      "looped": true,
+      "frameIndices": [
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singUP-end",
+      "prefix": "VESPER Up",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        1,
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "VESPER Up Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "VESPER Right",
+      "frameRate": 24,
+      "looped": true,
+      "frameIndices": [
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singRIGHT-end",
+      "prefix": "VESPER Right",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        1,
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "VESPER Right Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "intro",
+      "prefix": "VESPER Intro",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        0,
+        1,
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "recover",
+      "prefix": "VESPER Recover",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        0,
+        1
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    }
   ]
 }
