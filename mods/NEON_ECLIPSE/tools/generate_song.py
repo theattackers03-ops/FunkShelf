@@ -150,7 +150,7 @@ metadata = {
         "difficulties": ["easy", "normal", "hard"],
         "characters": {
             "player": "luma",
-            "girlfriend": "none",
+            "girlfriend": "gf",
             "opponent": "vesper"
         },
         "stage": "moonlit_rooftop",

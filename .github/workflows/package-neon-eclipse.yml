@@ -78,6 +78,18 @@ jobs:
               "-of", "default=noprint_wrappers=1:nokey=1",
               str(root / "songs" / song_id / "Inst.ogg")
           ], text=True).strip())
+          mod_meta = json.loads((root / "_polymod_meta.json").read_text())
+          if mod_meta.get("api_version") != "0.8.9":
+              raise SystemExit(f"Mod API version must be 0.8.9, got {mod_meta.get('api_version')}")
+          characters = meta["playData"]["characters"]
+          for slot in ("player", "opponent"):
+              character_id = characters.get(slot)
+              if not character_id or not (root / "data" / "characters" / f"{character_id}.json").is_file():
+                  raise SystemExit(f"Missing custom {slot} character definition: {character_id}")
+          girlfriend_id = characters.get("girlfriend")
+          if girlfriend_id not in ("gf", "none"):
+              if not (root / "data" / "characters" / f"{girlfriend_id}.json").is_file():
+                  raise SystemExit(f"Missing girlfriend character definition: {girlfriend_id}")
           difficulties = meta["playData"]["difficulties"]
           if not all(diff in chart["notes"] for diff in difficulties):
               raise SystemExit("A metadata difficulty is missing from chart.notes")

@@ -1,6 +1,6 @@
 # Installing NEON ECLIPSE on Android (development build)
 
-> This is a development build. It has passed automated packaging checks, but it has not yet been launched and playtested in the exact FNF 0.8.8 Android build.
+> This is a development build. It has passed automated packaging checks, but it has not yet been launched and playtested in the exact FNF 0.8.9 Android build.
 
 1. Download the GitHub Actions artifact named `NEON_ECLIPSE-0.1.0-dev-build` from the repository's Actions run.
 2. Extract the ZIP.

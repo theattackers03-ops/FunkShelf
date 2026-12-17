@@ -1,7 +1,7 @@
 # NEON ECLIPSE — Production Progress
 
 **Developer credit:** broken_crown_1  
-**Target:** Friday Night Funkin' v0.8.9 (mobile playtest); stable compatibility target remains v0.8.9 pending separate validation.  
+**Target:** Friday Night Funkin' V-Slice v0.8.9 (mobile playtest); compatibility remains unverified until tested in the actual game build.  
 **Delivery format:** ZIP mod folder for installation inside the game's mods directory (not an APK).
 
 ## Current status

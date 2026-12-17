@@ -2,7 +2,7 @@
 
 **Project title:** NEON ECLIPSE: Moonlit Signal  
 **Project creator/developer credit:** broken_crown_1  
-**Target:** Friday Night Funkin' V-Slice 0.8.8  
+**Target:** Friday Night Funkin' V-Slice 0.8.9  
 **Project version:** 0.1.0-dev
 
 ## Permission required
