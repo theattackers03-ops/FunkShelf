@@ -342,7 +342,7 @@ export default function App(){
  }
  async function loadMods(){
   if(!supabase)return;
-  const {data}=await supabase.from("mods").select("id,title,creator,category,description,cover_image,preview_audio_url,download_count,featured,game_version,engine,platforms,storage_path,source_url,download_url").eq("status","approved").eq("is_archived",false).eq("game_version","0.8.8").contains("platforms",["Android"]).or("storage_path.not.is.null,title.eq.NEON ECLIPSE: Moonlit Signal").order("created_at",{ascending:false});
+  const {data}=await supabase.from("mods").select("id,title,creator,category,description,cover_image,preview_audio_url,download_count,featured,game_version,engine,platforms,storage_path,source_url,download_url").eq("status","approved").eq("is_archived",false).eq("game_version","0.8.8").contains("platforms",["Android"]).or("storage_path.not.is.null,slug.eq.neon-eclipse-moonlit-signal").order("created_at",{ascending:false});
   if(!data)return;
   const ids=data.map((m:any)=>m.id);
   const [{data:likes},{data:ratings}]=ids.length?await Promise.all([supabase.from("mod_likes").select("mod_id,user_id").in("mod_id",ids),supabase.from("mod_ratings").select("mod_id,rating,user_id").in("mod_id",ids)]):[{data:[]},{data:[]}];
