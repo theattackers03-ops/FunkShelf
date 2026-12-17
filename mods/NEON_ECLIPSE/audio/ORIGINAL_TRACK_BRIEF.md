@@ -1,8 +1,8 @@
 # NEON ECLIPSE — Original Track Brief
 
 **Working song title:** Moonlit Signal  
-**Target:** FNF 0.8.8 V-Slice  
-**Status:** original procedural instrumental and draft charts are now generated in CI; vocal stems and in-game review are still outstanding  
+**Target:** FNF 0.8.9 V-Slice  
+**Status:** original procedural instrumental and draft charts are now generated in CI; wordless synthetic vocal stems and chart events are generated; in-game review is pending  
 **Credit:** broken_crown_1
 
 ## Creative goal
@@ -43,6 +43,6 @@ Create an original late-night, wistful, melodic electronic/hip-hop rhythm battle
 - [ ] Listen to the generated mix, refine arrangement/mastering and approve final audio.
 - [x] Draft audio duration and beat grid are deterministic and shared by the chart generator.
 - [x] Initial FNF V-Slice song metadata and Story Mode level created.
-- [ ] Validate playback and chart parsing in exact FNF 0.8.8.
+- [ ] Validate playback and chart parsing in exact FNF 0.8.9.
 
 This brief does not represent a completed song or playable audio file.
