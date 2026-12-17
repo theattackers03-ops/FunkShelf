@@ -1929,3 +1929,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-chat .ig-reply-quote span{color:#d2deeb!important}
 .ig-chat .ig-message-bubble .chat-image-preview-trigger{max-width:100%}
 .ig-chat .ig-message-bubble .chat-attachment-image{max-width:min(100%,280px);max-height:360px;object-fit:contain}
+
+
+.fs-gallery-error{flex:1;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:var(--text)}
+.fs-gallery-error p{max-width:34ch;margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.fs-gallery-error button{min-height:42px;padding:0 20px;border:1px solid var(--neon,var(--accent,#38bdf8));border-radius:12px;background:color-mix(in srgb,var(--neon,var(--accent,#38bdf8)) 18%,var(--panel));color:var(--text);font:inherit;font-weight:800}
