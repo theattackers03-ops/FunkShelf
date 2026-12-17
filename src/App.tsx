@@ -336,7 +336,7 @@ export default function App(){
   try{
    const {data:sessionData}=await supabase.auth.getSession();const accessToken=sessionData.session?.access_token;if(!accessToken)throw new Error("Authentication session expired.");
    const edgeUrl=supabase.supabaseUrl+"/functions/v1/box-storage";const edgeHeaders={"Authorization":"Bearer "+accessToken,"apikey":supabase.supabaseKey,"Content-Type":"application/json"};
-   const startResponse=await fetch(edgeUrl,{method:"POST",headers:edgeHeaders,body:JSON.stringify({action:"upload_session",file_name:file.name,file_size:file.size})});
+   const startResponse=await fetch(edgeUrl,{method:"POST",headers:edgeHeaders,body:JSON.stringify({action:"upload_session",file_name:file.name,file_size:file.size,folder_id:row.title.toLowerCase().includes("neon eclipse")?"448337828654":undefined})});
    const startData=await startResponse.json();if(!startResponse.ok||!startData.session_id)throw new Error(startData.error||"Could not start Box upload.");
    const partSize=Number(startData.part_size);if(!Number.isSafeInteger(partSize)||partSize<=0||partSize>9*1024*1024)throw new Error("Box returned an unsupported upload part size.");
    const parts:any[]=[];
@@ -346,7 +346,7 @@ export default function App(){
     const partData=await partResponse.json();if(!partResponse.ok||!partData.part_id)throw new Error(partData.error||"A Box upload part failed.");parts.push(partData);
    }
    const wholeDigestBytes=new Uint8Array(await crypto.subtle.digest("SHA-1",await file.arrayBuffer()));const wholeDigest=btoa(String.fromCharCode(...wholeDigestBytes));
-   const commitResponse=await fetch(edgeUrl,{method:"POST",headers:edgeHeaders,body:JSON.stringify({action:"upload_commit",session_id:startData.session_id,parts,digest:wholeDigest})});
+   const commitResponse=await fetch(edgeUrl,{method:"POST",headers:edgeHeaders,body:JSON.stringify({action:"upload_commit",session_id:startData.session_id,parts,digest:wholeDigest,folder_id:startData.folder_id})});
    const commitData=await commitResponse.json();if(!commitResponse.ok||!commitData.file_id)throw new Error(commitData.error||"Box could not finish the upload.");
    const {error:publishError}=await supabase.from("mods").update({box_file_id:commitData.file_id,box_folder_id:commitData.folder_id,storage_provider:"box",storage_path:null,status:"approved"}).eq("id",created.id);
    if(publishError)throw new Error("File uploaded to Box, but the mod record could not be published: "+publishError.message);
