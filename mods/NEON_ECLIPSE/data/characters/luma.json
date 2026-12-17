@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "name": "LUMA",
+  "renderType": "sparrow",
+  "assetPath": "characters/luma",
+  "startingAnimation": "idle",
+  "singTime": 8,
+  "danceEvery": 1,
+  "isPixel": true,
+  "flipX": false,
+  "offsets": [0, 0],
+  "healthIcon": {"id": "luma", "scale": 1},
+  "animations": [
+    {"name": "idle", "prefix": "LUMA Idle", "frameRate": 24, "looped": true, "offsets": [0, 0]},
+    {"name": "singLEFT", "prefix": "LUMA Left", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "singDOWN", "prefix": "LUMA Down", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "singUP", "prefix": "LUMA Up", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "singRIGHT", "prefix": "LUMA Right", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "singLEFTmiss", "prefix": "LUMA Left Miss", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "singDOWNmiss", "prefix": "LUMA Down Miss", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "singUPmiss", "prefix": "LUMA Up Miss", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "singRIGHTmiss", "prefix": "LUMA Right Miss", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "victory", "prefix": "LUMA Victory", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "defeat", "prefix": "LUMA Defeat", "frameRate": 24, "looped": false, "offsets": [0, 0]}
+  ]
+}
