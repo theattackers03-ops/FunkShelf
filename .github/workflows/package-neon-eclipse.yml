@@ -141,6 +141,35 @@ jobs:
               print(f"OK Sparrow: {character} ({len(frames)} frames)")
           PY
 
+      - name: Validate character animation prefixes and stage image paths
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          root = Path("mods/NEON_ECLIPSE")
+          for character in ("luma", "vesper"):
+              definition = json.loads((root / f"data/characters/{character}.json").read_text())
+              atlas_xml = ElementTree.parse(root / f"images/characters/{character}.xml").getroot()
+              frame_names = [node.attrib["name"] for node in atlas_xml.findall("SubTexture")]
+              for animation in definition["animations"]:
+                  prefix = animation["prefix"]
+                  if not any(name.startswith(prefix) for name in frame_names):
+                      raise SystemExit(f"{character}: animation prefix has no atlas frames: {prefix}")
+              icon = root / f"images/icons/icon-{character}.png"
+              if not icon.is_file():
+                  raise SystemExit(f"Missing character health/freeplay icon: {icon}")
+              print(f"OK animation prefixes and icon: {character}")
+
+          stage = json.loads((root / "data/stages/moonlit_rooftop.json").read_text())
+          for prop in stage["props"]:
+              asset = root / "images" / (prop["assetPath"] + ".png")
+              if not asset.is_file():
+                  raise SystemExit(f"Stage prop {prop['name']} references missing image: {asset}")
+              print(f"OK stage asset: {prop['name']}")
+          PY
+
       - name: Generate package provenance and SHA-256 manifest
         run: |
           python - <<'PY'
