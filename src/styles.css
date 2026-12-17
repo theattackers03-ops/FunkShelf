@@ -1950,3 +1950,12 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-reaction-edit-slots button{width:38px;min-height:38px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--panel2);font-size:22px}
 .ig-reaction-edit-slots button.active{border:2px solid var(--accent,var(--lime));background:color-mix(in srgb,var(--accent,var(--lime)) 18%,var(--panel))}
 @media(max-width:600px){.ig-message-menu{left:10px!important;right:10px!important;inset-inline:10px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important;max-width:none!important}.ig-reaction-library{grid-template-columns:repeat(7,minmax(0,1fr));max-height:min(25dvh,210px)!important}}
+
+
+.ig-sticker-progress{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin-top:12px;padding:13px;border:1px solid color-mix(in srgb,var(--neon,var(--accent,#38bdf8)) 48%,var(--line));border-radius:14px;background:var(--panel2);color:var(--text);font-size:12px}
+.ig-sticker-progress-head{display:flex;align-items:center;gap:9px;min-width:0}
+.ig-sticker-progress-head b{flex:1;min-width:0;line-height:1.5}
+.ig-sticker-progress-head strong{font-variant-numeric:tabular-nums;color:var(--neon,var(--accent,#38bdf8))}
+.ig-sticker-progress-track{height:7px;overflow:hidden;border-radius:99px;background:var(--line)}
+.ig-sticker-progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent,#168bff),var(--neon,#38e8ff));transition:width .28s ease}
+.ig-sticker-progress small{color:var(--muted);font-size:10px;line-height:1.5}
