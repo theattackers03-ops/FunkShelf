@@ -42,6 +42,13 @@ def synth_block(start, count):
     bar = (beat_idx // 4) % BARS
     chord_id = (bar // 4) % 4
     phase = np.mod(beat_pos, 1.0)
+    section = min(bar // 16, 3)
+    section_gain = (0.62, 0.76, 0.88, 1.0)[section]
+    if bar < 8:
+        section_gain *= 0.72 + 0.28 * (bar / 8.0)
+    elif bar >= 56:
+        section_gain *= max(0.10, 1.0 - ((bar - 56) / 8.0) * 0.90)
+    drum_gain = 0.0 if bar < 8 or bar >= 60 else (0.72 if bar < 24 else (0.86 if bar < 40 else 1.0))
     # Slow stereo pad with a gentle moonlit shimmer.
     root = ROOTS[chord_id]
     third = THIRDS[chord_id]
@@ -59,11 +66,15 @@ def synth_block(start, count):
     # Original plucked lead motif on eighth notes.
     eighth = np.floor(beat_pos * 2).astype(np.int64)
     eighth_phase = np.mod(beat_pos * 2, 1.0) * (BEAT/2)
-    motif = MELODY[np.mod(eighth, len(MELODY))]
+    section_shift = (0, 1, 2, 3)[section]
+    motif = (MELODY[np.mod(eighth, len(MELODY))] + section_shift) % len(RATIOS)
     lead_freq = root * RATIOS[motif]
     lead_env = np.exp(-eighth_phase * 10.0)
     lead = (np.sin(2*np.pi*lead_freq*t) +
             0.28*np.sin(2*np.pi*lead_freq*2.01*t)) * lead_env * 0.105
+    # A soft high-register bell marks each four-bar phrase boundary.
+    bell_env = np.exp(-np.mod(beat_pos, 16.0) * BEAT * 3.0)
+    bell = np.sin(2*np.pi*lead_freq*2.0*t) * bell_env * (beat_idx % 16 == 0) * 0.035
     # Kick on beats 1/3, snare on 2/4, and soft eighth-note hats.
     beat_phase = phase * BEAT
     kick_env = np.exp(-beat_phase * 22.0)
@@ -75,7 +86,7 @@ def synth_block(start, count):
     hat_phase = np.mod(t, BEAT/2)
     hat_env = np.exp(-hat_phase * 85.0)
     hat = np.sin(2*np.pi*7200*t) * hat_env * 0.018
-    mono = pad + bass + lead + kick + snare + hat
+    mono = (pad + bass + lead + bell + (kick + snare + hat) * drum_gain) * section_gain
     # Soft stereo width; no hard clipping.
     left = mono * (0.96 + 0.04*np.sin(2*np.pi*t*0.13))
     right = mono * (0.96 + 0.04*np.cos(2*np.pi*t*0.11))
