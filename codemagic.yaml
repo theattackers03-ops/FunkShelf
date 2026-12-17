@@ -119,12 +119,20 @@ workflows:
           import os, re
           from pathlib import Path
           p = Path("android/app/build.gradle")
-          s = p.read_text()
-          s, c1 = re.subn(r'(?m)^(\\s*versionCode\\s+)\\d+\\s*, lambda m: m.group(1) + os.environ["VERSION_CODE"], s)
-          s, c2 = re.subn(r'(?m)^(\\s*versionName\\s+)[\\"\'].*?[\\"\']\\s*, lambda m: m.group(1) + '"' + os.environ["VERSION_NAME"] + '"', s)
-          if c1 != 1 or c2 != 1:
-              raise SystemExit(f"Could not safely set Android version (versionCode matches={c1}, versionName matches={c2})")
-          p.write_text(s)
+          lines = p.read_text().splitlines()
+          code_count = name_count = 0
+          for i, line in enumerate(lines):
+              stripped = line.strip()
+              if stripped.startswith("versionCode "):
+                  lines[i] = re.sub(r"\\d+", os.environ["VERSION_CODE"], line, count=1)
+                  code_count += 1
+              elif stripped.startswith("versionName "):
+                  indent = line[:len(line) - len(line.lstrip())]
+                  lines[i] = indent + 'versionName "' + os.environ["VERSION_NAME"] + '"'
+                  name_count += 1
+          if code_count != 1 or name_count != 1:
+              raise SystemExit(f"Could not safely set Android version (versionCode={code_count}, versionName={name_count})")
+          p.write_text("\\n".join(lines) + "\\n")
           print("Configured version " + os.environ["VERSION_NAME"])
           PY
       - name: Configure Release signing with the existing FunkShelf key
@@ -171,7 +179,9 @@ workflows:
           test -x "$AAPT"
           test -x "$APKSIGNER"
           BADGING="$("$AAPT" dump badging "$APK")"
-          grep -F "name='com.funkshelf.app' versionCode='$(($((547 + BUILD_NUMBER))))' versionName='1.1.$(($((547 + BUILD_NUMBER))))'" <<< "$BADGING"
+          EXPECTED_VERSION_CODE=$((547 + BUILD_NUMBER))
+          EXPECTED_VERSION_NAME="1.1.$EXPECTED_VERSION_CODE"
+          grep -F "name='com.funkshelf.app' versionCode='$EXPECTED_VERSION_CODE' versionName='$EXPECTED_VERSION_NAME'" <<< "$BADGING"
           if grep -q '^application-debuggable' <<< "$BADGING"; then
             echo "Release APK is marked debuggable."
             exit 1
