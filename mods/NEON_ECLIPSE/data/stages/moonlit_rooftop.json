@@ -3,15 +3,162 @@
   "name": "Moonlit Rooftop",
   "cameraZoom": 0.85,
   "props": [
-    {"name": "night-sky", "assetPath": "stages/moonlit_rooftop/sky", "position": [-400, -250], "zIndex": 1, "scale": [1.2, 1.2], "scroll": [0.1, 0.1]},
-    {"name": "moon", "assetPath": "stages/moonlit_rooftop/moon", "position": [760, -170], "zIndex": 2, "scale": [1, 1], "scroll": [0.2, 0.2]},
-    {"name": "clouds", "assetPath": "stages/moonlit_rooftop/clouds", "position": [-250, -100], "zIndex": 3, "scale": [1.1, 1.1], "scroll": [0.35, 0.35]},
-    {"name": "city", "assetPath": "stages/moonlit_rooftop/city", "position": [-350, 30], "zIndex": 10, "scale": [1.1, 1.1], "scroll": [0.65, 0.65]},
-    {"name": "rooftop", "assetPath": "stages/moonlit_rooftop/rooftop", "position": [-350, 420], "zIndex": 20, "scale": [1.1, 1.1], "scroll": [1, 1]}
+    {
+      "name": "night-sky",
+      "assetPath": "stages/moonlit_rooftop/sky",
+      "position": [
+        -400,
+        -250
+      ],
+      "zIndex": 1,
+      "scale": [
+        1.2,
+        1.2
+      ],
+      "scroll": [
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "name": "moon",
+      "assetPath": "stages/moonlit_rooftop/moon",
+      "position": [
+        760,
+        -170
+      ],
+      "zIndex": 2,
+      "scale": [
+        1,
+        1
+      ],
+      "scroll": [
+        0.2,
+        0.2
+      ]
+    },
+    {
+      "name": "clouds",
+      "assetPath": "stages/moonlit_rooftop/clouds",
+      "position": [
+        -250,
+        -100
+      ],
+      "zIndex": 3,
+      "scale": [
+        1.1,
+        1.1
+      ],
+      "scroll": [
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "name": "aurora-veil",
+      "assetPath": "stages/moonlit_rooftop/aurora",
+      "position": [
+        -400,
+        -250
+      ],
+      "zIndex": 4,
+      "scale": [
+        1.2,
+        1.2
+      ],
+      "scroll": [
+        0.22,
+        0.22
+      ]
+    },
+    {
+      "name": "neon-puddle-glints",
+      "assetPath": "stages/moonlit_rooftop/puddle_glints",
+      "position": [
+        -400,
+        -250
+      ],
+      "zIndex": 21,
+      "scale": [
+        1.2,
+        1.2
+      ],
+      "scroll": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "city",
+      "assetPath": "stages/moonlit_rooftop/city",
+      "position": [
+        -350,
+        30
+      ],
+      "zIndex": 10,
+      "scale": [
+        1.1,
+        1.1
+      ],
+      "scroll": [
+        0.65,
+        0.65
+      ]
+    },
+    {
+      "name": "rooftop",
+      "assetPath": "stages/moonlit_rooftop/rooftop",
+      "position": [
+        -350,
+        420
+      ],
+      "zIndex": 20,
+      "scale": [
+        1.1,
+        1.1
+      ],
+      "scroll": [
+        1,
+        1
+      ]
+    }
   ],
   "characters": {
-    "bf": {"zIndex": 300, "position": [900, 820], "scale": 1, "cameraOffsets": [-100, -100]},
-    "dad": {"zIndex": 200, "position": [300, 820], "scale": 1, "cameraOffsets": [150, -100]},
-    "gf": {"zIndex": 100, "position": [700, 700], "scale": 1, "cameraOffsets": [0, 0]}
+    "bf": {
+      "zIndex": 300,
+      "position": [
+        900,
+        820
+      ],
+      "scale": 1,
+      "cameraOffsets": [
+        -100,
+        -100
+      ]
+    },
+    "dad": {
+      "zIndex": 200,
+      "position": [
+        300,
+        820
+      ],
+      "scale": 1,
+      "cameraOffsets": [
+        150,
+        -100
+      ]
+    },
+    "gf": {
+      "zIndex": 100,
+      "position": [
+        700,
+        700
+      ],
+      "scale": 1,
+      "cameraOffsets": [
+        0,
+        0
+      ]
+    }
   }
 }
