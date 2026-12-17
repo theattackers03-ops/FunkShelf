@@ -120,11 +120,26 @@ jobs:
               times = [float(note["t"]) for note in notes]
               if times != sorted(times):
                   raise SystemExit(f"{diff} notes are not time-sorted")
+              lanes = {int(note["d"]) for note in notes}
+              if not any(0 <= lane <= 3 for lane in lanes) or not any(4 <= lane <= 7 for lane in lanes):
+                  raise SystemExit(f"{diff} must contain both LUMA (0-3) and VESPER (4-7) phrases")
               for note in notes:
                   if not 0 <= int(note["d"]) <= 7:
                       raise SystemExit(f"Invalid lane in {diff}: {note}")
                   if not 0 <= float(note["t"]) < duration * 1000:
                       raise SystemExit(f"Note outside audio duration in {diff}: {note}")
+          events = chart.get("events", [])
+          if not events:
+              raise SystemExit("Chart is missing the planned camera and character events")
+          event_times = [float(event["t"]) for event in events]
+          if event_times != sorted(event_times):
+              raise SystemExit("Chart events are not time-sorted")
+          allowed_events = {"FocusCamera", "ZoomCamera", "PlayAnimation"}
+          for event in events:
+              if event.get("e") not in allowed_events:
+                  raise SystemExit(f"Unsupported chart event: {event}")
+              if not 0 <= float(event["t"]) < duration * 1000:
+                  raise SystemExit(f"Chart event outside audio duration: {event}")
           album = json.loads((root / "data/ui/freeplay/albums/neon-eclipse.json").read_text())
           for key in ("albumArtAsset", "albumTitleAsset"):
               asset = root / "images" / (album[key] + ".png")
