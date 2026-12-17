@@ -17,13 +17,23 @@ def draw_character(kind, anim, frame):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     vesper = kind == "vesper"
-    bob = [0, 1, 0, -1][frame % 4] if anim == "idle" else 0
-    lean = -5 if anim == "singLEFT" else (5 if anim == "singRIGHT" else 0)
-    crouch = 5 if anim == "singDOWN" else 0
-    lift = -5 if anim == "singUP" else 0
+    base_anim = anim
+    if anim.endswith("miss"):
+        base_anim = anim[:-4]
+    motion = (-2, 0, 2)[frame % 3]
+    bob = [0, 1, 0, -1][frame % 4] if base_anim == "idle" else 0
+    lean = -5 if base_anim == "singLEFT" else (5 if base_anim == "singRIGHT" else 0)
+    crouch = 5 if base_anim == "singDOWN" else 0
+    lift = -5 if base_anim == "singUP" else 0
+    if base_anim in ("singLEFT", "singRIGHT", "singUP", "singDOWN"):
+        bob += motion
+    if anim.endswith("miss"):
+        bob += 4
     if anim == "defeat": bob += 4
     if anim == "victory": lift -= 3
     if anim == "cheer": lift -= 7
+    if anim == "intro": lift -= (2, 5, 1)[frame % 3]
+    if anim == "recover": bob += (4, 0)[frame % 2]
     cx = 64 + lean
     # Ground shadow and shoes.
     d.ellipse((30, 143, 100, 153), fill=(4, 7, 18, 150))
@@ -125,14 +135,20 @@ def make_atlas(kind):
         ("singUP", f"{prefix} Up", 2),
         ("singRIGHT", f"{prefix} Right", 2),
     ]
-    if kind == "luma":
-        groups += [
-            ("singLEFTmiss", f"{prefix} Left Miss", 1),
-            ("singDOWNmiss", f"{prefix} Down Miss", 1),
-            ("singUPmiss", f"{prefix} Up Miss", 1),
-            ("singRIGHTmiss", f"{prefix} Right Miss", 1),
-        ]
-    groups += [("hey", f"{prefix} Hey", 2), ("cheer", f"{prefix} Cheer", 2), ("victory", f"{prefix} Victory", 2), ("defeat", f"{prefix} Defeat", 2)]
+    groups += [
+        ("singLEFTmiss", f"{prefix} Left Miss", 3),
+        ("singDOWNmiss", f"{prefix} Down Miss", 3),
+        ("singUPmiss", f"{prefix} Up Miss", 3),
+        ("singRIGHTmiss", f"{prefix} Right Miss", 3),
+    ]
+    groups += [
+        ("intro", f"{prefix} Intro", 3),
+        ("recover", f"{prefix} Recover", 2),
+        ("hey", f"{prefix} Hey", 2),
+        ("cheer", f"{prefix} Cheer", 2),
+        ("victory", f"{prefix} Victory", 2),
+        ("defeat", f"{prefix} Defeat", 2),
+    ]
     frames = []
     for anim, frame_prefix, count in groups:
         for i in range(count):
