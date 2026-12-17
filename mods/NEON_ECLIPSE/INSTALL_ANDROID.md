@@ -14,5 +14,5 @@
 - Do not rename `_polymod_meta.json` or the internal `NEON_ECLIPSE` folder.
 - This package contains only NEON ECLIPSE content; it does not include the Friday Night Funkin game.
 - Do not treat a successful ZIP build as proof of in-game compatibility.
-- Moonlit Signal includes an original instrumental and a separate synthesized wordless LUMA/VESPER vocal stem. It is not a recorded human performance; audio balance still needs in-game listening and refinement.
+- Moonlit Signal includes an original instrumental and separate synthesized wordless `Voices-luma.ogg` and `Voices-vesper.ogg` vocal stems. It is not a recorded human performance; audio balance still needs in-game listening and refinement.
 - The native mod-selector hover preview and selection sound are still pending; see `MOD_SELECTOR_INTEGRATION.md`.
