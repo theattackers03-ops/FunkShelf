@@ -109,7 +109,7 @@ wav_path.unlink()
 total_samples = int(DURATION * SR)
 vocal_luma = np.zeros((total_samples, 2), dtype=np.float32)
 vocal_vesper = np.zeros((total_samples, 2), dtype=np.float32)
-def add_vocal_note(target, start_s, frequency, vowel, pan, duration=0.46, vibrato=4.8):
+def add_vocal_note(target, start_s, frequency, vowel, pan, timbre, duration=0.46, vibrato=4.8):
     start = int(start_s * SR)
     count = min(int(duration * SR), total_samples - start)
     if count <= 0:
@@ -118,8 +118,12 @@ def add_vocal_note(target, start_s, frequency, vowel, pan, duration=0.46, vibrat
     env = np.minimum(tt / 0.055, 1.0) * np.minimum((duration - tt) / 0.11, 1.0)
     env = np.clip(env, 0.0, 1.0) ** 0.8
     phase = 2 * np.pi * (frequency * tt + 0.7 * np.sin(2*np.pi*vibrato*tt) / (2*np.pi*vibrato))
-    formants = ([(800, 125), (1150, 160), (2900, 260)] if vowel == "ah"
-                else [(500, 100), (900, 140), (2600, 240)])
+    if timbre == "vesper":
+        formants = ([(620, 115), (980, 145), (2450, 250)] if vowel == "ah"
+                    else [(420, 95), (760, 135), (2200, 230)])
+    else:
+        formants = ([(900, 135), (1320, 175), (3150, 280)] if vowel == "ah"
+                    else [(570, 110), (1040, 150), (2800, 250)])
     tone = np.zeros(count, dtype=np.float64)
     for harmonic in range(1, 24):
         hz = frequency * harmonic
@@ -139,9 +143,9 @@ for bar in range(8, 56):
         degree = MELODY[(bar * 2 + beat_in_bar) % len(MELODY)]
         base = chord[degree % 4] * (2.0 if bar % 8 < 4 else 1.0)
         if (bar // 4) % 2 == 0:
-            add_vocal_note(vocal_luma, at, base, "ah" if bar % 4 == 0 else "oh", -0.28, 0.43)
+            add_vocal_note(vocal_luma, at, base, "ah" if bar % 4 == 0 else "oh", -0.28, "luma", 0.43)
         else:
-            add_vocal_note(vocal_vesper, at, base * 0.75, "oh" if bar % 4 == 1 else "ah", 0.28, 0.40)
+            add_vocal_note(vocal_vesper, at, base * 0.75, "oh" if bar % 4 == 1 else "ah", 0.28, "vesper", 0.40)
 
 def export_vocal(target, filename):
     target = np.clip(target, -0.88, 0.88)
@@ -165,10 +169,11 @@ export_vocal(vocal_vesper, "Voices-vesper")
 # 110 BPM grid used by the composition. No invented audio offsets.
 def chart_for(difficulty):
     notes = []
-    for bar in range(BARS):
-        if bar < 8 or bar >= 56:
-            beats = [0, 2] if difficulty == "easy" else [0, 2, 3]
-        elif difficulty == "easy":
+    for bar in range(8, 56):
+        # Alternate four-bar call-and-response phrases: LUMA uses lanes 0-3,
+        # VESPER uses lanes 4-7, matching the separate vocal stems above.
+        singer_lane_offset = 0 if (bar // 4) % 2 == 0 else 4
+        if difficulty == "easy":
             beats = [0, 2]
         elif difficulty == "normal":
             beats = [0, 1, 2, 3]
@@ -178,18 +183,42 @@ def chart_for(difficulty):
             absolute_beat = bar * 4 + beat_in_bar
             t_ms = round(absolute_beat * 60000.0 / BPM, 3)
             lane = (bar + j * (1 if difficulty != "hard" else 3)) % 4
-            note = {"t": t_ms, "d": int(lane)}
+            note = {"t": t_ms, "d": int(singer_lane_offset + lane)}
             if difficulty == "hard" and j == 0 and bar % 8 == 4:
                 note["l"] = round(60000.0 / BPM * 0.75, 3)
             notes.append(note)
     return notes
 
+def chart_events():
+    events = []
+    for bar in range(8, 56, 4):
+        at = round(bar * 4 * 60000.0 / BPM, 3)
+        opponent_phrase = (bar // 4) % 2 == 1
+        events.append({"t": at, "e": "FocusCamera", "v": {"char": 1 if opponent_phrase else 0}})
+        events.append({
+            "t": at,
+            "e": "ZoomCamera",
+            "v": {"duration": 2, "ease": "quadInOut", "zoom": 0.92 if opponent_phrase else 0.88}
+        })
+    # A short, readable character exchange at the final build-up.
+    climax = round(48 * 4 * 60000.0 / BPM, 3)
+    events.extend([
+        {"t": climax, "e": "PlayAnimation", "v": {"anim": "cheer", "force": True, "target": "boyfriend"}},
+        {"t": climax, "e": "PlayAnimation", "v": {"anim": "hey", "force": False, "target": "dad"}}
+    ])
+    outro = round(56 * 4 * 60000.0 / BPM, 3)
+    events.extend([
+        {"t": outro, "e": "FocusCamera", "v": {"char": 0}},
+        {"t": outro, "e": "ZoomCamera", "v": {"duration": 4, "ease": "quadInOut", "zoom": 0.85}}
+    ])
+    return sorted(events, key=lambda event: event["t"])
+
 chart = {
     "version": "2.0.0",
     "scrollSpeed": {"easy": 1.0, "normal": 1.0, "hard": 1.05},
-    "events": [],
+    "events": chart_events(),
     "notes": {name: chart_for(name) for name in ("easy", "normal", "hard")},
-    "generatedBy": "NEON ECLIPSE original procedural composition and chart generator"
+    "generatedBy": "NEON ECLIPSE original procedural composition, call-and-response chart and camera-event generator"
 }
 (DATA_DIR / f"{SONG_ID}-chart.json").write_text(json.dumps(chart, indent=2), encoding="utf-8")
 
