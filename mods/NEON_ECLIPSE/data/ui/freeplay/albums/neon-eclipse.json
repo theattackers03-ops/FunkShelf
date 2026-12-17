@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "name": "NEON ECLIPSE",
+  "artists": [
+    "broken_crown_1",
+    "NEON ECLIPSE"
+  ],
+  "albumArtAsset": "freeplay/albumRoll/neon-eclipse-cover",
+  "albumTitleAsset": "freeplay/albumRoll/neon-eclipse-title",
+  "albumTitleOffsets": [
+    0,
+    0
+  ]
+}
