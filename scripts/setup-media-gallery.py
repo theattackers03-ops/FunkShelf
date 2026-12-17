@@ -46,13 +46,13 @@ import com.getcapacitor.annotation.PermissionCallback;
 })
 public class MediaGalleryPlugin extends Plugin {
     @PermissionCallback
-    private void mediaPermissionsCallback(PluginCall call) {
+    public void mediaPermissionsCallback(PluginCall call) {
         if (getPermissionState("media") == com.getcapacitor.PermissionState.GRANTED) loadMedia(call);
         else call.reject("Photo and video permission was not granted");
     }
 
     @PermissionCallback
-    private void mediaFilePermissionsCallback(PluginCall call) {
+    public void mediaFilePermissionsCallback(PluginCall call) {
         if (getPermissionState("media") == com.getcapacitor.PermissionState.GRANTED) loadMediaFile(call);
         else call.reject("Photo and video permission was not granted");
     }
