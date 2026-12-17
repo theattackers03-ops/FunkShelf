@@ -1,7 +1,7 @@
 # NEON ECLIPSE — Production Specification
 
 **Developer credit:** broken_crown_1  
-**Target engine:** Friday Night Funkin' 0.8.8 (V-Slice)  
+**Target engine:** Friday Night Funkin' V-Slice 0.8.9 (Android target; compatibility pending in-game verification)  
 **Status:** production scaffold; not yet a playable release.
 
 ## Creative direction
@@ -59,7 +59,7 @@ Each character needs:
 The working track is **Moonlit Signal**. Compose an original melody, harmony, bass, drums, lyrics (if any), and fictional vocal performances. Do not sample, interpolate, recreate or imitate any identifiable melody, lyrics, recording or vocal cadence from existing songs. Do not clone real singers' voices.
 - Export a mastered stereo mix and separate instrumental/vocal stems.
 - Add original UI selection/click cues and gameplay feedback sounds.
-- Optional per-mod menu preview should use a short approved excerpt of the mod's own track. It belongs to FNF's mod-selection/menu integration only if the exact 0.8.8 API supports it; it is not a FunkShelf feature.
+- Optional per-mod menu preview should use a short approved excerpt of the mod's own track. It belongs to FNF's mod-selection/menu integration only if the exact 0.8.9 API supports it; it is not a FunkShelf feature.
 - Ensure previews stop cleanly when another mod is selected or gameplay begins.
 
 ## Presentation
