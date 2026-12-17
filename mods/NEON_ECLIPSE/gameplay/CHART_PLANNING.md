@@ -1,6 +1,6 @@
 # Moonlit Signal — Chart Planning
 
-**Target engine:** Friday Night Funkin' 0.8.8 V-Slice  
+**Target engine:** Friday Night Funkin' 0.8.9 V-Slice  
 **Status:** planning only; no final audio or chart data yet
 
 ## Charting principles
@@ -24,7 +24,7 @@
 ## Required implementation data
 - Final audio file and exact duration.
 - Measured BPM and beat/step timing.
-- Song metadata in the exact FNF 0.8.8 V-Slice format.
+- Song metadata in the exact FNF 0.8.9 V-Slice format.
 - Note events, scroll speed and difficulty definitions.
 - Character assignments and stage reference.
 - Playtest results for timing, misses and mobile touch input.
