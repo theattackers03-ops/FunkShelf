@@ -92,8 +92,8 @@ export default function App(){
    try{
     const permission=await PushNotifications.checkPermissions();
     if(permission.receive!=="granted")return;
-    await PushNotifications.createChannel({id:"default",name:"FunkShelf",description:"FunkShelf messages and alerts",importance:5,visibility:1,sound:"default",vibration:true});
-    await LocalNotifications.createChannel({id:"default",name:"FunkShelf",description:"FunkShelf messages and alerts",importance:5,visibility:1,sound:"default",vibration:true});
+    await PushNotifications.createChannel({id:"fs_alerts_v1",name:"FunkShelf",description:"FunkShelf messages and alerts",importance:5,visibility:1,sound:"funkshelf_notify",vibration:true});
+    await LocalNotifications.createChannel({id:"fs_alerts_v1",name:"FunkShelf",description:"FunkShelf messages and alerts",importance:5,visibility:1,sound:"funkshelf_notify",vibration:true});
     const localPermission=await LocalNotifications.checkPermissions();
     if(localPermission.display==="prompt")await LocalNotifications.requestPermissions();
     await PushNotifications.register();
@@ -126,7 +126,7 @@ export default function App(){
     }));
     handles.push(await PushNotifications.addListener("pushNotificationReceived",event=>{
      const notification=event.notification;
-     void (async()=>{try{const permission=await LocalNotifications.checkPermissions();if(permission.display==="granted")await LocalNotifications.schedule({notifications:[{id:Math.floor(Date.now()%2147483000),title:notification.title||"FunkShelf",body:notification.body||"",schedule:{at:new Date(Date.now()+300)},channelId:"default",smallIcon:"ic_stat_funkshelf",largeIcon:"fs_launcher_"+(selectedIcon||"fs-boyfriend").replace(/-/g,"_"),extra:notification.data??{}}]});}catch(error){console.warn("Foreground notification display failed",error);}})();
+     void (async()=>{try{const permission=await LocalNotifications.checkPermissions();if(permission.display==="granted")await LocalNotifications.schedule({notifications:[{id:Math.floor(Date.now()%2147483000),title:notification.title||"FunkShelf",body:notification.body||"",schedule:{at:new Date(Date.now()+300)},channelId:"fs_alerts_v1",smallIcon:"ic_stat_funkshelf",largeIcon:"fs_launcher_"+(selectedIcon||"fs-boyfriend").replace(/-/g,"_"),extra:notification.data??{}}]});}catch(error){console.warn("Foreground notification display failed",error);}})();
     }));
     const permission=await PushNotifications.checkPermissions();
     if(active&&(permission.receive==="prompt"||permission.receive==="prompt-with-rationale")){
@@ -176,7 +176,7 @@ export default function App(){
     let permission=await LocalNotifications.checkPermissions();
     if(permission.display==="prompt")permission=await LocalNotifications.requestPermissions();
     if(permission.display!=="granted")throw new Error("Notification display permission is not granted");
-    await LocalNotifications.schedule({notifications:[{id:Math.min(versionCode,2147483000),title,body,schedule:{at:new Date(Date.now()+1200)},channelId:"default",extra:{kind:"app_updates",versionCode}}]});
+    await LocalNotifications.schedule({notifications:[{id:Math.min(versionCode,2147483000),title,body,schedule:{at:new Date(Date.now()+1200)},channelId:"fs_alerts_v1",smallIcon:"ic_stat_funkshelf",largeIcon:"fs_launcher_"+(selectedIcon||"fs-boyfriend").replace(/-/g,"_"),extra:{kind:"app_updates",versionCode}}]});
    }else setNotice(title+" ("+versionName+"). "+tx("افتح زر التحديث لتنزيله.","Use the update button to download it."));
    localStorage.setItem(key,"1");
   }catch(error){console.warn("Local update notification failed; it will retry later",error);}
