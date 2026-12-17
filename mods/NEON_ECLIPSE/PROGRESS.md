@@ -31,6 +31,14 @@ The reference is organizational/technical inspiration only. No 17 Bucks code, as
 
 - [x] Strengthened CI validation to verify every character animation prefix has matching Sparrow atlas frames, both character icons exist, and every Moonlit Rooftop stage prop resolves to a generated PNG.
 
+## FunkShelf Box storage integration
+- [x] Created the dedicated Box destination folder under `FunkShelf Mods/03 - Updated for FNF 0.8.8/NEON ECLIPSE - Moonlit Signal`.
+- [x] Added Box file/folder/provider references to the Supabase mod record schema; Supabase remains metadata/auth only for new packages.
+- [x] Deployed the authenticated `box-storage` Edge Function with Box connection check, chunked upload-session operations, and short-lived download URL creation.
+- [x] Updated FunkShelf admin package uploads to target Box and FunkShelf downloads to resolve Box file IDs; retained Supabase Storage as a compatibility fallback for older packages.
+- [ ] Run an authenticated Box connection/upload test from the updated Android app and verify the service account has Editor access to the Box library.
+- [ ] Upload the first verified NEON ECLIPSE ZIP to its dedicated Box folder after the package workflow succeeds and the build is reviewed.
+
 ## Remaining work
 ### Characters
 - [ ] Review and polish the generated draft LUMA/VESPER multi-frame Sparrow atlases; replace any rough frames and verify pivots/offsets in FNF 0.8.8.
