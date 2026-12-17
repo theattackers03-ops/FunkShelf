@@ -126,6 +126,9 @@ jobs:
       - name: Add native in-app media gallery
         run: python3 scripts/setup-media-gallery.py
 
+      - name: Add native Android background download notifications
+        run: python3 scripts/setup-background-downloads.py
+
       - name: Sync Capacitor
         run: npx cap sync android
 
