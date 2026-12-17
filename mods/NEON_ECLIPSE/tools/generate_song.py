@@ -155,7 +155,8 @@ for bar in range(8, 56):
     vesper_leads = phrase % 2 == 0
     for beat_in_bar in (0, 2):
         at = (bar * 4 + beat_in_bar) * BEAT + 0.035
-        degree = MELODY[(bar * 2 + beat_in_bar) % len(MELODY)]
+        motif_bar = bar - 4 if (not vesper_leads and bar < 40) else bar
+        degree = MELODY[(motif_bar * 2 + beat_in_bar) % len(MELODY)]
         base = chord[degree % 4] * (2.0 if bar % 8 < 4 else 1.0)
         vowel = "ah" if beat_in_bar == 0 else "oh"
         if vesper_leads or bar >= 40:
