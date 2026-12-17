@@ -1,7 +1,7 @@
 # NEON ECLIPSE — V-Slice Build Architecture (17 Bucks reference)
 
-**Reference inspected:** the Box candidate archive `17_Bucks_Miss_Me_candidate_FNF_0.8.8.zip` (read-only).  
-**Target:** FNF 0.8.8 V-Slice.  
+**Reference inspected:** the Box candidate archive `17_Bucks_Miss_Me_candidate_FNF_0.8.9.zip` (read-only).  
+**Target:** FNF 0.8.9 V-Slice.  
 **Purpose:** adopt comparable project organization and presentation depth, not reuse its assets, code, music, video, charts, or characters.
 
 ## Structural patterns to adopt
@@ -72,7 +72,7 @@ mods/NEON_ECLIPSE/
 7. **Cutscenes are optional and original.** A short skippable intro can add polish, but gameplay must remain accessible if video decoding fails or the player skips.
 8. **Character definitions must match real atlas prefixes.** Do not ship JSON animation prefixes until the final Sparrow atlases and XML have been exported and validated.
 9. **Mobile is a first-class target.** Preserve HUD/receptors, avoid unnecessary camera/HUD hiding, test touch controls and constrain texture/shader cost.
-10. **Game menu preview/click cues** are a separate game-side integration task. Implement only if a supported FNF 0.8.8 hook is confirmed; never confuse this with the FunkShelf app.
+10. **Game menu preview/click cues** are a separate game-side integration task. Implement only if a supported FNF 0.8.9 hook is confirmed; never confuse this with the FunkShelf app.
 
 ## Originality boundary
 Do not copy or redistribute the reference mod's code, shaders, images, videos, audio, charts, names, character designs, or other assets. Learn from its folder organization and the fact it integrates character/stage/song scripts, shader, album/freeplay art, icons, sound, music and optional video.
@@ -82,4 +82,4 @@ Do not copy or redistribute the reference mod's code, shaders, images, videos, a
 - Final original Moonlit Signal instrumental/vocal recordings.
 - Final chart and schema-validated song/level metadata.
 - Engine-version verification for animated stage props, script events, shader loading and menu preview hooks.
-- Full game launch/playthrough on FNF 0.8.8, including Android landscape testing.
+- Full game launch/playthrough on FNF 0.8.9, including Android landscape testing.
