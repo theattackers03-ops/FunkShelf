@@ -13,6 +13,7 @@ Structured V-Slice production scaffold with procedural stage/VFX source generato
 - [x] Core production specification and original nocturnal visual direction.
 - [x] LUMA and VESPER character design/animation blueprints.
 - [x] Procedural Moonlit Rooftop background generator (sky, moon, clouds, city, rooftop).
+- [x] Added a layered cyan/blue/violet aurora veil, subtle rooftop puddle glints, and an eight-frame ambient firefly strip; aurora and reflections are added as stage props.
 - [x] Procedural original VFX strip generator (rain, cyan motes, VESPER signal fragments, moon halo, signal glitch).
 - [x] Added an original pixel-art character-atlas generator for LUMA and VESPER, including Sparrow XML and Freeplay character icons.
 - [x] Added an original procedural 110 BPM instrumental generator, three draft difficulty charts, V-Slice song metadata, Story Mode level, title art, and a custom Freeplay album definition with generated art.
@@ -36,7 +37,7 @@ The reference is organizational/technical inspiration only. No 17 Bucks code, as
 ### Stage and VFX
 - [x] Generate five static Moonlit Rooftop background layers.
 - [x] Generate five original eight-frame transparent VFX strips.
-- [ ] Integrate stage movement, particles, shader accents and camera events using verified FNF 0.8.8 APIs.
+- [ ] Integrate animated firefly strip, stage movement, shader accents and camera events using verified FNF 0.8.8 APIs.
 - [ ] Add reduced-effects mode and validate note/HUD readability and mobile performance.
 
 ### Song and gameplay
