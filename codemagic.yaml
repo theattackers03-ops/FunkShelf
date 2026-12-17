@@ -116,23 +116,23 @@ workflows:
           VERSION_NAME="1.1.$VERSION_CODE"
           export VERSION_CODE VERSION_NAME
           python3 - <<'PY'
-          import os, re
+          import os
           from pathlib import Path
           p = Path("android/app/build.gradle")
           lines = p.read_text().splitlines()
           code_count = name_count = 0
           for i, line in enumerate(lines):
               stripped = line.strip()
+              indent = line[:len(line) - len(line.lstrip())]
               if stripped.startswith("versionCode "):
-                  lines[i] = re.sub(r"\\d+", os.environ["VERSION_CODE"], line, count=1)
+                  lines[i] = indent + "versionCode " + os.environ["VERSION_CODE"]
                   code_count += 1
               elif stripped.startswith("versionName "):
-                  indent = line[:len(line) - len(line.lstrip())]
                   lines[i] = indent + 'versionName "' + os.environ["VERSION_NAME"] + '"'
                   name_count += 1
           if code_count != 1 or name_count != 1:
               raise SystemExit(f"Could not safely set Android version (versionCode={code_count}, versionName={name_count})")
-          p.write_text("\\n".join(lines) + "\\n")
+          p.write_text("\n".join(lines) + "\n")
           print("Configured version " + os.environ["VERSION_NAME"])
           PY
       - name: Configure Release signing with the existing FunkShelf key
