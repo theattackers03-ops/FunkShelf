@@ -29,9 +29,6 @@ workflows:
       - name: Create Android project
         script: npx cap add android
       - name: Configure Firebase for Android push notifications
-        environment:
-          vars:
-            FIREBASE_GOOGLE_SERVICES_JSON: $FIREBASE_GOOGLE_SERVICES_JSON
         script: |
           set -e
           python3 - <<'PY'
