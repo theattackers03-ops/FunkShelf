@@ -20,6 +20,8 @@
     {"name": "singDOWNmiss", "prefix": "LUMA Down Miss", "frameRate": 24, "looped": false, "offsets": [0, 0]},
     {"name": "singUPmiss", "prefix": "LUMA Up Miss", "frameRate": 24, "looped": false, "offsets": [0, 0]},
     {"name": "singRIGHTmiss", "prefix": "LUMA Right Miss", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "hey", "prefix": "LUMA Hey", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "cheer", "prefix": "LUMA Cheer", "frameRate": 24, "looped": false, "offsets": [0, 0]},
     {"name": "victory", "prefix": "LUMA Victory", "frameRate": 24, "looped": false, "offsets": [0, 0]},
     {"name": "defeat", "prefix": "LUMA Defeat", "frameRate": 24, "looped": false, "offsets": [0, 0]}
   ]
