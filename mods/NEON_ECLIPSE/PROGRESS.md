@@ -63,8 +63,8 @@ The reference is organizational/technical inspiration only. No 17 Bucks code, as
 - [ ] Test every difficulty from start to finish (the current chart output is a generated draft, not yet playtested).
 
 ### Presentation
-- [ ] Original Freeplay album cover/title and character icons.
-- [ ] Optional original skippable intro/cutscene and custom results/pause presentation.
+- [x] Original Freeplay album cover/title and LUMA/VESPER character icons generated.
+- [x] Intro, climax and ending character animation moments are timed in the chart. A skippable cinematic cutscene and custom results/pause presentation remain optional future polish.
 - [ ] Implement and test the game-side mod selector highlight preview and selection sound in exact FNF 0.8.9. Requirements and release gate are documented in `MOD_SELECTOR_INTEGRATION.md`; the native selector hook is not yet verified.
 
 ### Release
