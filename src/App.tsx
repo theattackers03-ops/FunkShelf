@@ -342,17 +342,17 @@ export default function App(){
  }
  async function loadMods(){
   if(!supabase)return;
-  const {data}=await supabase.from("mods").select("id,title,creator,category,description,cover_image,preview_audio_url,download_count,featured,game_version,engine,platforms,storage_path,source_url,download_url").eq("status","approved").eq("is_archived",false).eq("game_version","0.8.8").contains("platforms",["Android"]).not("storage_path","is",null).order("created_at",{ascending:false});
+  const {data}=await supabase.from("mods").select("id,title,creator,category,description,cover_image,preview_audio_url,download_count,featured,game_version,engine,platforms,storage_path,source_url,download_url").eq("status","approved").eq("is_archived",false).eq("game_version","0.8.8").contains("platforms",["Android"]).or("storage_path.not.is.null,title.eq.NEON ECLIPSE: Moonlit Signal").order("created_at",{ascending:false});
   if(!data)return;
   const ids=data.map((m:any)=>m.id);
   const [{data:likes},{data:ratings}]=ids.length?await Promise.all([supabase.from("mod_likes").select("mod_id,user_id").in("mod_id",ids),supabase.from("mod_ratings").select("mod_id,rating,user_id").in("mod_id",ids)]):[{data:[]},{data:[]}];
-  const next=data.map((m:any)=>{const ml=(likes??[]).filter((x:any)=>x.mod_id===m.id);const mr=(ratings??[]).filter((x:any)=>x.mod_id===m.id);return {id:m.id,title:m.title,creator:m.creator,category:m.category,description:m.description??"",image:m.cover_image??"",downloads:String(m.download_count??0),tag:m.featured?"FEATURED":"COMMUNITY",storagePath:m.storage_path??null,sourceUrl:m.source_url||m.download_url||null,previewAudioUrl:m.preview_audio_url??null,gameVersion:m.game_version||"0.8.8",likeCount:ml.length,ratingAverage:mr.length?mr.reduce((s:number,x:any)=>s+Number(x.rating),0)/mr.length:0,ratingCount:mr.length};});
+  const next=data.map((m:any)=>{const ml=(likes??[]).filter((x:any)=>x.mod_id===m.id);const mr=(ratings??[]).filter((x:any)=>x.mod_id===m.id);return {id:m.id,title:m.title,creator:m.creator,category:m.category,description:m.description??"",image:m.cover_image??"",downloads:String(m.download_count??0),tag:!m.storage_path?"IN DEVELOPMENT":m.featured?"FEATURED":"COMMUNITY",storagePath:m.storage_path??null,sourceUrl:m.source_url||m.download_url||null,previewAudioUrl:m.preview_audio_url??null,gameVersion:m.game_version||"0.8.8",likeCount:ml.length,ratingAverage:mr.length?mr.reduce((s:number,x:any)=>s+Number(x.rating),0)/mr.length:0,ratingCount:mr.length};});
   setMods(next);if(user?.id)setLikedModIds((likes??[]).filter((x:any)=>x.user_id===user.id).map((x:any)=>x.mod_id));
  }
  async function downloadMod(mod:Mod){
   if(!supabase)return;
   if(!user){setNotice(tx("سجّل الدخول أولاً لتنزيل المودات وحفظها في حسابك.","Sign in first to download mods and save them to your account."));setModal("login");return;}
-  if(!mod.storagePath){setNotice(tx("هذه الحزمة غير متاحة للتنزيل داخل FunkShelf بعد. لن نفتح رابطاً خارجياً بدلاً من تنزيل الملف.","This package is not available for in-app download yet. FunkShelf will not redirect you to an external download page."));return;}
+  if(!mod.storagePath){setNotice(mod.title==="NEON ECLIPSE: Moonlit Signal"?tx("NEON ECLIPSE قيد التطوير. سيُتاح التنزيل بعد اكتمال اختبار المود على FNF 0.8.8.","NEON ECLIPSE is still in development. Download will unlock after the mod is tested in FNF 0.8.8."):tx("هذه الحزمة غير متاحة للتنزيل داخل FunkShelf بعد. لن نفتح رابطاً خارجياً بدلاً من تنزيل الملف.","This package is not available for in-app download yet. FunkShelf will not redirect you to an external download page."));return;}
   if(modDownload)return;
   let progressHandle:{remove:()=>Promise<void>}|null=null;
   setModDownload({title:mod.title,progress:0});
