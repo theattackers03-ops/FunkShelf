@@ -4,31 +4,34 @@
 **Target:** Friday Night Funkin' 0.8.8 (V-Slice)
 
 ## Current status
-Pre-production / concept-art production. This is not yet a playable mod.
+Pre-production / concept and technical planning. Not yet a playable mod.
 
-## Completed planning and concept work
+## Completed documentation
 - [x] Core production specification.
 - [x] Character sprite atlas plan.
-- [x] Initial character metadata drafts (still need schema validation).
-- [x] Moonlit Rooftop stage art direction.
+- [x] Initial character metadata drafts (schema validation pending).
+- [x] Moonlit Rooftop art direction and asset export checklist.
+- [x] Moonlit Rooftop scene assembly plan.
 - [x] Original track production brief for “Moonlit Signal”.
-- [x] Character concept art notes for broken_crown_1 and Red Rival.
-- [x] Moonlit Rooftop layered asset export checklist.
 - [x] Chart planning document.
+- [x] Original character roster: LUMA (male redesign; name retained) and VESPER (male villain retained).
+- [x] Character design sheet corrected to show LUMA as a boy.
+- [x] LUMA male animation blueprint.
+- [x] VESPER animation blueprint.
 
-## Visual direction
-A full-moon rooftop above a rain-soaked neon city, with indigo clouds, cyan/violet reflections, sparse rain and a distant crown sign. The player uses a dark hoodie, crown-marked headphones and cyan rim light. Red Rival uses an angular dark outfit and crimson-violet rim light. The character concept art is a visual reference, not a sliced sprite atlas.
+## Locked visual direction
+A full-moon rooftop above a rain-soaked neon city, indigo clouds, cyan/violet reflections and a distant crown sign. LUMA is a masculine silver-lavender-haired boy in midnight streetwear with cyan moon accents and a crescent microphone. VESPER remains the masked male rival in angular dark clothing with crimson signal accents.
 
 ## Remaining production gates
-- [ ] Produce original, transparent character sprite frames and slice atlases.
-- [ ] Export layered stage PNG assets from the rooftop artwork.
+- [ ] Create original transparent character sprite frames and sprite atlases.
+- [ ] Export layered rooftop stage PNG artwork.
 - [ ] Compose and record the original track “Moonlit Signal”.
-- [ ] Measure the final BPM/beat grid and author the V-Slice chart.
-- [ ] Verify character, stage, song and chart formats against FNF 0.8.8.
-- [ ] Implement required metadata/scripts and validate every asset path.
+- [ ] Measure final BPM/beat grid and author the V-Slice chart.
+- [ ] Verify all character, stage, song and chart formats against FNF 0.8.8.
+- [ ] Implement metadata/scripts and validate every asset path.
 - [ ] Build and test a playable package in FNF 0.8.8.
 - [ ] Test Android landscape touch controls and performance.
 - [ ] Complete rights review before public distribution.
 
-## Important
-Planning files and concept art are not a substitute for engine-ready assets or a playable build. Do not announce completion until the song, stage, characters, chart and audio load and play successfully in the target engine.
+## Release rule
+Do not announce completion until the stage, both characters, chart and original audio load and play successfully in the target FNF 0.8.8 build. Documentation and concept art alone are not a playable mod.
