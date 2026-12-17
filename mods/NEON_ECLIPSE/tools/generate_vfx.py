@@ -1,5 +1,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
+from xml.etree.ElementTree import Element, SubElement, ElementTree
+from pathlib import Path
 import math, random
 
 ROOT = Path("mods/NEON_ECLIPSE/images/effects")
@@ -14,13 +16,33 @@ def sheet(name, painter):
         cell = Image.new("RGBA", (CELL, CELL), (0, 0, 0, 0))
         painter(ImageDraw.Draw(cell), frame)
         out.alpha_composite(cell, (frame * CELL, 0))
-    out.save(ROOT / name)
+    image_path = ROOT / name
+    out.save(image_path)
+    prefix = {
+        "rain_loop_strip.png": "rain",
+        "cyan_motes_strip.png": "mote",
+        "vesper_signal_strip.png": "signal",
+        "moon_halo_strip.png": "halo",
+        "signal_glitch_strip.png": "glitch",
+    }.get(name, Path(name).stem)
+    atlas = Element("TextureAtlas", imagePath=image_path.name)
+    for frame in range(FRAMES):
+        SubElement(
+            atlas, "SubTexture",
+            name=f"{prefix}{frame:04d}",
+            x=str(frame * CELL), y="0",
+            width=str(CELL), height=str(CELL),
+            frameX="0", frameY="0",
+            frameWidth=str(CELL), frameHeight=str(CELL)
+        )
+    ElementTree(atlas).write(image_path.with_suffix(".xml"), encoding="utf-8", xml_declaration=True)
 
 # Fine diagonal rain streaks. Eight cells form a seamless looping strip.
 def rain(draw, frame):
     for i in range(46):
-        x = (i * 71 + frame * 31) % 286 - 15
-        y = (i * 113 + frame * 47) % 286 - 15
+        # Exact 8-frame tile period keeps the loop seamless.
+        x = (i * 71 + frame * 32) % CELL
+        y = (i * 113 + frame * 32) % CELL
         length = 10 + (i % 5) * 5
         alpha = 45 + (i % 4) * 15
         draw.line((x, y, x - 8, y + length),
