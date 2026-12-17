@@ -57,6 +57,7 @@ for frame in range(FRAMES):
         d.ellipse((x-r, y-r, x+r, y+r), fill=(120, 225, 255, 65 + (i % 4) * 35))
     sheet.alpha_composite(cell, (frame*CELL, 0))
 sheet_path = Path("mods/NEON_ECLIPSE/images/effects/ambient_fireflies_strip.png")
+sheet_path.parent.mkdir(parents=True, exist_ok=True)
 sheet.save(sheet_path)
 
 # Export Sparrow metadata so the ambient strip is a real looping V-Slice prop.
