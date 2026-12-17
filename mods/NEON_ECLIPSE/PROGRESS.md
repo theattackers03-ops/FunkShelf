@@ -12,6 +12,8 @@ Structured V-Slice production scaffold with procedural stage/VFX source generato
 - [x] LUMA and VESPER character design/animation blueprints.
 - [x] Procedural Moonlit Rooftop background generator (sky, moon, clouds, city, rooftop).
 - [x] Procedural original VFX strip generator (rain, cyan motes, VESPER signal fragments, moon halo, signal glitch).
+- [x] Added an original pixel-art character-atlas generator for LUMA and VESPER, including Sparrow XML and Freeplay character icons.
+- [x] Updated CI packaging to generate and validate both character atlases, all PNG assets, and Sparrow frame bounds.
 - [x] Production plans for original music, chart, effects, accessibility and Android performance.
 - [x] Read-only inspection of the Box-stored 17 Bucks candidate archive and documented a comparable V-Slice folder architecture/presentation checklist.
 - [x] JSON scaffolds and ZIP packaging workflow.
@@ -23,7 +25,7 @@ The reference is organizational/technical inspiration only. No 17 Bucks code, as
 
 ## Remaining work
 ### Characters
-- [ ] Draw/export final original multi-frame Sparrow atlases and XML for LUMA and VESPER.
+- [ ] Review and polish the generated draft LUMA/VESPER multi-frame Sparrow atlases; replace any rough frames and verify pivots/offsets in FNF 0.8.8.
 - [ ] Idle, four sing directions, miss/recover, hey/cheer, intro, defeat and victory frames.
 - [ ] Expression changes, secondary motion, correct offsets and health icons.
 
