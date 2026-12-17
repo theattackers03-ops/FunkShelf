@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install image generation dependency
-        run: python -m pip install --disable-pip-version-check Pillow
+        run: python -m pip install --disable-pip-version-check Pillow numpy
 
       - name: Generate original stage layers
         run: python mods/NEON_ECLIPSE/tools/generate_stage_art.py
@@ -29,6 +29,16 @@ jobs:
 
       - name: Generate original LUMA and VESPER character atlases
         run: python mods/NEON_ECLIPSE/tools/generate_characters.py
+
+      - name: Generate original Moonlit Signal music, charts and level art
+        run: python mods/NEON_ECLIPSE/tools/generate_song.py
+
+      - name: Validate generated audio and chart files
+        run: |
+          test -s mods/NEON_ECLIPSE/songs/moonlit-signal/Inst.ogg
+          test -s mods/NEON_ECLIPSE/data/songs/moonlit-signal/moonlit-signal-chart.json
+          test -s mods/NEON_ECLIPSE/images/storymenu/titles/neon-eclipse.png
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 mods/NEON_ECLIPSE/songs/moonlit-signal/Inst.ogg
 
       - name: Validate mod JSON
         run: |
