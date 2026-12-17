@@ -1959,3 +1959,30 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-sticker-progress-track{height:7px;overflow:hidden;border-radius:99px;background:var(--line)}
 .ig-sticker-progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent,#168bff),var(--neon,#38e8ff));transition:width .28s ease}
 .ig-sticker-progress small{color:var(--muted);font-size:10px;line-height:1.5}
+
+
+/* Dedicated bottom-tab screens: each tab replaces the main view instead of
+   scrolling the previous section into view. */
+.app-shell.nav-page-discover .topbar,
+.app-shell.nav-page-community .topbar{display:none!important}
+.app-shell.nav-page-discover main,
+.app-shell.nav-page-community main{padding-top:0!important}
+.app-shell.nav-page-discover main>section:not(#discover),
+.app-shell.nav-page-community main>section:not(#community),
+.app-shell.nav-page-discover main>footer,
+.app-shell.nav-page-community main>footer{display:none!important}
+.app-shell.nav-page-discover main>#discover,
+.app-shell.nav-page-community main>#community{
+  display:flex!important;position:fixed!important;inset:0 0 calc(92px + env(safe-area-inset-bottom,0px)) 0!important;
+  width:100%!important;max-width:none!important;margin:0!important;padding:22px 16px 28px!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;border-radius:0!important;
+  align-content:flex-start;z-index:2;background:var(--bg,#080611);
+}
+.app-shell.nav-page-discover main>#discover{display:block!important}
+.app-shell.nav-page-community main>#community{align-items:center;justify-content:center}
+.app-shell.nav-page-discover .bottom-nav,
+.app-shell.nav-page-community .bottom-nav{z-index:60}
+.app-shell.nav-page-discover .searchbox{width:100%;max-width:none}
+.app-shell.nav-page-discover .section-heading{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+.app-shell.nav-page-discover .mod-grid{padding-bottom:22px}
+.modal-backdrop{z-index:1000}
