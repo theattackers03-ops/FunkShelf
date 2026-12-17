@@ -18,10 +18,11 @@ The credit line identifies the project developer. Any third-party references use
 - `tools/generate_stage_art.py` — generates five original PNG layers for the rooftop scene.
 - `tools/generate_vfx.py` — generates five original animated VFX strips.
 - `tools/generate_characters.py` — generates original pixel-art Sparrow atlases/XML for LUMA and VESPER, plus their Freeplay icons.
+- `tools/generate_song.py` — synthesizes the original instrumental, generates Easy/Normal/Hard charts on the same 110 BPM grid, and creates Story Mode title art.
 - `characters/`, `stages/`, `audio/`, `gameplay/` — production specifications and animation/audio/chart plans.
 
 ## Stage art
-The packaging workflow generates the sky, moon, clouds, city skyline, and rooftop layers into `images/stages/moonlit_rooftop/`, five original VFX strips into `images/effects/`, and the LUMA/VESPER character atlases and XML into `images/characters/`. It also generates character icons in `images/icons/`. These are original procedural pixel-art assets made for this project.
+The packaging workflow generates the sky, moon, clouds, city skyline, and rooftop layers into `images/stages/moonlit_rooftop/`, five original VFX strips into `images/effects/`, LUMA/VESPER character atlases and XML into `images/characters/`, character icons into `images/icons/`, and original Story Mode title art. It also synthesizes an original instrumental track and creates three draft charts from the same 110 BPM grid. These are original procedural assets made for this project.
 
 ## Character direction
 - **LUMA:** a boy with short silver-lavender hair, midnight streetwear, cyan moonlight accents, and a crescent microphone. Keep the name LUMA.
