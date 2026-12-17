@@ -1,7 +1,7 @@
 # NEON ECLIPSE — Original Character Roster
 
 **Creator credit:** broken_crown_1  
-**Target:** FNF 0.8.8 V-Slice  
+**Target:** FNF 0.8.9 V-Slice  
 **Status:** original character concepts approved as direction; sprite atlases and engine integration pending.
 
 Both characters are original male characters created for NEON ECLIPSE. They must not reuse Friday Night Funkin' characters, silhouettes, outfits, poses, or sprite assets. Microphones are rhythm-battle props only.
@@ -39,4 +39,4 @@ Both characters are original male characters created for NEON ECLIPSE. They must
 - [ ] Draw four singing poses per character.
 - [ ] Draw miss, victory and defeat poses.
 - [ ] Export transparent frames and create atlas metadata.
-- [ ] Validate animation names and pivots against FNF 0.8.8.
+- [ ] Validate animation names and pivots against FNF 0.8.9.
