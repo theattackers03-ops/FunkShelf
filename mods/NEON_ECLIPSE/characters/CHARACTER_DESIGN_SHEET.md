@@ -1,42 +1,39 @@
-# NEON ECLIPSE — Character Design Sheets
+# NEON ECLIPSE — Character Design Sheet
 
 **Artist/developer credit:** broken_crown_1  
 **Target:** FNF 0.8.8 V-Slice  
-**Status:** visual specification; sprite art not yet produced
+**Status:** visual specifications; production sprite art and engine integration pending.
 
-## Player — broken_crown_1
-- Silhouette: compact, energetic streetwear performer with a clear head/torso/leg separation.
-- Outfit: oversized near-black hoodie/jacket, dark trousers and high-top shoes.
-- Signature: headphones with a small broken-crown emblem; handheld microphone always readable in performance poses.
-- Lighting: cool cyan moon rim-light along the camera-facing edge; small violet bounce from the city.
-- Face: original expressive pixel-art face; avoid resembling an existing FNF character.
-- Personality in animation: confident but introspective; subtle idle bounce, focused singing poses, a brief surprised miss reaction, determined victory pose.
-- Required animation states: idle loop, singLEFT, singDOWN, singUP, singRIGHT, miss reactions, hurt, intro, victory and defeat.
+## LUMA — male moonlit challenger
+- Gender: boy / male. Keep the name LUMA; only the former female design is being changed.
+- Silhouette: masculine youthful build, short tousled silver-lavender hair, crescent hair clip, oversized midnight street jacket, layered trousers and high-top boots.
+- Outfit must not include a skirt or dress.
+- Palette: moon silver, midnight navy, icy cyan and restrained violet.
+- Signature prop: original crescent-grille microphone.
+- Personality: calm, observant and quietly determined.
+- Animation identity: subtle hair and jacket movement on idle; controlled directional singing poses; crescent sparkle on victory; dimmed moon glow on miss.
 
-## Rival — Red Rival
-- Silhouette: slightly taller, angular jacket and strong shoulder shape; clearly distinct from the player's rounded hoodie silhouette.
-- Outfit: charcoal/black layered jacket with muted crimson details, dark pants and boots.
-- Signature: original microphone with a small red signal-light detail.
-- Lighting: muted crimson-violet rim-light; preserve facial readability against the moonlit skyline.
-- Face: original design, not based on an existing FNF character.
-- Personality in animation: reserved and controlled; deliberate idle movement, sharper singing poses, restrained defeat and confident victory.
-- Required animation states: idle loop, singLEFT, singDOWN, singUP, singRIGHT, miss/hurt, intro, victory and defeat.
+## VESPER — male signal-breaker rival
+- Gender: boy / male.
+- Silhouette: spiky dark hair with magenta highlights, angular oversized coat with split tails, high collar, asymmetrical hood and original half-mask.
+- Palette: charcoal, deep plum, crimson and small hot-pink signal accents.
+- Signature prop: angular microphone with a pulsing red signal ring.
+- Personality: theatrical, guarded and competitive.
+- Animation identity: coat tails swing on idle; sharp directional poses; restrained glitch fragments on selected transitions; red signal flare on victory.
 
 ## Shared pixel-art constraints
-- Use a consistent pixel grid and outline thickness for both characters.
-- Keep the microphone, hands, shoes and headphone emblem inside each frame's safe bounds.
-- Keep feet aligned to a shared stage baseline.
-- Create transparent PNG source frames and preserve editable layers.
-- Decide final atlas dimensions only after testing one idle pose in the target engine.
-- Use original art only; do not trace or extract sprites from other mods.
+- Both characters are original designs and must be drawn from scratch.
+- Do not reuse or trace FNF characters, fan sprites, character models or other mod assets.
+- Use consistent pixel scale, outline thickness, canvas dimensions and foot baseline.
+- Keep microphone, hands, face and shoes readable at mobile gameplay scale.
+- Create transparent PNG source frames before packing atlases.
+- Required animation states: idle, singLEFT, singDOWN, singUP, singRIGHT, miss/hurt, intro, victory and defeat.
 
 ## Delivery checklist
-- [ ] Player front/idle concept approved.
-- [ ] Rival front/idle concept approved.
-- [ ] Directional pose thumbnails for both characters.
-- [ ] Transparent frame exports.
-- [ ] Animation manifest matching the exact 0.8.8 schema.
-- [ ] In-engine pivot and scale test.
-- [ ] Mobile landscape readability test.
+- [ ] LUMA masculine turnaround and pose thumbnails.
+- [ ] VESPER turnaround and pose thumbnails.
+- [ ] Transparent animation frames for both.
+- [ ] Atlas metadata matching the verified FNF 0.8.8 format.
+- [ ] In-engine pivot, scale and mobile readability tests.
 
-This sheet describes the designs; it does not claim that finished sprite atlases exist.
+This sheet describes the character designs; it does not claim finished sprite atlases exist.
