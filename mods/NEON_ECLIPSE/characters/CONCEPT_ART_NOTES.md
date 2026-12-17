@@ -15,7 +15,7 @@ The current visual concept uses spiky dark hair with crimson highlights, an angu
 - Keep both characters' feet aligned to a common stage baseline.
 - Preserve readable hands, faces and microphones.
 - Do not use these full-body concept poses as a finished sprite atlas.
-- Redraw each animation pose as original game-ready pixel art, then slice and test pivots in FNF 0.8.8.
+- Redraw each animation pose as original game-ready pixel art, then slice and test pivots in FNF 0.8.9.
 
 ## Required production poses
 For each character create: idle loop, singLEFT, singDOWN, singUP, singRIGHT, miss/hurt, intro, victory and defeat. Keep animation timing consistent with the final song and chart.
