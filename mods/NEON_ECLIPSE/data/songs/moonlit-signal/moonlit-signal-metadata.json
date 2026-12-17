@@ -1,0 +1,40 @@
+{
+  "version": "2.2.4",
+  "songName": "Moonlit Signal",
+  "artist": "NEON ECLIPSE",
+  "charter": "broken_crown_1",
+  "divisions": 96,
+  "looped": false,
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "bpm": 110,
+      "n": 4,
+      "d": 4
+    }
+  ],
+  "generatedBy": "NEON ECLIPSE original procedural composition and chart generator",
+  "playData": {
+    "songVariations": [],
+    "difficulties": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "characters": {
+      "player": "luma",
+      "girlfriend": "none",
+      "opponent": "vesper"
+    },
+    "stage": "moonlit_rooftop",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 2,
+      "normal": 4,
+      "hard": 6
+    },
+    "previewStart": 8000,
+    "previewEnd": 23000
+  }
+}
