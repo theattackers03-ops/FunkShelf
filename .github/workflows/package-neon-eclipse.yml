@@ -24,6 +24,9 @@ jobs:
       - name: Generate original stage layers
         run: python mods/NEON_ECLIPSE/tools/generate_stage_art.py
 
+      - name: Generate original VFX strips
+        run: python mods/NEON_ECLIPSE/tools/generate_vfx.py
+
       - name: Validate mod JSON
         run: |
           python - <<'PY'
@@ -37,6 +40,21 @@ jobs:
           for path in files:
               with path.open(encoding="utf-8") as handle:
                   json.load(handle)
+              print(f"OK: {path}")
+          PY
+
+      - name: Validate generated visual assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          root = Path("mods/NEON_ECLIPSE/images")
+          files = sorted(root.rglob("*.png"))
+          if len(files) < 10:
+              raise SystemExit(f"Expected stage and VFX assets, found {len(files)} PNG files.")
+          for path in files:
+              with Image.open(path) as image:
+                  image.verify()
               print(f"OK: {path}")
           PY
 
