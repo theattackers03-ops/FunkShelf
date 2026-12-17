@@ -35,12 +35,29 @@ def draw_character(kind, anim, frame):
     d.rectangle((cx+4, 140, cx+19, 143), fill=(50, 205, 235, 255) if not vesper else (225, 48, 112, 255))
     # Torso, coat and accent piping.
     top = 65 + bob + crouch + lift
+    if vesper:
+        # Split coat tails and angular shoulders give VESPER a distinct rival silhouette.
+        d.polygon([(cx-18, top+18), (cx-8, top+28), (cx-25, 133), (cx-34, 125)],
+                  fill=(28, 18, 39, 255), outline=(10, 10, 24, 255))
+        d.polygon([(cx+14, top+18), (cx+20, top+25), (cx+35, 128), (cx+24, 135)],
+                  fill=(31, 17, 39, 255), outline=(10, 10, 24, 255))
     d.polygon([(cx-19, top), (cx+18, top), (cx+25, 116), (cx-23, 116)],
               fill=(13, 24, 48, 255) if not vesper else (20, 17, 34, 255))
     d.polygon([(cx-19, top+4), (cx-4, top+12), (cx-10, 113), (cx-25, 116)],
               fill=(26, 48, 78, 255) if not vesper else (42, 24, 53, 255))
     d.line((cx+12, top+5, cx+18, 112), fill=(65, 218, 245, 255) if not vesper else (235, 55, 128, 255), width=3)
     d.rectangle((cx-5, top+10, cx+5, 104), fill=(20, 34, 58, 255))
+    if vesper:
+        d.polygon([(cx-16, top+3), (cx-4, top+17), (cx+2, top+4)], fill=(45, 28, 55, 255))
+        d.polygon([(cx+4, top+4), (cx+15, top+2), (cx+20, top+18)], fill=(47, 25, 55, 255))
+        d.line((cx-9, top+31, cx+11, top+31), fill=(225, 48, 112, 255), width=2)
+        d.rectangle((cx+7, top+52, cx+16, top+66), fill=(49, 24, 55, 255))
+        d.rectangle((cx+9, top+54, cx+14, top+58), fill=(245, 70, 138, 255))
+    else:
+        d.line((cx, top+13, cx, 109), fill=(86, 190, 220, 255), width=2)
+        d.rectangle((cx-16, top+47, cx-7, top+60), fill=(19, 39, 67, 255), outline=(60, 183, 215, 255))
+        d.rectangle((cx+8, top+44, cx+17, top+57), fill=(19, 39, 67, 255), outline=(60, 183, 215, 255))
+        d.arc((cx-8, top+4, cx+9, top+22), 180, 355, fill=(175, 187, 216, 255), width=2)
     # Head and neck.
     head_y = 31 + bob + crouch + lift
     d.rectangle((cx-14, head_y+27, cx+13, head_y+34), fill=(205, 164, 151, 255))
@@ -53,17 +70,26 @@ def draw_character(kind, anim, frame):
                (cx+12, head_y+8), (cx+4, head_y+2), (cx-5, head_y+10)],
               fill=hair, outline=(10, 13, 27, 255))
     if vesper:
+        # Jagged dark hair points add a sharper rival silhouette.
+        d.polygon([(cx-19, head_y+8), (cx-27, head_y-2), (cx-13, head_y+1),
+                   (cx-6, head_y-12), (cx+1, head_y-3), (cx+13, head_y-10),
+                   (cx+21, head_y+4), (cx+17, head_y+13)],
+                  fill=(25, 22, 39, 255), outline=(9, 10, 24, 255))
         d.polygon([(cx-20, head_y+17), (cx-8, head_y+12), (cx+18, head_y+15),
                    (cx+19, head_y+28), (cx-18, head_y+28)],
                   fill=(29, 22, 43, 255))
         d.rectangle((cx-12, head_y+18, cx+12, head_y+22), fill=(190, 45, 105, 255))
         d.rectangle((cx-8, head_y+19, cx-2, head_y+20), fill=(255, 85, 145, 255))
+        d.rectangle((cx+3, head_y+19, cx+9, head_y+20), fill=(255, 85, 145, 255))
+        d.line((cx-15, head_y+27, cx+15, head_y+27), fill=(105, 34, 74, 255), width=2)
     else:
         d.polygon([(cx-17, head_y+3), (cx-7, head_y-5), (cx+2, head_y-3),
                    (cx+14, head_y+2), (cx+8, head_y+8), (cx-4, head_y+5)],
                   fill=(187, 181, 211, 255))
         d.arc((cx+6, head_y-7, cx+21, head_y+8), 190, 520, fill=(74, 221, 247, 255), width=3)
         d.rectangle((cx+8, head_y-7, cx+13, head_y-2), fill=(80, 225, 248, 255))
+        d.line((cx-15, head_y+4, cx-5, head_y-1), fill=(215, 211, 235, 255), width=2)
+        d.line((cx-12, head_y+9, cx-3, head_y+4), fill=(215, 211, 235, 255), width=2)
     # Eyes, expression and face details.
     eye = (30, 48, 75, 255)
     d.rectangle((cx-10, head_y+17, cx-5, head_y+19), fill=eye)
