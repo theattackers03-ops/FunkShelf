@@ -1,6 +1,6 @@
 # Moonlit Rooftop — Asset Export Checklist
 
-**Target:** FNF 0.8.8 V-Slice  
+**Target:** FNF 0.8.9 V-Slice  
 **Status:** pipeline checklist; engine-ready stage assets pending.
 
 ## Separate source layers
@@ -23,7 +23,7 @@
 - Optimize image dimensions and particle counts for Android performance.
 
 ## In-engine integration gate
-- Confirm the exact stage JSON/script schema for FNF 0.8.8.
+- Confirm the exact stage JSON/script schema for FNF 0.8.9.
 - Verify every referenced asset path and filename case.
 - Set parallax factors only after testing camera movement.
 - Test stage composition at wide and narrow landscape aspect ratios.
