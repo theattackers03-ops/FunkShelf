@@ -1917,3 +1917,15 @@ button,a{-webkit-tap-highlight-color:transparent}
 .fs-startup-card small{display:block;color:#8293a8;font-size:11px;line-height:1.6}
 @keyframes fs-startup-progress{0%{transform:translateX(-115%)}100%{transform:translateX(285%)}}
 @media(prefers-reduced-motion:reduce){.fs-startup-track span{animation:none;width:100%;opacity:.7}}
+
+
+/* Direct chat readability: stable high-contrast bubbles independent of app accent theme. */
+.ig-chat .ig-message-bubble{background:#171e2a!important;color:#f4f7fb!important;border:1px solid #354154!important}
+.ig-chat .ig-message-row.outgoing .ig-message-bubble{background:linear-gradient(145deg,#123e68,#15558a)!important;color:#fff!important;border-color:#2879b5!important}
+.ig-chat .ig-message-row.incoming .ig-message-bubble{background:#171e2a!important;color:#f4f7fb!important}
+.ig-chat .ig-message-bubble p,.ig-chat .ig-message-bubble span,.ig-chat .ig-message-bubble b{color:inherit}
+.ig-chat .ig-message-time{color:#c3d0df!important;opacity:.82!important}
+.ig-chat .ig-reply-quote{background:#0d1520!important;color:#e8f2fc!important;border-left:3px solid #38bdf8!important}
+.ig-chat .ig-reply-quote span{color:#d2deeb!important}
+.ig-chat .ig-message-bubble .chat-image-preview-trigger{max-width:100%}
+.ig-chat .ig-message-bubble .chat-attachment-image{max-width:min(100%,280px);max-height:360px;object-fit:contain}
