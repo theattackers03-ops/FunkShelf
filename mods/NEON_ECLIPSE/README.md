@@ -1,15 +1,18 @@
-# NEON ECLIPSE
+# NEON ECLIPSE: Moonlit Signal
 
 An original Friday Night Funkin' V-Slice mod project.
 
 ## Credits
 - **Developer / project creator:** broken_crown_1
-- **Mod title:** NEON ECLIPSE
+- **Mod title:** NEON ECLIPSE: Moonlit Signal
 - **Target game:** Friday Night Funkin' 0.8.8 (V-Slice)
 - **Original characters:** LUMA and VESPER
 - **Original song concept:** Moonlit Signal
 
 The credit line identifies the project developer. Any third-party references used for learning mod construction are not represented as original work.
+
+## Rights and redistribution
+See RIGHTS_AND_ANTI_REUPLOAD.md and NOTICE.txt. Do not re-upload, mirror, repackage, or redistribute original project materials without prior written permission from the relevant rights holder(s). Each CI ZIP includes PROVENANCE.json with SHA-256 hashes for integrity/provenance checks. Hashes identify exact file contents; they do not make a ZIP impossible to copy or independently prove copyright ownership.
 
 ## Current contents
 - `_polymod_meta.json` — mod metadata and developer credit.
@@ -34,7 +37,7 @@ Both designs must remain original and must not trace or reuse existing FNF chara
 **Moonlit Signal** is an original dreamy nocturnal electronic rhythm battle. It may use a broad atmospheric mood reference, but must not sample, interpolate, or recreate an existing song titled “Moonlight”.
 
 ## Development status
-This repository currently contains a structured mod scaffold and a generator for the stage PNG layers. It is **not yet confirmed playable**. The final character Sparrow PNG/XML atlases, song audio, final chart/level metadata, and in-game validation are still required before calling it a finished playable release.
+This repository contains generated development assets and a draft instrumental/chart package. It is **not yet confirmed playable**. In-game FNF 0.8.8 validation, playtesting, animation polish, and remaining selector integration work are still required before calling it a finished playable release.
 
 ## Build and package
 GitHub Actions validates JSON, generates the five stage layers, and packages the mod folder into a ZIP artifact. The artifact is a development build until all missing assets are added and the mod passes a full playthrough in the exact FNF 0.8.8 build.
