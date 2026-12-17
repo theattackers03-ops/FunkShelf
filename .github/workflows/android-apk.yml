@@ -116,6 +116,9 @@ jobs:
       - name: Configure monochrome FS notification status icon
         run: python3 scripts/setup-notification-icon.py
 
+      - name: Add original FunkShelf notification chime and channel
+        run: python3 scripts/setup-notification-sound.py
+
       - name: Add native Wi-Fi settings action
         run: python3 scripts/setup-wifi-settings.py
 
