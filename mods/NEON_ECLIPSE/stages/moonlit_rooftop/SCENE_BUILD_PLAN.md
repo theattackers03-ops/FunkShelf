@@ -1,6 +1,6 @@
 # Moonlit Rooftop — Scene Assembly and Effects Plan
 
-**Target:** FNF 0.8.8 V-Slice  
+**Target:** FNF 0.8.9 V-Slice  
 **Status:** art/implementation plan; final scene exports and in-game verification pending.
 
 ## Layer stack (back to front)
@@ -47,7 +47,7 @@
 ## Export and validation
 - Export every layer as a separate PNG at matching canvas dimensions and origin.
 - Keep editable source layers.
-- Verify the exact 0.8.8 stage loading mechanism and asset path conventions before writing engine metadata.
+- Verify the exact 0.8.9 stage loading mechanism and asset path conventions before writing engine metadata.
 - Test narrow and wide landscape aspect ratios.
 - Profile particle count and texture memory on Android.
 - Confirm effects do not cause frame drops or interfere with note readability.
