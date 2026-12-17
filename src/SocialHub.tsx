@@ -32,6 +32,8 @@ async function createAutoCutoutSticker(file:File,onProgress:(percent:number)=>vo
  const ctx=canvas.getContext("2d");if(!ctx){bitmap.close();throw new Error("Canvas unavailable");}
  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
  onProgress(68);
+ // Yield one frame so the real progress indicator paints before CPU-heavy segmentation.
+ await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
  const result=segmenter.segment(canvas);
  onProgress(82);
  const masks=result?.confidenceMasks??[];if(masks.length<2)throw new Error("No foreground mask returned");
