@@ -103,6 +103,57 @@ subprocess.run([
 ], check=True)
 wav_path.unlink()
 
+# Create an original wordless synthetic-vocal stem (LUMA / VESPER call-and-response).
+# This is synthesized formant singing, not a recording or an imitation of a real singer.
+voice_wav = SONG_DIR / "Voices-master.wav"
+total_samples = int(DURATION * SR)
+vocal = np.zeros((total_samples, 2), dtype=np.float32)
+def add_vocal_note(start_s, frequency, vowel, pan, duration=0.46, vibrato=4.8):
+    start = int(start_s * SR)
+    count = min(int(duration * SR), total_samples - start)
+    if count <= 0:
+        return
+    tt = np.arange(count, dtype=np.float64) / SR
+    env = np.minimum(tt / 0.055, 1.0) * np.minimum((duration - tt) / 0.11, 1.0)
+    env = np.clip(env, 0.0, 1.0) ** 0.8
+    phase = 2 * np.pi * (frequency * tt + 0.7 * np.sin(2*np.pi*vibrato*tt) / (2*np.pi*vibrato))
+    formants = ([(800, 125), (1150, 160), (2900, 260)] if vowel == "ah"
+                else [(500, 100), (900, 140), (2600, 240)])
+    tone = np.zeros(count, dtype=np.float64)
+    for harmonic in range(1, 24):
+        hz = frequency * harmonic
+        weight = sum(np.exp(-0.5*((hz-center)/width)**2) for center,width in formants)
+        tone += np.sin(phase * harmonic) * weight / (harmonic ** 0.72)
+    peak = np.max(np.abs(tone))
+    if peak > 1e-9:
+        tone = tone / peak
+    tone *= env * 0.22
+    vocal[start:start+count, 0] += tone * (1.0-pan) * 0.78
+    vocal[start:start+count, 1] += tone * (1.0+pan) * 0.78
+
+for bar in range(8, 56):
+    chord = CHORDS[(bar // 4) % 4]
+    for beat_in_bar in (0, 2):
+        at = (bar * 4 + beat_in_bar) * BEAT + 0.035
+        degree = MELODY[(bar * 2 + beat_in_bar) % len(MELODY)]
+        base = chord[degree % 4] * (2.0 if bar % 8 < 4 else 1.0)
+        if (bar // 4) % 2 == 0:
+            add_vocal_note(at, base, "ah" if bar % 4 == 0 else "oh", -0.28, 0.43)
+        else:
+            add_vocal_note(at, base * 0.75, "oh" if bar % 4 == 1 else "ah", 0.28, 0.40)
+vocal = np.clip(vocal, -0.88, 0.88)
+with wave.open(str(voice_wav), "wb") as wav:
+    wav.setnchannels(2)
+    wav.setsampwidth(2)
+    wav.setframerate(SR)
+    wav.writeframes((vocal * 32767).astype("<i2").tobytes())
+subprocess.run([
+    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+    "-i", str(voice_wav), "-c:a", "libvorbis", "-q:a", "4",
+    str(SONG_DIR / "Voices.ogg")
+], check=True)
+voice_wav.unlink()
+
 # Create a deterministic chart whose note times are calculated from the same
 # 110 BPM grid used by the composition. No invented audio offsets.
 def chart_for(difficulty):
