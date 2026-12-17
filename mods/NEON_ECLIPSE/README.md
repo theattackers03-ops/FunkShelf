@@ -18,7 +18,7 @@ The credit line identifies the project developer. Any third-party references use
 - `tools/generate_stage_art.py` — generates five original PNG layers for the rooftop scene.
 - `tools/generate_vfx.py` — generates five original animated VFX strips.
 - `tools/generate_characters.py` — generates original pixel-art Sparrow atlases/XML for LUMA and VESPER, plus their Freeplay icons.
-- `tools/generate_song.py` — synthesizes the original instrumental, generates Easy/Normal/Hard charts on the same 110 BPM grid, and creates Story Mode title art.
+- `tools/generate_song.py` — synthesizes the original instrumental, generates Easy/Normal/Hard charts on the same 110 BPM grid, and creates Story Mode and Freeplay album art.
 - `characters/`, `stages/`, `audio/`, `gameplay/` — production specifications and animation/audio/chart plans.
 
 ## Stage art
