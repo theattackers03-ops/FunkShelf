@@ -48,9 +48,9 @@ Each character needs:
 - Cap particles, use efficient layered textures and profile memory/performance on Android landscape.
 
 ## Gameplay and chart design
-- Four-lane chart calibrated against the final audio, never placeholder BPM/timestamps.
+- Four-lane-per-side chart (eight lanes total) calibrated against the final audio, never placeholder BPM/timestamps.
 - Easy, Normal and Hard difficulties only if each is properly authored and tested.
-- Call-and-response phrases between LUMA and VESPER.
+- VESPER opens alone with a four-bar vocal call; LUMA repeats the same melodic phrase as an echo; they alternate call-and-response phrases, then sing together in harmony through the final climax.
 - Gradual density curve, rests, readable holds and a challenging but fair climax.
 - Distinct feedback for perfect/good/miss, combo milestones and section changes.
 - Validate audio offsets, note timing, sustain handling, end events and touch input.
@@ -72,7 +72,7 @@ The working track is **Moonlit Signal**. Compose an original melody, harmony, ba
 1. Finish and export original character Sparrow atlases and stage/UI assets.
 2. Compose, record and export the original track and sound effects.
 3. Implement V-Slice song metadata, chart, stage, scripts and supported presentation hooks.
-4. Verify every path and metadata field against the exact FNF 0.8.8 build.
+4. Verify every path and metadata field against the exact FNF V-Slice 0.8.9 build.
 5. Play every chart from start to finish and fix all animation/audio/gameplay issues.
 6. Test Android landscape controls, safe areas, memory and performance on multiple screen ratios.
 7. Publish only after rights review and successful testing.
