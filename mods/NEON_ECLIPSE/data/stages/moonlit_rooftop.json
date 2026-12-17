@@ -153,6 +153,39 @@
           ]
         }
       ]
+    },
+    {
+      "name": "rain-loop",
+      "assetPath": "effects/rain_loop_strip",
+      "position": [
+        -80,
+        -40
+      ],
+      "zIndex": 12,
+      "scale": [
+        1.2,
+        1.2
+      ],
+      "scroll": [
+        0.42,
+        0.42
+      ],
+      "alpha": 0.34,
+      "animType": "sparrow",
+      "startingAnimation": "idle",
+      "danceEvery": 0,
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "rain",
+          "frameRate": 12,
+          "looped": true,
+          "offsets": [
+            0,
+            0
+          ]
+        }
+      ]
     }
   ],
   "characters": {
