@@ -1,7 +1,7 @@
 # NEON ECLIPSE — Production Progress
 
 **Developer credit:** broken_crown_1  
-**Target:** Friday Night Funkin' v0.9 Feature Preview #4 (mobile playtest); stable compatibility target remains v0.8.8 pending separate validation.  
+**Target:** Friday Night Funkin' v0.8.9 (mobile playtest); stable compatibility target remains v0.8.9 pending separate validation.  
 **Delivery format:** ZIP mod folder for installation inside the game's mods directory (not an APK).
 
 ## Current status
@@ -32,7 +32,7 @@ The reference is organizational/technical inspiration only. No 17 Bucks code, as
 - [x] Strengthened CI validation to verify every character animation prefix has matching Sparrow atlas frames, both character icons exist, and every Moonlit Rooftop stage prop resolves to a generated PNG.
 
 ## FunkShelf Box storage integration
-- [x] Created the dedicated Box destination folder under `FunkShelf Mods/03 - Updated for FNF 0.8.8/NEON ECLIPSE - Moonlit Signal`.
+- [x] Created the dedicated Box destination folder under `FunkShelf Mods/03 - Updated for FNF 0.8.9/NEON ECLIPSE - Moonlit Signal`.
 - [x] Added Box file/folder/provider references to the Supabase mod record schema; Supabase remains metadata/auth only for new packages.
 - [x] Deployed the authenticated `box-storage` Edge Function with Box connection check, chunked upload-session operations, and short-lived download URL creation.
 - [x] Updated FunkShelf admin package uploads to target Box and FunkShelf downloads to resolve Box file IDs; retained Supabase Storage as a compatibility fallback for older packages.
@@ -41,21 +41,21 @@ The reference is organizational/technical inspiration only. No 17 Bucks code, as
 
 ## Remaining work
 ### Characters
-- [ ] Review and polish the generated draft LUMA/VESPER multi-frame Sparrow atlases; replace any rough frames and verify pivots/offsets in FNF 0.8.8.
+- [ ] Review and polish the generated draft LUMA/VESPER multi-frame Sparrow atlases; replace any rough frames and verify pivots/offsets in FNF 0.8.9.
 - [ ] Idle, four sing directions, miss/recover, hey/cheer, intro, defeat and victory frames.
 - [ ] Expression changes, secondary motion, correct offsets and health icons.
 
 ### Stage and VFX
 - [x] Generate five static Moonlit Rooftop background layers.
 - [x] Generate five original eight-frame transparent VFX strips.
-- [ ] Integrate animated firefly strip, stage movement, shader accents and camera events using verified FNF 0.8.8 APIs.
+- [ ] Integrate animated firefly strip, stage movement, shader accents and camera events using verified FNF 0.8.9 APIs.
 - [ ] Add reduced-effects mode and validate note/HUD readability and mobile performance.
 
 ### Song and gameplay
 - [ ] Listen to and refine the generated Moonlit Signal instrumental; add original LUMA/VESPER vocal stems if desired.
 - [x] Establish a 110 BPM beat grid and generate draft chart timestamps from it.
 - [x] Add initial V-Slice song metadata and a visible NEON ECLIPSE Story Mode level.
-- [ ] Verify metadata/chart schema and audio playback in the exact FNF 0.8.8 build; refine charts by playtesting.
+- [ ] Verify metadata/chart schema and audio playback in the exact FNF 0.8.9 build; refine charts by playtesting.
 - [x] Add original Freeplay album assets and album metadata.
 - [ ] Implement chart-synced story/effect moments and original gameplay feedback audio.
 - [ ] Test every difficulty from start to finish (the current chart output is a generated draft, not yet playtested).
@@ -63,13 +63,13 @@ The reference is organizational/technical inspiration only. No 17 Bucks code, as
 ### Presentation
 - [ ] Original Freeplay album cover/title and character icons.
 - [ ] Optional original skippable intro/cutscene and custom results/pause presentation.
-- [ ] Implement and test the game-side mod selector highlight preview and selection sound in exact FNF 0.8.8. Requirements and release gate are documented in `MOD_SELECTOR_INTEGRATION.md`; the native selector hook is not yet verified.
+- [ ] Implement and test the game-side mod selector highlight preview and selection sound in exact FNF 0.8.9. Requirements and release gate are documented in `MOD_SELECTOR_INTEGRATION.md`; the native selector hook is not yet verified.
 
 ### Release
-- [ ] Validate all paths, metadata, atlases, scripts, shaders and media in FNF v0.9 Feature Preview #4; separately confirm stable v0.8.8 compatibility.
+- [ ] Validate all paths, metadata, atlases, scripts, shaders and media in FNF v0.8.9; separately confirm stable v0.8.9 compatibility.
 - [ ] Test Android landscape touch, performance, memory and reduced-flash behavior.
 - [ ] Rights review.
 - [ ] Only then package final ZIP and place it in Box's agreed mod-library workflow.
 
 ## Release rule
-A generated art asset or successful ZIP packaging run is not a playable release. Do not announce completion until the mod loads in FNF 0.8.8 and every chart has been playtested successfully.
+A generated art asset or successful ZIP packaging run is not a playable release. Do not announce completion until the mod loads in FNF 0.8.9 and every chart has been playtested successfully.
