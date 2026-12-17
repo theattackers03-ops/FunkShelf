@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowDownToLine, Search, Home, Sun, Moon, X, Gamepad2, Sparkles, Upload, UserRound, Star, Bug, ChevronRight, LogOut, RefreshCw, Instagram, Coins, Store, Heart, Music2, Mail, Settings, MessageCircle, Users2, ShieldCheck, Share2 } from "lucide-react";
-import { supabase } from "./lib/supabase";
+import { supabase, supabaseUrl, supabasePublishableKey } from "./lib/supabase";
 import SocialHub from "./SocialHub";
 import AuthSecurity from "./AuthSecurity";
 import { Capacitor, CapacitorHttp, registerPlugin } from "@capacitor/core";
@@ -335,14 +335,14 @@ export default function App(){
   if(error||!created){setNotice(error?.message??tx("تعذر إنشاء سجل المود.","Could not create the mod record."));return;}
   try{
    const {data:sessionData}=await supabase.auth.getSession();const accessToken=sessionData.session?.access_token;if(!accessToken)throw new Error("Authentication session expired.");
-   const edgeUrl=supabase.supabaseUrl+"/functions/v1/box-storage";const edgeHeaders={"Authorization":"Bearer "+accessToken,"apikey":supabase.supabaseKey,"Content-Type":"application/json"};
+   const edgeUrl=supabaseUrl+"/functions/v1/box-storage";const edgeHeaders={"Authorization":"Bearer "+accessToken,"apikey":supabasePublishableKey,"Content-Type":"application/json"};
    const startResponse=await fetch(edgeUrl,{method:"POST",headers:edgeHeaders,body:JSON.stringify({action:"upload_session",file_name:file.name,file_size:file.size,folder_id:row.title.toLowerCase().includes("neon eclipse")?"448337828654":undefined})});
    const startData=await startResponse.json();if(!startResponse.ok||!startData.session_id)throw new Error(startData.error||"Could not start Box upload.");
    const partSize=Number(startData.part_size);if(!Number.isSafeInteger(partSize)||partSize<=0||partSize>9*1024*1024)throw new Error("Box returned an unsupported upload part size.");
    const parts:any[]=[];
    for(let offset=0;offset<file.size;offset+=partSize){
     const chunk=file.slice(offset,Math.min(file.size,offset+partSize));const bytes=await chunk.arrayBuffer();const digestBytes=new Uint8Array(await crypto.subtle.digest("SHA-1",bytes));const digest=btoa(String.fromCharCode(...digestBytes));
-    const partResponse=await fetch(edgeUrl,{method:"POST",headers:{"Authorization":"Bearer "+accessToken,"apikey":supabase.supabaseKey,"Content-Type":"application/octet-stream","x-box-action":"upload_part","x-box-session":startData.session_id,"x-box-offset":String(offset),"x-box-total":String(file.size),"x-box-digest":digest},body:bytes});
+    const partResponse=await fetch(edgeUrl,{method:"POST",headers:{"Authorization":"Bearer "+accessToken,"apikey":supabasePublishableKey,"Content-Type":"application/octet-stream","x-box-action":"upload_part","x-box-session":startData.session_id,"x-box-offset":String(offset),"x-box-total":String(file.size),"x-box-digest":digest},body:bytes});
     const partData=await partResponse.json();if(!partResponse.ok||!partData.part_id)throw new Error(partData.error||"A Box upload part failed.");parts.push(partData);
    }
    const wholeDigestBytes=new Uint8Array(await crypto.subtle.digest("SHA-1",await file.arrayBuffer()));const wholeDigest=btoa(String.fromCharCode(...wholeDigestBytes));
