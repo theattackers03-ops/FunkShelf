@@ -205,6 +205,9 @@ jobs:
       - name: Generate square launcher icon choices and native switcher
         run: python3 scripts/setup-launcher-icons.py
 
+      - name: Register all native Capacitor plugins after native project generators
+        run: python3 scripts/register-native-plugins.py
+
       - name: Rebuild web assets with the supplied icon artwork
         env:
           VITE_SUPABASE_URL: https://ydwrsqhmervtmyiykesf.supabase.co
