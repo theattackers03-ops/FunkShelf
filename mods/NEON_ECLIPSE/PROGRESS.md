@@ -13,7 +13,8 @@ Structured V-Slice production scaffold with procedural stage/VFX source generato
 - [x] Procedural Moonlit Rooftop background generator (sky, moon, clouds, city, rooftop).
 - [x] Procedural original VFX strip generator (rain, cyan motes, VESPER signal fragments, moon halo, signal glitch).
 - [x] Added an original pixel-art character-atlas generator for LUMA and VESPER, including Sparrow XML and Freeplay character icons.
-- [x] Updated CI packaging to generate and validate both character atlases, all PNG assets, and Sparrow frame bounds.
+- [x] Added an original procedural 110 BPM instrumental generator, three draft difficulty charts, V-Slice song metadata, Story Mode level and title art.
+- [x] Updated CI packaging to generate and validate character atlases, all PNG assets, Sparrow frame bounds, generated audio and chart files.
 - [x] Production plans for original music, chart, effects, accessibility and Android performance.
 - [x] Read-only inspection of the Box-stored 17 Bucks candidate archive and documented a comparable V-Slice folder architecture/presentation checklist.
 - [x] JSON scaffolds and ZIP packaging workflow.
@@ -36,11 +37,13 @@ The reference is organizational/technical inspiration only. No 17 Bucks code, as
 - [ ] Add reduced-effects mode and validate note/HUD readability and mobile performance.
 
 ### Song and gameplay
-- [ ] Compose/record the original Moonlit Signal instrumental and fictional LUMA/VESPER vocal stems.
-- [ ] Measure final BPM, beat grid, song duration and audio offsets.
-- [ ] Create schema-valid level/song metadata, Freeplay album assets and final chart(s).
+- [ ] Listen to and refine the generated Moonlit Signal instrumental; add original LUMA/VESPER vocal stems if desired.
+- [x] Establish a 110 BPM beat grid and generate draft chart timestamps from it.
+- [x] Add initial V-Slice song metadata and a visible NEON ECLIPSE Story Mode level.
+- [ ] Verify metadata/chart schema and audio playback in the exact FNF 0.8.8 build; refine charts by playtesting.
+- [ ] Add original Freeplay album assets and album metadata.
 - [ ] Implement chart-synced story/effect moments and original gameplay feedback audio.
-- [ ] Test every difficulty from start to finish.
+- [ ] Test every difficulty from start to finish (the current chart output is a generated draft, not yet playtested).
 
 ### Presentation
 - [ ] Original Freeplay album cover/title and character icons.
