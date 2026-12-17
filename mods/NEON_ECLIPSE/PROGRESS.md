@@ -8,6 +8,8 @@
 Structured V-Slice production scaffold with procedural stage/VFX source generators and a reference-driven build architecture. Not yet a playable or complete release.
 
 ## Completed
+- [x] Added creator attribution, an explicit no-redistribution-without-written-permission notice, and a per-file SHA-256 provenance manifest to each CI package.
+- [x] Updated the public-facing project title to **NEON ECLIPSE: Moonlit Signal** to distinguish this project from other uses of the shorter phrase.
 - [x] Core production specification and original nocturnal visual direction.
 - [x] LUMA and VESPER character design/animation blueprints.
 - [x] Procedural Moonlit Rooftop background generator (sky, moon, clouds, city, rooftop).
