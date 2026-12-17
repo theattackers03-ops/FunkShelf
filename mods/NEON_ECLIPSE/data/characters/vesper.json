@@ -16,6 +16,8 @@
     {"name": "singDOWN", "prefix": "VESPER Down", "frameRate": 24, "looped": false, "offsets": [0, 0]},
     {"name": "singUP", "prefix": "VESPER Up", "frameRate": 24, "looped": false, "offsets": [0, 0]},
     {"name": "singRIGHT", "prefix": "VESPER Right", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "hey", "prefix": "VESPER Hey", "frameRate": 24, "looped": false, "offsets": [0, 0]},
+    {"name": "cheer", "prefix": "VESPER Cheer", "frameRate": 24, "looped": false, "offsets": [0, 0]},
     {"name": "victory", "prefix": "VESPER Victory", "frameRate": 24, "looped": false, "offsets": [0, 0]},
     {"name": "defeat", "prefix": "VESPER Defeat", "frameRate": 24, "looped": false, "offsets": [0, 0]}
   ]
