@@ -190,7 +190,10 @@ def chart_for(difficulty):
     return notes
 
 def chart_events():
-    events = []
+    events = [
+        {"t": 0, "e": "PlayAnimation", "v": {"anim": "intro", "force": True, "target": "boyfriend"}},
+        {"t": 0, "e": "PlayAnimation", "v": {"anim": "intro", "force": True, "target": "dad"}}
+    ]
     for bar in range(8, 56, 4):
         at = round(bar * 4 * 60000.0 / BPM, 3)
         opponent_phrase = (bar // 4) % 2 == 1
@@ -209,7 +212,9 @@ def chart_events():
     outro = round(56 * 4 * 60000.0 / BPM, 3)
     events.extend([
         {"t": outro, "e": "FocusCamera", "v": {"char": 0}},
-        {"t": outro, "e": "ZoomCamera", "v": {"duration": 4, "ease": "quadInOut", "zoom": 0.85}}
+        {"t": outro, "e": "ZoomCamera", "v": {"duration": 4, "ease": "quadInOut", "zoom": 0.85}},
+        {"t": outro, "e": "PlayAnimation", "v": {"anim": "victory", "force": True, "target": "boyfriend"}},
+        {"t": outro, "e": "PlayAnimation", "v": {"anim": "defeat", "force": True, "target": "dad"}}
     ])
     return sorted(events, key=lambda event: event["t"])
 
