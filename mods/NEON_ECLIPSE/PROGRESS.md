@@ -5,41 +5,66 @@
 **Delivery format:** ZIP mod folder for installation inside the game's mods directory (not an APK).
 
 ## Current status
-Structured V-Slice mod scaffold created. Automated ZIP packaging is configured, but the current archive is a development scaffold, not a playable release.
+The project is a structured V-Slice production scaffold. It is not yet a playable or complete release. The next phase is full asset production, gameplay implementation, and in-game validation.
 
 ## Completed
-- [x] Core production specification and Moonlight-inspired original visual direction.
-- [x] Original character roster: LUMA (boy; name retained) and VESPER (boy villain).
-- [x] Character design sheets and animation blueprints for both characters.
+- [x] Core production specification and original nocturnal visual direction.
+- [x] Original character direction and animation blueprints for LUMA and VESPER.
 - [x] Moonlit Rooftop art direction, scene assembly plan and asset export checklist.
 - [x] Original music production brief for Moonlit Signal.
 - [x] Chart planning document.
-- [x] V-Slice mod metadata file.
-- [x] V-Slice character JSON definitions for LUMA and VESPER.
-- [x] V-Slice Moonlit Rooftop stage JSON scaffold.
-- [x] Project README documenting required assets and release gates.
-- [x] JSON syntax validation of the metadata, character definitions and stage scaffold.
-- [x] GitHub Actions workflow to validate JSON and package the mod folder as a ZIP artifact.
+- [x] V-Slice mod metadata and character/stage JSON scaffolds.
+- [x] README documenting required assets and release gates.
+- [x] JSON syntax validation and automated ZIP packaging workflow.
 
-## Locked design
-LUMA is a boy with short silver-lavender hair, midnight streetwear, cyan moonlight accents and a crescent microphone. VESPER remains the masked male villain with dark angular clothing and crimson signal details. The stage is a rain-wet rooftop under a large full moon above a neon city. The song “Moonlit Signal” must be fully original and must not copy or sample the reference song.
+## Locked creative direction
+- **LUMA:** male character; short silver-lavender hair, midnight streetwear, cyan moonlight accents and crescent microphone.
+- **VESPER:** male masked antagonist; dark angular outfit with crimson/plum signal accents.
+- **Stage:** rain-wet rooftop above a neon city, large moon, drifting clouds, reflective surfaces and layered depth.
+- **Music:** fully original electronic/night-time rhythm battle; no sampling or imitation of existing recordings or melodies.
+
+## Full-mod feature checklist
+### Characters and animation
+- [ ] Final original Sparrow atlases (PNG/XML) for LUMA and VESPER.
+- [ ] Idle dance with varied transitions; four directional sing poses per character.
+- [ ] Miss/hurt, recover, hey/cheer, transition, intro, defeat and victory animations.
+- [ ] Facial/expression variants and secondary motion (hair, clothing, accessories).
+- [ ] Character-specific hit reactions and synchronized animation timing.
+
+### Stage, effects and camera
+- [ ] Exported multi-layer Moonlit Rooftop background with parallax.
+- [ ] Animated clouds, rain, moon halo, skyline lights and rooftop reflections.
+- [ ] Beat-synced particles, signal glitches, neon pulses and restrained screen-space effects.
+- [ ] Camera follow, subtle beat zooms and carefully limited impact shake.
+- [ ] Special climax transition and end-of-song visual payoff.
+- [ ] Effects intensity setting, reduced-flash mode and clear note-lane visibility.
+- [ ] Performance budget and memory checks for Android landscape.
+
+### Music and gameplay
+- [ ] Original finished instrumental and distinct fictional vocal stems.
+- [ ] Final BPM, beat grid, song duration and audio metadata measured from the master.
+- [ ] Complete chart(s) authored against the final audio, with fair Easy/Normal/Hard difficulty.
+- [ ] Call-and-response sections, readable patterns, holds, rests and a tested climax.
+- [ ] Accurate note-hit, combo, miss and section-transition feedback.
+- [ ] Full playthrough and timing calibration.
+
+### Presentation and polish
+- [ ] Custom intro/title presentation and story dialogue/cutscenes where supported.
+- [ ] Custom pause, retry, results and song-end presentation that remains readable.
+- [ ] Original menu selection/click sound and per-mod music preview integration, if the target FNF 0.8.8 menu/mod-loading API permits it. This is a game-menu integration task, not a FunkShelf feature.
+- [ ] Credits, accessibility options and clear attribution for every external asset.
+- [ ] Android touch/layout checks across screen ratios.
 
 ## Still required before a playable release
-- [ ] Draw and export original LUMA and VESPER Sparrow PNG/XML atlases.
-- [ ] Export the five stage PNG layers referenced by the stage JSON.
-- [ ] Verify character atlas prefixes and offsets in the actual game.
-- [ ] Compose and export the original instrumental and vocal OGG stems.
-- [ ] Create song metadata, chart and level listing in the FNF 0.8.8 Chart Editor.
-- [ ] Verify the exact API/schema compatibility in FNF 0.8.8.
-- [ ] Load the mod in-game, fix errors and play the full song.
+- [ ] Produce all character, stage, UI, sound and music assets.
+- [ ] Implement final V-Slice song/level metadata, chart, scripts and supported presentation hooks.
+- [ ] Verify exact API/schema compatibility in FNF 0.8.8.
+- [ ] Load the mod in the target game, fix errors and play every chart to completion.
 - [ ] Test Android landscape controls/performance.
 - [ ] Package and publish only after rights review and successful testing.
 
 ## ZIP packaging
-Workflow: `.github/workflows/package-neon-eclipse.yml`  
-Trigger: push to the mod folder or manual workflow dispatch.  
-Artifact name: `NEON_ECLIPSE-0.1.0-VSlice-scaffold`  
-The workflow ZIP preserves the `mods/NEON_ECLIPSE/` folder structure. It is explicitly a scaffold archive until all assets and gameplay files are complete.
+Workflow: `.github/workflows/package-neon-eclipse.yml`. The generated archive is a development scaffold until all required assets and gameplay files exist and pass in-game testing.
 
 ## Release rule
-Do not announce completion or provide a release ZIP until every referenced image/audio/chart file exists and the mod loads and plays successfully in FNF 0.8.8.
+Do not announce completion or provide a release ZIP as a finished playable mod until every referenced asset exists, the mod loads and plays successfully in FNF 0.8.8, and mobile testing passes.
