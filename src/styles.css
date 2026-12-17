@@ -1934,3 +1934,19 @@ button,a{-webkit-tap-highlight-color:transparent}
 .fs-gallery-error{flex:1;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:var(--text)}
 .fs-gallery-error p{max-width:34ch;margin:0;color:var(--muted);font-size:13px;line-height:1.7}
 .fs-gallery-error button{min-height:42px;padding:0 20px;border:1px solid var(--neon,var(--accent,#38bdf8));border-radius:12px;background:color-mix(in srgb,var(--neon,var(--accent,#38bdf8)) 18%,var(--panel));color:var(--text);font:inherit;font-weight:800}
+
+
+/* Reaction menu is viewport-docked on phones so it can never be clipped by the message bubble. */
+.ig-message-menu{position:fixed!important;left:12px!important;right:12px!important;inset-inline:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 88px)!important;top:auto!important;width:auto!important;max-width:460px!important;max-height:min(58dvh,470px)!important;margin-inline:auto!important;overflow-y:auto!important;overscroll-behavior:contain!important;z-index:1002!important}
+.ig-message-menu-dismiss{z-index:1001!important}
+.ig-reaction-picker{justify-content:space-between!important;gap:clamp(2px,1vw,8px)!important}
+.ig-reaction-picker button{flex:1 1 0!important;min-width:0!important;width:auto!important;height:42px!important;font-size:clamp(20px,6vw,25px)!important}
+.ig-reaction-library-panel{padding:7px 5px 9px;border-top:1px solid var(--line)}
+.ig-reaction-library-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 6px 9px;color:var(--text)}
+.ig-reaction-library-head b{font-size:13px}
+.ig-reaction-library-head button{width:auto;min-height:32px;padding:5px 12px;border:1px solid var(--line);border-radius:18px;background:var(--surface,var(--panel2));color:var(--accent,var(--lime));font-size:12px;font-weight:800}
+.ig-reaction-edit-help{margin:0 6px 8px;color:var(--muted);font-size:11px}
+.ig-reaction-edit-slots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding:5px 3px 10px}
+.ig-reaction-edit-slots button{width:38px;min-height:38px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--panel2);font-size:22px}
+.ig-reaction-edit-slots button.active{border:2px solid var(--accent,var(--lime));background:color-mix(in srgb,var(--accent,var(--lime)) 18%,var(--panel))}
+@media(max-width:600px){.ig-message-menu{left:10px!important;right:10px!important;inset-inline:10px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important;max-width:none!important}.ig-reaction-library{grid-template-columns:repeat(7,minmax(0,1fr));max-height:min(25dvh,210px)!important}}
