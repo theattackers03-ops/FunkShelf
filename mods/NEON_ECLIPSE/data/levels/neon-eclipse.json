@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "name": "NEON ECLIPSE",
+  "titleAsset": "storymenu/titles/neon-eclipse",
+  "background": "#080D25",
+  "songs": [
+    "moonlit-signal"
+  ],
+  "visible": true,
+  "props": []
+}
