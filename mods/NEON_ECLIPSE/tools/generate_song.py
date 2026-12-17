@@ -149,14 +149,21 @@ def add_vocal_note(target, start_s, frequency, vowel, pan, timbre, duration=0.46
 
 for bar in range(8, 56):
     chord = CHORDS[(bar // 4) % 4]
+    phrase = (bar - 8) // 4
+    # Dramatic opening: VESPER sings the first four-bar call, LUMA echoes
+    # the motif in the next phrase. They trade phrases, then overlap at climax.
+    vesper_leads = phrase % 2 == 0
     for beat_in_bar in (0, 2):
         at = (bar * 4 + beat_in_bar) * BEAT + 0.035
         degree = MELODY[(bar * 2 + beat_in_bar) % len(MELODY)]
         base = chord[degree % 4] * (2.0 if bar % 8 < 4 else 1.0)
-        if (bar // 4) % 2 == 0:
-            add_vocal_note(vocal_luma, at, base, "ah" if bar % 4 == 0 else "oh", -0.28, "luma", 0.43)
-        else:
-            add_vocal_note(vocal_vesper, at, base * 0.75, "oh" if bar % 4 == 1 else "ah", 0.28, "vesper", 0.40)
+        vowel = "ah" if beat_in_bar == 0 else "oh"
+        if vesper_leads or bar >= 40:
+            add_vocal_note(vocal_vesper, at, base * 0.75, vowel, 0.28, "vesper", 0.40)
+        if not vesper_leads or bar >= 40:
+            # LUMA answers VESPER's opening motif, then joins in harmony at climax.
+            harmony = base * (1.0 if bar < 40 else 1.25)
+            add_vocal_note(vocal_luma, at + (0.0 if bar >= 40 else 0.045), harmony, "oh" if vowel == "ah" else "ah", -0.28, "luma", 0.43)
 
 def export_vocal(target, filename):
     target = np.clip(target, -0.88, 0.88)
@@ -183,7 +190,9 @@ def chart_for(difficulty):
     for bar in range(8, 56):
         # Alternate four-bar call-and-response phrases: LUMA uses lanes 0-3,
         # VESPER uses lanes 4-7, matching the separate vocal stems above.
-        singer_lane_offset = 0 if (bar // 4) % 2 == 0 else 4
+        phrase = (bar - 8) // 4
+        # VESPER opens (lanes 4-7), LUMA answers (0-3); both sing in the climax.
+        singer_lane_offset = 4 if phrase % 2 == 0 and bar < 40 else 0
         if difficulty == "easy":
             beats = [0, 2]
         elif difficulty == "normal":
