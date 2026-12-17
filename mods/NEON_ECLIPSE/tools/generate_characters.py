@@ -108,10 +108,10 @@ def draw_character(kind, anim, frame):
     d.line((cx-3, head_y+26, cx+4, head_y+26), fill=(128, 72, 85, 255), width=1)
     # Arms and microphone are adjusted per singing direction.
     mic_x, mic_y = cx+27, top+30
-    if anim == "singLEFT": mic_x, mic_y = cx-31, top+24
-    elif anim == "singUP": mic_x, mic_y = cx+22, top-5
-    elif anim == "singDOWN": mic_x, mic_y = cx+25, top+47
-    elif anim == "singRIGHT": mic_x, mic_y = cx+34, top+24
+    if base_anim == "singLEFT": mic_x, mic_y = cx-31, top+24
+    elif base_anim == "singUP": mic_x, mic_y = cx+22, top-5
+    elif base_anim == "singDOWN": mic_x, mic_y = cx+25, top+47
+    elif base_anim == "singRIGHT": mic_x, mic_y = cx+34, top+24
     elif anim == "defeat": mic_x, mic_y = cx+27, top+46
     elif anim == "victory": mic_x, mic_y = cx+30, top-1
     elif anim == "hey": mic_x, mic_y = cx+30, top-13
@@ -130,10 +130,10 @@ def make_atlas(kind):
     prefix = "LUMA" if kind == "luma" else "VESPER"
     groups = [
         ("idle", f"{prefix} Idle", 4),
-        ("singLEFT", f"{prefix} Left", 2),
-        ("singDOWN", f"{prefix} Down", 2),
-        ("singUP", f"{prefix} Up", 2),
-        ("singRIGHT", f"{prefix} Right", 2),
+        ("singLEFT", f"{prefix} Left", 3),
+        ("singDOWN", f"{prefix} Down", 3),
+        ("singUP", f"{prefix} Up", 3),
+        ("singRIGHT", f"{prefix} Right", 3),
     ]
     groups += [
         ("singLEFTmiss", f"{prefix} Left Miss", 3),
