@@ -1,7 +1,7 @@
 # NEON ECLIPSE — Character Sprite Atlas Plan
 
 **Developer credit:** broken_crown_1  
-**Target:** Friday Night Funkin' 0.8.8 (V-Slice)  
+**Target:** Friday Night Funkin' 0.8.9 (V-Slice)  
 **Status:** production blueprint; no finished sprite atlas is included yet.
 
 ## Visual rules
@@ -13,7 +13,7 @@
 
 ## Atlas production settings
 - Work at a consistent logical character scale; choose final canvas dimensions after a first idle-pose mockup is tested in-engine.
-- Export transparent PNG atlases with a matching frame/animation definition in the exact format accepted by FNF 0.8.8 V-Slice.
+- Export transparent PNG atlases with a matching frame/animation definition in the exact format accepted by FNF 0.8.9 V-Slice.
 - Keep source layers and a frame-name manifest. Never flatten the only editable source.
 - Use separate atlases for the player and rival so each can be optimized independently.
 - Confirm pivots/offsets in-engine; do not assume both characters share the same origin.
@@ -49,7 +49,7 @@ Use stable names in the animation manifest, such as:
 - player_missLEFT_000
 - rival_victory_000
 
-The final naming syntax must be adapted to the actual V-Slice character definition schema for version 0.8.8 before packaging.
+The final naming syntax must be adapted to the actual V-Slice character definition schema for version 0.8.9 before packaging.
 
 ## Delivery gate
 This plan is not itself a sprite sheet and does not claim to be engine-ready. The next art milestone is one clean idle-pose concept for each character, followed by a small directional-pose test. Only after confirming scale, pivots, and V-Slice atlas syntax should the complete animation set be produced.
