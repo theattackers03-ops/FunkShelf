@@ -5,7 +5,7 @@ An original Friday Night Funkin' V-Slice mod project.
 ## Credits
 - **Developer / project creator:** broken_crown_1
 - **Mod title:** NEON ECLIPSE: Moonlit Signal
-- **Target game:** Friday Night Funkin' v0.9 Feature Preview #4 (mobile playtest; Dec 2026). Stable compatibility remains v0.8.8 until tested.
+- **Target game:** Friday Night Funkin' v0.8.9 (mobile playtest; Dec 2026). Stable compatibility remains v0.8.9 until tested.
 - **Original characters:** LUMA and VESPER
 - **Original song concept:** Moonlit Signal
 
@@ -38,7 +38,7 @@ Both designs must remain original and must not trace or reuse existing FNF chara
 **Moonlit Signal** is an original dreamy nocturnal electronic rhythm battle. It may use a broad atmospheric mood reference, but must not sample, interpolate, or recreate an existing song titled “Moonlight”.
 
 ## Development status
-This repository contains generated development assets and a draft instrumental/chart package. It is **not yet confirmed playable**. In-game validation on FNF v0.9 Feature Preview #4 (and a separate stable v0.8.8 check), playtesting, animation polish, and remaining selector integration work are still required before calling it a finished playable release.
+This repository contains generated development assets and a draft instrumental/chart package. It is **not yet confirmed playable**. In-game validation on FNF v0.8.9 (and a separate stable v0.8.9 check), playtesting, animation polish, and remaining selector integration work are still required before calling it a finished playable release.
 
 ## Build and package
-GitHub Actions validates JSON, generates the five stage layers, and packages the mod folder into a ZIP artifact. The artifact is a development build until all missing assets are added and the mod passes a full playthrough in the exact FNF v0.9 Feature Preview #4 build.
+GitHub Actions validates JSON, generates the five stage layers, and packages the mod folder into a ZIP artifact. The artifact is a development build until all missing assets are added and the mod passes a full playthrough in the exact FNF v0.8.9 build.
