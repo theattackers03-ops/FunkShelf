@@ -1,0 +1,48 @@
+name: Package NEON ECLIPSE ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "mods/NEON_ECLIPSE/**"
+      - ".github/workflows/package-neon-eclipse.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate mod JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("mods/NEON_ECLIPSE")
+          files = sorted(root.rglob("*.json"))
+          if not files:
+              raise SystemExit("No JSON files found in the mod folder.")
+          for path in files:
+              with path.open(encoding="utf-8") as handle:
+                  json.load(handle)
+              print(f"OK: {path}")
+          PY
+
+      - name: Build ZIP with install-ready folder layout
+        run: |
+          mkdir -p dist
+          zip -r dist/NEON_ECLIPSE-0.1.0-VSlice-scaffold.zip mods/NEON_ECLIPSE
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEON_ECLIPSE-0.1.0-VSlice-scaffold
+          path: dist/NEON_ECLIPSE-0.1.0-VSlice-scaffold.zip
+          if-no-files-found: error
+          retention-days: 30
