@@ -27,6 +27,9 @@ jobs:
       - name: Generate original VFX strips
         run: python mods/NEON_ECLIPSE/tools/generate_vfx.py
 
+      - name: Generate original LUMA and VESPER character atlases
+        run: python mods/NEON_ECLIPSE/tools/generate_characters.py
+
       - name: Validate mod JSON
         run: |
           python - <<'PY'
@@ -40,22 +43,43 @@ jobs:
           for path in files:
               with path.open(encoding="utf-8") as handle:
                   json.load(handle)
-              print(f"OK: {path}")
+              print(f"OK JSON: {path}")
           PY
 
-      - name: Validate generated visual assets
+      - name: Validate generated images and Sparrow atlases
         run: |
           python - <<'PY'
           from pathlib import Path
+          from xml.etree import ElementTree
           from PIL import Image
-          root = Path("mods/NEON_ECLIPSE/images")
-          files = sorted(root.rglob("*.png"))
-          if len(files) < 10:
-              raise SystemExit(f"Expected stage and VFX assets, found {len(files)} PNG files.")
-          for path in files:
+
+          root = Path("mods/NEON_ECLIPSE")
+          images = root / "images"
+          pngs = sorted(images.rglob("*.png"))
+          if len(pngs) < 14:
+              raise SystemExit(f"Expected stage, VFX, character and icon images; found {len(pngs)} PNGs.")
+          for path in pngs:
               with Image.open(path) as image:
                   image.verify()
-              print(f"OK: {path}")
+              print(f"OK PNG: {path}")
+
+          for character in ("luma", "vesper"):
+              png = images / "characters" / f"{character}.png"
+              xml = images / "characters" / f"{character}.xml"
+              if not png.is_file() or not xml.is_file():
+                  raise SystemExit(f"Missing Sparrow atlas pair for {character}.")
+              tree = ElementTree.parse(xml)
+              frames = tree.getroot().findall("SubTexture")
+              if not frames:
+                  raise SystemExit(f"No Sparrow frames found for {character}.")
+              with Image.open(png) as atlas:
+                  width, height = atlas.size
+              for frame in frames:
+                  x, y = int(frame.attrib["x"]), int(frame.attrib["y"])
+                  w, h = int(frame.attrib["width"]), int(frame.attrib["height"])
+                  if x < 0 or y < 0 or x+w > width or y+h > height:
+                      raise SystemExit(f"Frame outside {character} atlas bounds: {frame.attrib}")
+              print(f"OK Sparrow: {character} ({len(frames)} frames)")
           PY
 
       - name: Build ZIP with install-ready folder layout
