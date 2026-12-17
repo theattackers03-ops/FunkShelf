@@ -8,21 +8,281 @@
   "danceEvery": 1,
   "isPixel": true,
   "flipX": false,
-  "offsets": [0, 0],
-  "healthIcon": {"id": "luma", "scale": 1},
+  "offsets": [
+    0,
+    0
+  ],
+  "healthIcon": {
+    "id": "luma",
+    "scale": 1
+  },
   "animations": [
-    {"name": "idle", "prefix": "LUMA Idle", "frameRate": 24, "looped": true, "offsets": [0, 0]},
-    {"name": "singLEFT", "prefix": "LUMA Left", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "singDOWN", "prefix": "LUMA Down", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "singUP", "prefix": "LUMA Up", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "singRIGHT", "prefix": "LUMA Right", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "singLEFTmiss", "prefix": "LUMA Left Miss", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "singDOWNmiss", "prefix": "LUMA Down Miss", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "singUPmiss", "prefix": "LUMA Up Miss", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "singRIGHTmiss", "prefix": "LUMA Right Miss", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "hey", "prefix": "LUMA Hey", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "cheer", "prefix": "LUMA Cheer", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "victory", "prefix": "LUMA Victory", "frameRate": 24, "looped": false, "offsets": [0, 0]},
-    {"name": "defeat", "prefix": "LUMA Defeat", "frameRate": 24, "looped": false, "offsets": [0, 0]}
+    {
+      "name": "idle",
+      "prefix": "LUMA Idle",
+      "frameRate": 24,
+      "looped": true,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "LUMA Left",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "LUMA Down",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singUP",
+      "prefix": "LUMA Up",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "LUMA Right",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "LUMA Left Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "LUMA Down Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "LUMA Up Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "LUMA Right Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "hey",
+      "prefix": "LUMA Hey",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cheer",
+      "prefix": "LUMA Cheer",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "victory",
+      "prefix": "LUMA Victory",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "defeat",
+      "prefix": "LUMA Defeat",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "LUMA Left",
+      "frameRate": 24,
+      "looped": true,
+      "frameIndices": [
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singLEFT-end",
+      "prefix": "LUMA Left",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        1,
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "LUMA Down",
+      "frameRate": 24,
+      "looped": true,
+      "frameIndices": [
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singDOWN-end",
+      "prefix": "LUMA Down",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        1,
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "LUMA Up",
+      "frameRate": 24,
+      "looped": true,
+      "frameIndices": [
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singUP-end",
+      "prefix": "LUMA Up",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        1,
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "LUMA Right",
+      "frameRate": 24,
+      "looped": true,
+      "frameIndices": [
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singRIGHT-end",
+      "prefix": "LUMA Right",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        1,
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "intro",
+      "prefix": "LUMA Intro",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        0,
+        1,
+        2
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "recover",
+      "prefix": "LUMA Recover",
+      "frameRate": 24,
+      "looped": false,
+      "frameIndices": [
+        0,
+        1
+      ],
+      "offsets": [
+        0,
+        0
+      ]
+    }
   ]
 }
