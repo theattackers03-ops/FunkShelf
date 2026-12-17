@@ -1,0 +1,131 @@
+{
+  "version": "1.0.0",
+  "name": "broken_crown_1",
+  "renderType": "sparrow",
+  "assetPath": "characters/neon_player",
+  "startingAnimation": "idle",
+  "singTime": 8,
+  "danceEvery": 1,
+  "isPixel": true,
+  "flipX": false,
+  "offsets": [
+    0,
+    0
+  ],
+  "healthIcon": {
+    "id": "broken_crown_1",
+    "scale": 1
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Player Idle",
+      "frameRate": 24,
+      "looped": true,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Player Left",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Player Down",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singUP",
+      "prefix": "Player Up",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Player Right",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "Player Left Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "Player Down Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "Player Up Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "Player Right Miss",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "victory",
+      "prefix": "Player Victory",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "defeat",
+      "prefix": "Player Defeat",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    }
+  ]
+}
