@@ -4,34 +4,34 @@
 **Target:** Friday Night Funkin' 0.8.8 (V-Slice)
 
 ## Current status
-Pre-production / concept and technical planning. Not yet a playable mod.
+Structured mod scaffold created; not yet playable or release-ready.
 
-## Completed documentation
-- [x] Core production specification.
-- [x] Character sprite atlas plan.
-- [x] Initial character metadata drafts (schema validation pending).
-- [x] Moonlit Rooftop art direction and asset export checklist.
-- [x] Moonlit Rooftop scene assembly plan.
-- [x] Original track production brief for “Moonlit Signal”.
+## Completed
+- [x] Core production specification and Moonlight-inspired original visual direction.
+- [x] Original character roster: LUMA (boy; name retained) and VESPER (boy villain).
+- [x] Character design sheets and animation blueprints for both characters.
+- [x] Moonlit Rooftop art direction, scene assembly plan and asset export checklist.
+- [x] Original music production brief for Moonlit Signal.
 - [x] Chart planning document.
-- [x] Original character roster: LUMA (male redesign; name retained) and VESPER (male villain retained).
-- [x] Character design sheet corrected to show LUMA as a boy.
-- [x] LUMA male animation blueprint.
-- [x] VESPER animation blueprint.
+- [x] V-Slice mod metadata file.
+- [x] V-Slice character JSON definitions for LUMA and VESPER.
+- [x] V-Slice Moonlit Rooftop stage JSON scaffold.
+- [x] Project README documenting required assets and release gates.
+- [x] JSON syntax validation of the metadata, character definitions and stage scaffold.
 
-## Locked visual direction
-A full-moon rooftop above a rain-soaked neon city, indigo clouds, cyan/violet reflections and a distant crown sign. LUMA is a masculine silver-lavender-haired boy in midnight streetwear with cyan moon accents and a crescent microphone. VESPER remains the masked male rival in angular dark clothing with crimson signal accents.
+## Locked design
+LUMA is a boy with short silver-lavender hair, midnight streetwear, cyan moonlight accents and a crescent microphone. VESPER remains the masked male villain with dark angular clothing and crimson signal details. The stage is a rain-wet rooftop under a large full moon above a neon city. The song “Moonlit Signal” must be fully original.
 
-## Remaining production gates
-- [ ] Create original transparent character sprite frames and sprite atlases.
-- [ ] Export layered rooftop stage PNG artwork.
-- [ ] Compose and record the original track “Moonlit Signal”.
-- [ ] Measure final BPM/beat grid and author the V-Slice chart.
-- [ ] Verify all character, stage, song and chart formats against FNF 0.8.8.
-- [ ] Implement metadata/scripts and validate every asset path.
-- [ ] Build and test a playable package in FNF 0.8.8.
-- [ ] Test Android landscape touch controls and performance.
-- [ ] Complete rights review before public distribution.
+## Still required before a playable build
+- [ ] Draw and export original LUMA and VESPER Sparrow PNG/XML atlases.
+- [ ] Export the five stage PNG layers referenced by the stage JSON.
+- [ ] Verify character atlas prefixes and offsets in the actual game.
+- [ ] Compose and export the original instrumental and vocal OGG stems.
+- [ ] Create song metadata, chart and level listing in the FNF 0.8.8 Chart Editor.
+- [ ] Verify the exact API/schema compatibility in FNF 0.8.8.
+- [ ] Load the mod in-game, fix errors and play the full song.
+- [ ] Test Android landscape controls/performance.
+- [ ] Package and publish only after rights review and successful testing.
 
 ## Release rule
-Do not announce completion until the stage, both characters, chart and original audio load and play successfully in the target FNF 0.8.8 build. Documentation and concept art alone are not a playable mod.
+Do not announce completion or provide a release ZIP until every referenced image/audio/chart file exists and the mod loads and plays successfully in FNF 0.8.8.
