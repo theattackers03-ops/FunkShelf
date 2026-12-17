@@ -23,6 +23,7 @@ def draw_character(kind, anim, frame):
     lift = -5 if anim == "singUP" else 0
     if anim == "defeat": bob += 4
     if anim == "victory": lift -= 3
+    if anim == "cheer": lift -= 7
     cx = 64 + lean
     # Ground shadow and shoes.
     d.ellipse((30, 143, 100, 153), fill=(4, 7, 18, 150))
@@ -103,6 +104,8 @@ def draw_character(kind, anim, frame):
     elif anim == "singRIGHT": mic_x, mic_y = cx+34, top+24
     elif anim == "defeat": mic_x, mic_y = cx+27, top+46
     elif anim == "victory": mic_x, mic_y = cx+30, top-1
+    elif anim == "hey": mic_x, mic_y = cx+30, top-13
+    elif anim == "cheer": mic_x, mic_y = cx+34, top-9
     d.line((cx + (14 if mic_x > cx else -14), top+28, mic_x, mic_y),
            fill=(205, 164, 151, 255), width=8)
     d.line((cx + (14 if mic_x > cx else -14), top+28, mic_x, mic_y),
