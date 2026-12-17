@@ -37,3 +37,14 @@ The final track must be a newly composed and recorded work: original melody, arr
 
 ## Current limitations
 This specification is not a mod package and does not claim compatibility. No playable ZIP, completed sprite atlas, finished audio, or verified 0.8.8 build exists yet.
+
+## Moonlit visual direction — inspired by the broad mood of “Moonlight”
+The stage should evoke a dreamy, lonely, nocturnal atmosphere without copying the song's recording, melody, lyrics, vocal cadence, or recognizable arrangement.
+
+- Place a large luminous full moon high in the background as the main visual focal point.
+- Use layered indigo and midnight-blue clouds, distant stars, and a futuristic city skyline with restrained cyan and violet window lights.
+- Set the battle on a rain-wet rooftop or elevated platform; reflections should shimmer subtly with the beat.
+- Add slow cloud drift, sparse falling rain, a few floating light particles, and gentle moon-halo pulses. Keep motion calm during verses and let the skyline/glitch accents intensify only at the climax.
+- Use moonlight as a cool rim light on both characters: cyan-blue on broken_crown_1 and muted crimson-violet on Red Rival.
+- Keep the moon visible and unobstructed during gameplay; avoid bright flashes or visual clutter over the note lanes.
+- The emotional direction is wistful, late-night, atmospheric, and melodic, while all music and story content remain original.
