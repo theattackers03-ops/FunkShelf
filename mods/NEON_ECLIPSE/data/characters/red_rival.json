@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+  "name": "Red Rival",
+  "renderType": "sparrow",
+  "assetPath": "characters/red_rival",
+  "startingAnimation": "idle",
+  "singTime": 8,
+  "danceEvery": 1,
+  "isPixel": true,
+  "flipX": false,
+  "offsets": [
+    0,
+    0
+  ],
+  "healthIcon": {
+    "id": "red_rival",
+    "scale": 1
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Rival Idle",
+      "frameRate": 24,
+      "looped": true,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Rival Left",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Rival Down",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singUP",
+      "prefix": "Rival Up",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Rival Right",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "victory",
+      "prefix": "Rival Victory",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "defeat",
+      "prefix": "Rival Defeat",
+      "frameRate": 24,
+      "looped": false,
+      "offsets": [
+        0,
+        0
+      ]
+    }
+  ]
+}
