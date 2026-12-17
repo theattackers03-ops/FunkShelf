@@ -28,6 +28,37 @@ workflows:
         script: npm run build
       - name: Create Android project
         script: npx cap add android
+      - name: Configure Firebase for Android push notifications
+        environment:
+          vars:
+            FIREBASE_GOOGLE_SERVICES_JSON: $FIREBASE_GOOGLE_SERVICES_JSON
+        script: |
+          set -e
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          raw = os.environ.get("FIREBASE_GOOGLE_SERVICES_JSON", "").strip()
+          if not raw:
+              print("WARNING: FIREBASE_GOOGLE_SERVICES_JSON is not configured; push notifications will be unavailable in this Codemagic build.")
+              raise SystemExit(0)
+          data = json.loads(raw)
+          if not isinstance(data, dict) or "project_info" not in data or "client" not in data:
+              raise SystemExit("Invalid FIREBASE_GOOGLE_SERVICES_JSON")
+          Path("android/app/google-services.json").write_text(json.dumps(data, indent=2) + "\\n")
+          root = Path("android/build.gradle")
+          app = Path("android/app/build.gradle")
+          root_text = root.read_text()
+          app_text = app.read_text()
+          dependency = "classpath 'com.google.gms:google-services:4.4.4'"
+          if dependency not in root_text:
+              if "dependencies {" not in root_text:
+                  raise SystemExit("Missing root Gradle dependencies block")
+              root_text = root_text.replace("dependencies {", "dependencies {\\n        " + dependency, 1)
+              root.write_text(root_text)
+          if "com.google.gms.google-services" not in app_text:
+              app.write_text(app_text + "\\napply plugin: 'com.google.gms.google-services'\\n")
+          print("Firebase Android configuration created.")
+          PY
       - name: Configure native notification icon
         script: python3 scripts/setup-notification-icon.py
       - name: Configure notification sound
