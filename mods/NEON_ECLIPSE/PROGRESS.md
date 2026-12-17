@@ -15,6 +15,7 @@ Structured V-Slice production scaffold with procedural stage/VFX source generato
 - [x] Added an original pixel-art character-atlas generator for LUMA and VESPER, including Sparrow XML and Freeplay character icons.
 - [x] Added an original procedural 110 BPM instrumental generator, three draft difficulty charts, V-Slice song metadata, Story Mode level and title art.
 - [x] Updated CI packaging to generate and validate character atlases, all PNG assets, Sparrow frame bounds, generated audio and chart files.
+- [x] Added FFmpeg installation to the CI runner after the first audio build exposed that the runner image did not include the encoder.
 - [x] Production plans for original music, chart, effects, accessibility and Android performance.
 - [x] Read-only inspection of the Box-stored 17 Bucks candidate archive and documented a comparable V-Slice folder architecture/presentation checklist.
 - [x] JSON scaffolds and ZIP packaging workflow.
