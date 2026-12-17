@@ -1,7 +1,7 @@
 # NEON ECLIPSE — Character Design Sheet
 
 **Artist/developer credit:** broken_crown_1  
-**Target:** FNF 0.8.8 V-Slice  
+**Target:** FNF 0.8.9 V-Slice  
 **Status:** visual specifications; production sprite art and engine integration pending.
 
 ## LUMA — male moonlit challenger
@@ -33,7 +33,7 @@
 - [ ] LUMA masculine turnaround and pose thumbnails.
 - [ ] VESPER turnaround and pose thumbnails.
 - [ ] Transparent animation frames for both.
-- [ ] Atlas metadata matching the verified FNF 0.8.8 format.
+- [ ] Atlas metadata matching the verified FNF 0.8.9 format.
 - [ ] In-engine pivot, scale and mobile readability tests.
 
 This sheet describes the character designs; it does not claim finished sprite atlases exist.
