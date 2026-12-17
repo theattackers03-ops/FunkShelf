@@ -28,6 +28,9 @@ Use separate data layers for characters, levels, songs, stages and Freeplay albu
 
 The reference is organizational/technical inspiration only. No 17 Bucks code, assets, chart, audio, video, characters or designs are to be copied.
 
+
+- [x] Strengthened CI validation to verify every character animation prefix has matching Sparrow atlas frames, both character icons exist, and every Moonlit Rooftop stage prop resolves to a generated PNG.
+
 ## Remaining work
 ### Characters
 - [ ] Review and polish the generated draft LUMA/VESPER multi-frame Sparrow atlases; replace any rough frames and verify pivots/offsets in FNF 0.8.8.
