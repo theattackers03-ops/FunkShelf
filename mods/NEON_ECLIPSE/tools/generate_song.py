@@ -103,12 +103,13 @@ subprocess.run([
 ], check=True)
 wav_path.unlink()
 
-# Create an original wordless synthetic-vocal stem (LUMA / VESPER call-and-response).
-# This is synthesized formant singing, not a recording or an imitation of a real singer.
-voice_wav = SONG_DIR / "Voices-master.wav"
+# Create original wordless LUMA / VESPER formant-synth vocal stems.
+# V-Slice expects one Voices-<character>.ogg file for each vocal character.
+# These are synthesized vowel performances, not recordings or imitations.
 total_samples = int(DURATION * SR)
-vocal = np.zeros((total_samples, 2), dtype=np.float32)
-def add_vocal_note(start_s, frequency, vowel, pan, duration=0.46, vibrato=4.8):
+vocal_luma = np.zeros((total_samples, 2), dtype=np.float32)
+vocal_vesper = np.zeros((total_samples, 2), dtype=np.float32)
+def add_vocal_note(target, start_s, frequency, vowel, pan, duration=0.46, vibrato=4.8):
     start = int(start_s * SR)
     count = min(int(duration * SR), total_samples - start)
     if count <= 0:
@@ -128,8 +129,8 @@ def add_vocal_note(start_s, frequency, vowel, pan, duration=0.46, vibrato=4.8):
     if peak > 1e-9:
         tone = tone / peak
     tone *= env * 0.22
-    vocal[start:start+count, 0] += tone * (1.0-pan) * 0.78
-    vocal[start:start+count, 1] += tone * (1.0+pan) * 0.78
+    target[start:start+count, 0] += tone * (1.0-pan) * 0.78
+    target[start:start+count, 1] += tone * (1.0+pan) * 0.78
 
 for bar in range(8, 56):
     chord = CHORDS[(bar // 4) % 4]
@@ -138,21 +139,27 @@ for bar in range(8, 56):
         degree = MELODY[(bar * 2 + beat_in_bar) % len(MELODY)]
         base = chord[degree % 4] * (2.0 if bar % 8 < 4 else 1.0)
         if (bar // 4) % 2 == 0:
-            add_vocal_note(at, base, "ah" if bar % 4 == 0 else "oh", -0.28, 0.43)
+            add_vocal_note(vocal_luma, at, base, "ah" if bar % 4 == 0 else "oh", -0.28, 0.43)
         else:
-            add_vocal_note(at, base * 0.75, "oh" if bar % 4 == 1 else "ah", 0.28, 0.40)
-vocal = np.clip(vocal, -0.88, 0.88)
-with wave.open(str(voice_wav), "wb") as wav:
-    wav.setnchannels(2)
-    wav.setsampwidth(2)
-    wav.setframerate(SR)
-    wav.writeframes((vocal * 32767).astype("<i2").tobytes())
-subprocess.run([
-    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-    "-i", str(voice_wav), "-c:a", "libvorbis", "-q:a", "4",
-    str(SONG_DIR / "Voices.ogg")
-], check=True)
-voice_wav.unlink()
+            add_vocal_note(vocal_vesper, at, base * 0.75, "oh" if bar % 4 == 1 else "ah", 0.28, 0.40)
+
+def export_vocal(target, filename):
+    target = np.clip(target, -0.88, 0.88)
+    wav_path = SONG_DIR / (filename + ".wav")
+    with wave.open(str(wav_path), "wb") as wav:
+        wav.setnchannels(2)
+        wav.setsampwidth(2)
+        wav.setframerate(SR)
+        wav.writeframes((target * 32767).astype("<i2").tobytes())
+    subprocess.run([
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-i", str(wav_path), "-c:a", "libvorbis", "-q:a", "4",
+        str(SONG_DIR / (filename + ".ogg"))
+    ], check=True)
+    wav_path.unlink()
+
+export_vocal(vocal_luma, "Voices-luma")
+export_vocal(vocal_vesper, "Voices-vesper")
 
 # Create a deterministic chart whose note times are calculated from the same
 # 110 BPM grid used by the composition. No invented audio offsets.
@@ -202,7 +209,9 @@ metadata = {
         "characters": {
             "player": "luma",
             "girlfriend": "gf",
-            "opponent": "vesper"
+            "opponent": "vesper",
+          "playerVocals": ["luma"],
+          "opponentVocals": ["vesper"]
         },
         "stage": "moonlit_rooftop",
         "album": "neon-eclipse",
