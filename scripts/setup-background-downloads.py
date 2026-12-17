@@ -7,7 +7,7 @@ if len(activities) != 1:
     raise SystemExit(f"Expected exactly one MainActivity.java, found {len(activities)}")
 activity = activities[0]
 source = activity.read_text()
-match = re.search(r"^package\\s+([\\w.]+);", source, re.M)
+match = re.search(r"^package\s+([\w.]+);", source, re.M)
 if not match:
     raise SystemExit("Cannot determine Android package")
 package = match.group(1)
@@ -100,18 +100,17 @@ public class BackgroundDownloadsPlugin extends Plugin {{
 }}
 """)
 
-# Register this local Capacitor plugin alongside the other generated native plugins.
 if "import com.getcapacitor.BridgeActivity;" not in source:
-    source = source.replace("package " + package + ";", "package " + package + ";\\n\\nimport com.getcapacitor.BridgeActivity;")
+    source = source.replace("package " + package + ";", "package " + package + ";\n\nimport com.getcapacitor.BridgeActivity;")
 if "import android.os.Bundle;" not in source:
-    source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\\nimport android.os.Bundle;")
+    source = source.replace("import com.getcapacitor.BridgeActivity;", "import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;")
 if "public void onCreate(Bundle savedInstanceState)" in source:
     if "registerPlugin(BackgroundDownloadsPlugin.class);" not in source:
-        source = re.sub(r"(public void onCreate\\(Bundle savedInstanceState\\)\\s*\\{)", r"\\1\\n        registerPlugin(BackgroundDownloadsPlugin.class);", source, count=1)
+        source = re.sub(r"(public void onCreate\(Bundle savedInstanceState\)\s*\{)", r"\1\n        registerPlugin(BackgroundDownloadsPlugin.class);", source, count=1)
 else:
     source = re.sub(
-        r"(public class MainActivity extends BridgeActivity\\s*\\{)",
-        r"\\1\\n    @Override\\n    public void onCreate(Bundle savedInstanceState) {\\n        registerPlugin(BackgroundDownloadsPlugin.class);\\n        super.onCreate(savedInstanceState);\\n    }",
+        r"(public class MainActivity extends BridgeActivity\s*\{)",
+        r"\1\n    @Override\n    public void onCreate(Bundle savedInstanceState) {\n        registerPlugin(BackgroundDownloadsPlugin.class);\n        super.onCreate(savedInstanceState);\n    }",
         source, count=1
     )
 if "registerPlugin(BackgroundDownloadsPlugin.class);" not in source:
