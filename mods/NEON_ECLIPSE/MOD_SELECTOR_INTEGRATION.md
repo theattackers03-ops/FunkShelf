@@ -15,6 +15,11 @@ The project owner requested these behaviors inside Friday Night Funkin itself:
 - Do not implement this by changing the FunkShelf Android app. The requested feature belongs in FNF.
 - Do not add a dependency on an unrelated menu-skin mod or copy another mod's code.
 
+## Source research update
+The current upstream V-Slice source exposes `PolymodHandler.getAllMods()` (installed mods, including disabled ones) and `getEnabledMods()` (enabled mods). The scripted `Module` lifecycle exposes state-change callbacks, but the documented module callback set does not show a native mod-selector hover/confirm event. Freeplay's `onSongSelected` callback is for song capsules, not for the installed-mod list.
+
+This suggests a custom mod-browser screen may be feasible as a scripted menu, but it does **not** yet prove that a regular module can read each individual mod's private preview audio path or safely replace the built-in Mods screen. The upstream `main` source is not a substitute for testing the exact 0.8.8 Android build. Keep this feature pending until the runtime APIs and asset-path isolation are confirmed.
+
 ## Implementation plan
 1. Inspect the exact FNF 0.8.8 source/build and confirm the mod menu state, its selection callbacks, mod registry API, and audio lifecycle.
 2. If supported HScript hooks exist, implement a separate game-side module that reads only installed/enabled mod metadata and approved preview audio.
