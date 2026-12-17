@@ -1,7 +1,7 @@
 # NEON ECLIPSE — Production Progress
 
 **Developer credit:** broken_crown_1  
-**Target:** Friday Night Funkin' 0.8.8 (V-Slice)  
+**Target:** Friday Night Funkin' v0.9 Feature Preview #4 (mobile playtest); stable compatibility target remains v0.8.8 pending separate validation.  
 **Delivery format:** ZIP mod folder for installation inside the game's mods directory (not an APK).
 
 ## Current status
@@ -66,7 +66,7 @@ The reference is organizational/technical inspiration only. No 17 Bucks code, as
 - [ ] Implement and test the game-side mod selector highlight preview and selection sound in exact FNF 0.8.8. Requirements and release gate are documented in `MOD_SELECTOR_INTEGRATION.md`; the native selector hook is not yet verified.
 
 ### Release
-- [ ] Validate all paths, metadata, atlases, scripts, shaders and media in FNF 0.8.8.
+- [ ] Validate all paths, metadata, atlases, scripts, shaders and media in FNF v0.9 Feature Preview #4; separately confirm stable v0.8.8 compatibility.
 - [ ] Test Android landscape touch, performance, memory and reduced-flash behavior.
 - [ ] Rights review.
 - [ ] Only then package final ZIP and place it in Box's agreed mod-library workflow.
