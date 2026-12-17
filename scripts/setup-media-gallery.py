@@ -40,10 +40,23 @@ import com.getcapacitor.annotation.PermissionCallback;
     @Permission(alias = "media", strings = {
         Manifest.permission.READ_MEDIA_IMAGES,
         Manifest.permission.READ_MEDIA_VIDEO,
+        Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED,
         Manifest.permission.READ_EXTERNAL_STORAGE
     })
 })
 public class MediaGalleryPlugin extends Plugin {
+    @PermissionCallback
+    private void mediaPermissionsCallback(PluginCall call) {
+        if (getPermissionState("media") == com.getcapacitor.PermissionState.GRANTED) loadMedia(call);
+        else call.reject("Photo and video permission was not granted");
+    }
+
+    @PermissionCallback
+    private void mediaFilePermissionsCallback(PluginCall call) {
+        if (getPermissionState("media") == com.getcapacitor.PermissionState.GRANTED) loadMediaFile(call);
+        else call.reject("Photo and video permission was not granted");
+    }
+
     @PluginMethod
     public void getMedia(PluginCall call) {
         if (getPermissionState("media") != com.getcapacitor.PermissionState.GRANTED) {
@@ -181,6 +194,7 @@ xml = manifest.read_text()
 permissions = [
     "android.permission.READ_MEDIA_IMAGES",
     "android.permission.READ_MEDIA_VIDEO",
+    "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
     "android.permission.READ_EXTERNAL_STORAGE"
 ]
 for permission in permissions:
