@@ -103,6 +103,18 @@ jobs:
               raise SystemExit("Song metadata references the wrong stage")
           if meta["playData"].get("album") != "neon-eclipse":
               raise SystemExit("Song metadata does not reference its Freeplay album")
+          for vocal_field in ("playerVocals", "opponentVocals"):
+              vocal_ids = characters.get(vocal_field, [])
+              for vocal_id in vocal_ids:
+                  vocal_path = root / "songs" / song_id / f"Voices-{vocal_id}.ogg"
+                  if not vocal_path.is_file() or vocal_path.stat().st_size == 0:
+                      raise SystemExit(f"Missing vocal stem referenced by {vocal_field}: {vocal_path}")
+                  vocal_duration = float(subprocess.check_output([
+                      "ffprobe", "-v", "error", "-show_entries", "format=duration",
+                      "-of", "default=noprint_wrappers=1:nokey=1", str(vocal_path)
+                  ], text=True).strip())
+                  if abs(vocal_duration - duration) > 0.15:
+                      raise SystemExit(f"Vocal/instrumental duration mismatch for {vocal_id}: {vocal_duration} vs {duration}")
           for diff in difficulties:
               notes = chart["notes"][diff]
               times = [float(note["t"]) for note in notes]
