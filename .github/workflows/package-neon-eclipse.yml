@@ -121,7 +121,7 @@ jobs:
               if times != sorted(times):
                   raise SystemExit(f"{diff} notes are not time-sorted")
               for note in notes:
-                  if not 0 <= int(note["d"]) <= 3:
+                  if not 0 <= int(note["d"]) <= 7:
                       raise SystemExit(f"Invalid lane in {diff}: {note}")
                   if not 0 <= float(note["t"]) < duration * 1000:
                       raise SystemExit(f"Note outside audio duration in {diff}: {note}")
@@ -183,8 +183,12 @@ jobs:
               frame_names = [node.attrib["name"] for node in atlas_xml.findall("SubTexture")]
               for animation in definition["animations"]:
                   prefix = animation["prefix"]
-                  if not any(name.startswith(prefix) for name in frame_names):
+                  matching = [name for name in frame_names if name.startswith(prefix)]
+                  if not matching:
                       raise SystemExit(f"{character}: animation prefix has no atlas frames: {prefix}")
+                  indices = animation.get("frameIndices", [])
+                  if indices and any(index < 0 or index >= len(matching) for index in indices):
+                      raise SystemExit(f"{character}: animation frame index outside prefix {prefix}: {indices}")
               icon = root / f"images/icons/icon-{character}.png"
               if not icon.is_file():
                   raise SystemExit(f"Missing character health/freeplay icon: {icon}")
@@ -195,6 +199,15 @@ jobs:
               asset = root / "images" / (prop["assetPath"] + ".png")
               if not asset.is_file():
                   raise SystemExit(f"Stage prop {prop['name']} references missing image: {asset}")
+              if prop.get("animType") == "sparrow":
+                  atlas_xml = asset.with_suffix(".xml")
+                  if not atlas_xml.is_file():
+                      raise SystemExit(f"Animated stage prop {prop['name']} is missing Sparrow XML: {atlas_xml}")
+                  atlas = ElementTree.parse(atlas_xml).getroot()
+                  names = [frame.attrib["name"] for frame in atlas.findall("SubTexture")]
+                  for animation in prop.get("animations", []):
+                      if not any(name.startswith(animation["prefix"]) for name in names):
+                          raise SystemExit(f"Stage prop {prop['name']} has no frames for {animation['prefix']}")
               print(f"OK stage asset: {prop['name']}")
           PY
 
