@@ -13,6 +13,8 @@ import { Directory, Filesystem } from "@capacitor/filesystem";
 type WifiSettingsPlugin = {openWifiSettings():Promise<void>};
 type ApkInstallerPlugin = {installApk(options:{fileUri:string}):Promise<{permissionRequired:boolean}>};
 const WifiSettings = registerPlugin("WifiSettings") as unknown as WifiSettingsPlugin;
+type BackgroundDownloadsPlugin = {enqueueDownload(options:{url:string;fileName:string;title:string;description:string}):Promise<{downloadId:number;fileName:string}>;getDownloadStatus(options:{downloadId:number}):Promise<{status:string;bytesDownloaded:number;totalBytes:number;reason:number;localUri?:string}>};
+const BackgroundDownloads = registerPlugin("BackgroundDownloads") as unknown as BackgroundDownloadsPlugin;
 const ApkInstaller = registerPlugin("ApkInstaller") as unknown as ApkInstallerPlugin;
 
 const DEVELOPER_USER_IDS = new Set(["9788f8b5-2f8f-4985-8a46-6fa6f8a786be"]);
@@ -367,7 +369,6 @@ export default function App(){
   if(!user){setNotice(tx("سجّل الدخول أولاً لتنزيل المودات وحفظها في حسابك.","Sign in first to download mods and save them to your account."));setModal("login");return;}
   if(!mod.storagePath&&!mod.boxFileId){setNotice(mod.title==="NEON ECLIPSE: Moonlit Signal"?tx("NEON ECLIPSE قيد التطوير. سيُتاح التنزيل بعد اكتمال اختبار المود على FNF 0.8.9.","NEON ECLIPSE is still in development. Download will unlock after the mod is tested in FNF 0.8.9."):tx("هذه الحزمة غير متاحة للتنزيل داخل FunkShelf بعد. لن نفتح رابطاً خارجياً بدلاً من تنزيل الملف.","This package is not available for in-app download yet. FunkShelf will not redirect you to an external download page."));return;}
   if(modDownload)return;
-  let progressHandle:{remove:()=>Promise<void>}|null=null;
   setModDownload({title:mod.title,progress:0});
   try{
    let downloadUrl:string;
@@ -381,16 +382,16 @@ export default function App(){
     downloadUrl=data.signedUrl;
    }
    if(Capacitor.isNativePlatform()){
-    const filePath=`funkshelf/mods/${mod.id}.zip`;
-    await Filesystem.mkdir({directory:Directory.Data,path:"funkshelf/mods",recursive:true});
-    try{await Filesystem.deleteFile({directory:Directory.Data,path:filePath});}catch{/* no previous package to replace */}
-    const fileUri=await Filesystem.getUri({directory:Directory.Data,path:filePath});
-    progressHandle=await FileTransfer.addListener("progress",(progress:any)=>{
-     if(progress.contentLength>0)setModDownload(current=>current?{...current,progress:Math.max(0,Math.min(100,Math.round(progress.bytes/progress.contentLength*100)))}:null);
-    });
-    await FileTransfer.downloadFile({url:downloadUrl,path:fileUri.uri,progress:true});
-    const saved=await Filesystem.stat({directory:Directory.Data,path:filePath});
-    if(!saved.size)throw new Error(tx("الملف الذي تم تنزيله فارغ.","The downloaded file is empty."));
+    const queued=await BackgroundDownloads.enqueueDownload({url:downloadUrl,fileName:mod.id+".zip",title:mod.title,description:tx("تنزيل مود من FunkShelf","Downloading a mod from FunkShelf")});
+    let task:{status:string;bytesDownloaded:number;totalBytes:number;reason:number};
+    while(true){
+     await new Promise(resolve=>window.setTimeout(resolve,900));
+     task=await BackgroundDownloads.getDownloadStatus({downloadId:queued.downloadId});
+     if(task.totalBytes>0)setModDownload(current=>current?{...current,progress:Math.max(0,Math.min(100,Math.round(task.bytesDownloaded/task.totalBytes*100)))}:null);
+     if(task.status==="SUCCESSFUL")break;
+     if(task.status==="FAILED")throw new Error(tx("فشل تنزيل Android. رمز الخطأ: ","Android download failed. Error code: ")+task.reason);
+    }
+    setModDownload(current=>current?{...current,progress:100}:null);
    }else{
     const link=document.createElement("a");link.href=downloadUrl;link.download=`${mod.title}.zip`;link.rel="noopener";document.body.appendChild(link);link.click();link.remove();
    }
@@ -401,13 +402,10 @@ export default function App(){
    if(history)setDownloadHistory(history);
    setModDownload(null);
    setNotice(Capacitor.isNativePlatform()?tx("تم تنزيل المود وحفظ ملفه داخل FunkShelf. أصبح جاهزاً لخطوة التثبيت عند دعم مجلد اللعبة.","Mod downloaded and saved inside FunkShelf. It is ready for the installation step once game-folder access is supported."):tx("بدأ تنزيل حزمة المود من FunkShelf.","The mod package download has started from FunkShelf."));
-   if(Capacitor.isNativePlatform()){
-    try{let permission=await LocalNotifications.checkPermissions();if(permission.display!=="granted")permission=await LocalNotifications.requestPermissions();if(permission.display==="granted")await LocalNotifications.schedule({notifications:[{id:Math.floor(Date.now()%2147483000),title:tx("اكتمل تنزيل المود","Mod download complete"),body:tx("تم حفظ "+mod.title+" داخل FunkShelf.",""+mod.title+" has been saved inside FunkShelf."),schedule:{at:new Date(Date.now()+800)}}]});else setNotice(tx("تم تنزيل المود، لكن الإشعارات غير مفعّلة. فعّل إذن الإشعارات من إعدادات الهاتف لتصلك التنبيهات.","The mod downloaded, but notifications are disabled. Enable notification permission in phone settings to receive alerts."));}catch(error){console.warn("Mod completion notification failed",error);setNotice(tx("تم تنزيل المود، لكن تعذّر إرسال الإشعار. تحقق من إذن الإشعارات في إعدادات الهاتف.","The mod downloaded, but its notification could not be sent. Check notification permission in phone settings."));}
-   }
   }catch(error){
    setModDownload(null);
    setNotice(tx("فشل تنزيل المود: ","Mod download failed: ")+(error instanceof Error?error.message:tx("خطأ غير معروف","Unknown error")));
-  }finally{if(progressHandle)await progressHandle.remove().catch(()=>{});}
+  }finally{}
  }
  async function toggleFavorite(modId:string){
   if(!supabase||!user){setNotice(tx("سجّل الدخول أولاً لحفظ المودات في المفضلة.","Sign in first to save mods to your favorites."));return;}
