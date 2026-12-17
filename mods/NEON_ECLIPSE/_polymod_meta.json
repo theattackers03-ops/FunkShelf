@@ -1,7 +1,9 @@
 {
   "title": "NEON ECLIPSE",
   "description": "An original moonlit rooftop rhythm battle featuring LUMA and VESPER.",
-  "contributors": [{"name": "broken_crown_1", "role": "Creator, design and development"}],
+  "contributors": [
+    { "name": "broken_crown_1", "role": "Project creator and developer" }
+  ],
   "api_version": "0.8.8",
   "mod_version": "0.1.0",
   "license": "All Rights Reserved"
