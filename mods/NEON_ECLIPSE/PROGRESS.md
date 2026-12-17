@@ -16,7 +16,7 @@ Structured V-Slice production scaffold with procedural stage/VFX source generato
 - [x] Added a layered cyan/blue/violet aurora veil, subtle rooftop puddle glints, and an eight-frame ambient firefly strip; aurora and reflections are added as stage props.
 - [x] Procedural original VFX strip generator (rain, cyan motes, VESPER signal fragments, moon halo, signal glitch).
 - [x] Added an original pixel-art character-atlas generator for LUMA and VESPER, including Sparrow XML and Freeplay character icons.
-- [x] Added an original procedural 110 BPM instrumental generator, three draft difficulty charts, V-Slice song metadata, Story Mode level, title art, and a custom Freeplay album definition with generated art.
+- [x] Added an original procedural 110 BPM instrumental generator, a separate wordless LUMA/VESPER formant-synth vocal stem, three draft difficulty charts, V-Slice song metadata, Story Mode level, title art, and a custom Freeplay album definition with generated art.
 - [x] Updated CI packaging to generate and validate character atlases, all PNG assets, Sparrow frame bounds, generated audio/chart files, song/level references and Freeplay album assets.
 - [x] Added FFmpeg installation to the CI runner after the first audio build exposed that the runner image did not include the encoder.
 - [x] Production plans for original music, chart, effects, accessibility and Android performance.
@@ -41,7 +41,7 @@ The reference is organizational/technical inspiration only. No 17 Bucks code, as
 
 ## Remaining work
 ### Characters
-- [ ] Review and polish the generated draft LUMA/VESPER multi-frame Sparrow atlases; replace any rough frames and verify pivots/offsets in FNF 0.8.9.
+- [ ] Review and polish the generated draft LUMA/VESPER multi-frame Sparrow atlases; replace rough geometric frames and verify pivots/offsets in FNF 0.8.9.
 - [ ] Idle, four sing directions, miss/recover, hey/cheer, intro, defeat and victory frames.
 - [ ] Expression changes, secondary motion, correct offsets and health icons.
 
@@ -52,7 +52,8 @@ The reference is organizational/technical inspiration only. No 17 Bucks code, as
 - [ ] Add reduced-effects mode and validate note/HUD readability and mobile performance.
 
 ### Song and gameplay
-- [ ] Listen to and refine the generated Moonlit Signal instrumental; add original LUMA/VESPER vocal stems if desired.
+- [x] Generate an original wordless LUMA/VESPER formant-synth vocal stem in `Voices.ogg` (not recorded human singing).
+- [ ] Listen to and refine the instrumental/vocal balance in FNF 0.8.9; optional recorded lyrical performances remain a separate creative production task.
 - [x] Establish a 110 BPM beat grid and generate draft chart timestamps from it.
 - [x] Add initial V-Slice song metadata and a visible NEON ECLIPSE Story Mode level.
 - [ ] Verify metadata/chart schema and audio playback in the exact FNF 0.8.9 build; refine charts by playtesting.
