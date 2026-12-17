@@ -145,7 +145,13 @@ jobs:
           grep -q '@CapacitorPlugin(name = "BackgroundDownloads")' "$PLUGIN"
           grep -q 'public void enqueueDownload(PluginCall call)' "$PLUGIN"
           grep -q 'public void getDownloadStatus(PluginCall call)' "$PLUGIN"
-          echo "BackgroundDownloads native plugin source and MainActivity registration verified."
+          GALLERY="$(find android/app/src/main/java -name MediaGalleryPlugin.java -print -quit)"
+          test -n "$GALLERY" && test -s "$GALLERY"
+          grep -q 'registerPlugin(MediaGalleryPlugin.class);' "$ACTIVITY"
+          grep -q '@CapacitorPlugin(name = "MediaGallery"' "$GALLERY"
+          grep -q 'mediaPermissionsCallback' "$GALLERY"
+          grep -q 'mediaFilePermissionsCallback' "$GALLERY"
+          echo "BackgroundDownloads and MediaGallery native plugin sources and registrations verified."
 
       - name: Apply FunkShelf colors to Android system bars
         run: python3 scripts/setup-system-bars.py
