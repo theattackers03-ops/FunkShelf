@@ -207,7 +207,11 @@ def chart_for(difficulty):
             if difficulty == "hard" and j == 0 and bar % 8 == 4:
                 note["l"] = round(60000.0 / BPM * 0.75, 3)
             notes.append(note)
-    return notes
+            if bar >= 40:
+                harmony_note = dict(note)
+                harmony_note["d"] = int(lane + 4 if lane < 4 else lane - 4)
+                notes.append(harmony_note)
+    return sorted(notes, key=lambda item: item["t"])
 
 def chart_events():
     events = [
