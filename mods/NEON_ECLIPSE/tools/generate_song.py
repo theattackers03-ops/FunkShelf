@@ -154,6 +154,7 @@ metadata = {
             "opponent": "vesper"
         },
         "stage": "moonlit_rooftop",
+        "album": "neon-eclipse",
         "noteStyle": "funkin",
         "ratings": {"easy": 2, "normal": 4, "hard": 6},
         "previewStart": 8000,
@@ -178,4 +179,23 @@ d.text((55, 210), "NEON ECLIPSE", fill=(235,244,255), stroke_width=2, stroke_fil
 d.text((60, 275), "MOONLIT SIGNAL", fill=(113,218,245))
 cover.save(TITLE_DIR / "neon-eclipse.png")
 
-print(f"Generated original {DURATION:.2f}s Moonlit Signal instrumental, three charts and Story Mode title art.")
+# Original Freeplay album art and matching title strip.
+ALBUM_DIR = ROOT / "images" / "freeplay" / "albumRoll"
+ALBUM_DIR.mkdir(parents=True, exist_ok=True)
+album = Image.new("RGB", (512, 512), (5, 9, 25))
+ad = ImageDraw.Draw(album)
+ad.ellipse((110, 42, 410, 342), fill=(16, 54, 90), outline=(80, 210, 240), width=6)
+ad.ellipse((190, 82, 330, 222), fill=(221, 237, 250))
+ad.polygon([(0, 350), (512, 315), (512, 512), (0, 512)], fill=(8, 13, 30))
+for x in range(0, 512, 36):
+    h = 45 + ((x*13) % 115)
+    ad.rectangle((x, 350-h, x+24, 350), fill=(12, 22, 48), outline=(38, 105, 135))
+ad.line((0, 356, 512, 322), fill=(60, 213, 245), width=4)
+album.save(ALBUM_DIR / "neon-eclipse-cover.png")
+title = Image.new("RGBA", (700, 140), (0, 0, 0, 0))
+td = ImageDraw.Draw(title)
+td.text((12, 18), "NEON ECLIPSE", fill=(230, 245, 255), stroke_width=2, stroke_fill=(35, 185, 230))
+td.text((16, 76), "MOONLIT SIGNAL", fill=(95, 220, 245))
+title.save(ALBUM_DIR / "neon-eclipse-title.png")
+
+print(f"Generated original {DURATION:.2f}s Moonlit Signal instrumental, three charts, Story Mode title art and Freeplay album art.")
