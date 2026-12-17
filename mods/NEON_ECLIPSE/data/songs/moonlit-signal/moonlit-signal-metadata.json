@@ -24,8 +24,14 @@
     ],
     "characters": {
       "player": "luma",
-      "girlfriend": "none",
-      "opponent": "vesper"
+      "girlfriend": "gf",
+      "opponent": "vesper",
+      "playerVocals": [
+        "luma"
+      ],
+      "opponentVocals": [
+        "vesper"
+      ]
     },
     "stage": "moonlit_rooftop",
     "noteStyle": "funkin",
