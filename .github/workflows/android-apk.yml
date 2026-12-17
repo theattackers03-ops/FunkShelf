@@ -135,6 +135,18 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Verify native background download plugin is packaged
+        run: |
+          set -euo pipefail
+          PLUGIN="$(find android/app/src/main/java -name BackgroundDownloadsPlugin.java -print -quit)"
+          ACTIVITY="$(find android/app/src/main/java -name MainActivity.java -print -quit)"
+          test -n "$PLUGIN" && test -s "$PLUGIN"
+          test -n "$ACTIVITY" && grep -q 'registerPlugin(BackgroundDownloadsPlugin.class);' "$ACTIVITY"
+          grep -q '@CapacitorPlugin(name = "BackgroundDownloads")' "$PLUGIN"
+          grep -q 'public void enqueueDownload(PluginCall call)' "$PLUGIN"
+          grep -q 'public void getDownloadStatus(PluginCall call)' "$PLUGIN"
+          echo "BackgroundDownloads native plugin source and MainActivity registration verified."
+
       - name: Apply FunkShelf colors to Android system bars
         run: python3 scripts/setup-system-bars.py
 
