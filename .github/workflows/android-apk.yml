@@ -88,7 +88,8 @@ jobs:
           from pathlib import Path
           raw = os.environ.get("FIREBASE_GOOGLE_SERVICES_JSON", "").strip()
           if not raw:
-              raise SystemExit("Missing FIREBASE_GOOGLE_SERVICES_JSON GitHub Actions secret")
+              print("::warning::FIREBASE_GOOGLE_SERVICES_JSON is not configured; Android push notifications will be unavailable in this build, but the APK build can continue.")
+              raise SystemExit(0)
           data = json.loads(raw)
           if not isinstance(data, dict) or "project_info" not in data or "client" not in data:
               raise SystemExit("Invalid google-services.json secret")
@@ -101,16 +102,19 @@ jobs:
           app = Path("android/app/build.gradle")
           r = root.read_text()
           a = app.read_text()
-          dependency = "classpath 'com.google.gms:google-services:4.4.4'"
-          if dependency not in r:
-              marker = "dependencies {"
-              if marker not in r:
-                  raise SystemExit("Missing root Gradle dependencies block")
-              r = r.replace(marker, marker + "\n        " + dependency, 1)
-              root.write_text(r)
-          if "com.google.gms.google-services" not in a:
-              a += "\napply plugin: 'com.google.gms.google-services'\n"
-              app.write_text(a)
+          if not Path("android/app/google-services.json").is_file():
+              print("Firebase config absent; skipping Google Services Gradle plugin.")
+          else:
+              dependency = "classpath 'com.google.gms:google-services:4.4.4'"
+              if dependency not in r:
+                  marker = "dependencies {"
+                  if marker not in r:
+                      raise SystemExit("Missing root Gradle dependencies block")
+                  r = r.replace(marker, marker + "\n        " + dependency, 1)
+                  root.write_text(r)
+              if "com.google.gms.google-services" not in a:
+                  a += "\napply plugin: 'com.google.gms.google-services'\n"
+                  app.write_text(a)
           PY
 
       - name: Configure monochrome FS notification status icon
@@ -213,6 +217,9 @@ jobs:
 
       - name: Register all native Capacitor plugins after native project generators
         run: python3 scripts/register-native-plugins.py
+
+      - name: Re-apply FunkShelf system bars after MainActivity plugin registration
+        run: python3 scripts/setup-system-bars.py
 
       - name: Rebuild web assets with the supplied icon artwork
         env:
