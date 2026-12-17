@@ -1,0 +1,181 @@
+from pathlib import Path
+import json
+import math
+import subprocess
+import wave
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path("mods/NEON_ECLIPSE")
+SONG_ID = "moonlit-signal"
+BPM = 110.0
+BARS = 64
+BEAT = 60.0 / BPM
+SR = 22050
+DURATION = BARS * 4 * BEAT
+SONG_DIR = ROOT / "songs" / SONG_ID
+DATA_DIR = ROOT / "data" / "songs" / SONG_ID
+TITLE_DIR = ROOT / "images" / "storymenu" / "titles"
+SONG_DIR.mkdir(parents=True, exist_ok=True)
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+TITLE_DIR.mkdir(parents=True, exist_ok=True)
+
+# Original chord cycle: Dm - Bb - F - C. A new synthesized composition,
+# with no samples, borrowed melodies, or third-party recordings.
+CHORDS = [
+    (146.83, 174.61, 220.00, 261.63),  # Dm7
+    (116.54, 146.83, 174.61, 220.00), # Bbmaj7
+    (174.61, 220.00, 261.63, 329.63), # Fmaj7
+    (130.81, 164.81, 196.00, 246.94), # Cmaj7
+]
+ROOTS = np.array([c[0] for c in CHORDS], dtype=np.float64)
+THIRDS = np.array([c[1] for c in CHORDS], dtype=np.float64)
+FIFTHS = np.array([c[2] for c in CHORDS], dtype=np.float64)
+SEVENTHS = np.array([c[3] for c in CHORDS], dtype=np.float64)
+MELODY = np.array([0, 2, 1, 2, 3, 2, 1, 2, 0, 2, 3, 2, 1, 2, 3, 2])
+RATIOS = np.array([1.0, 1.122462, 1.259921, 1.498307])
+
+def synth_block(start, count):
+    t = start + np.arange(count, dtype=np.float64) / SR
+    beat_pos = t / BEAT
+    beat_idx = np.floor(beat_pos).astype(np.int64)
+    bar = (beat_idx // 4) % BARS
+    chord_id = (bar // 4) % 4
+    phase = np.mod(beat_pos, 1.0)
+    # Slow stereo pad with a gentle moonlit shimmer.
+    root = ROOTS[chord_id]
+    third = THIRDS[chord_id]
+    fifth = FIFTHS[chord_id]
+    seventh = SEVENTHS[chord_id]
+    breathe = 0.78 + 0.22 * np.sin(2 * np.pi * t / 8.0)
+    pad = (np.sin(2*np.pi*root*t) +
+           0.65*np.sin(2*np.pi*third*t) +
+           0.48*np.sin(2*np.pi*fifth*t) +
+           0.22*np.sin(2*np.pi*seventh*t)) * 0.045 * breathe
+    # Warm bass pulse, slightly decaying on each beat.
+    bass_phase = np.mod(t, BEAT)
+    bass_env = np.exp(-bass_phase * 3.4)
+    bass = np.sin(2*np.pi*(root/2.0)*t) * bass_env * 0.17
+    # Original plucked lead motif on eighth notes.
+    eighth = np.floor(beat_pos * 2).astype(np.int64)
+    eighth_phase = np.mod(beat_pos * 2, 1.0) * (BEAT/2)
+    motif = MELODY[np.mod(eighth, len(MELODY))]
+    lead_freq = root * RATIOS[motif]
+    lead_env = np.exp(-eighth_phase * 10.0)
+    lead = (np.sin(2*np.pi*lead_freq*t) +
+            0.28*np.sin(2*np.pi*lead_freq*2.01*t)) * lead_env * 0.105
+    # Kick on beats 1/3, snare on 2/4, and soft eighth-note hats.
+    beat_phase = phase * BEAT
+    kick_env = np.exp(-beat_phase * 22.0)
+    kick = np.sin(2*np.pi*(48 + 75*np.exp(-beat_phase*28))*beat_phase) * kick_env
+    kick *= ((beat_idx % 4 == 0) | (beat_idx % 4 == 2)) * 0.28
+    snare_env = np.exp(-beat_phase * 17.0)
+    noise = np.sin(2*np.pi*(1800 + 400*np.sin(2*np.pi*t*13))*t)
+    snare = noise * snare_env * ((beat_idx % 4 == 1) | (beat_idx % 4 == 3)) * 0.075
+    hat_phase = np.mod(t, BEAT/2)
+    hat_env = np.exp(-hat_phase * 85.0)
+    hat = np.sin(2*np.pi*7200*t) * hat_env * 0.018
+    mono = pad + bass + lead + kick + snare + hat
+    # Soft stereo width; no hard clipping.
+    left = mono * (0.96 + 0.04*np.sin(2*np.pi*t*0.13))
+    right = mono * (0.96 + 0.04*np.cos(2*np.pi*t*0.11))
+    stereo = np.stack((left, right), axis=1)
+    return np.clip(stereo, -0.92, 0.92)
+
+wav_path = SONG_DIR / "MoonlitSignal-master.wav"
+with wave.open(str(wav_path), "wb") as wav:
+    wav.setnchannels(2)
+    wav.setsampwidth(2)
+    wav.setframerate(SR)
+    total = int(DURATION * SR)
+    block = SR * 2
+    for start in range(0, total, block):
+        n = min(block, total-start)
+        samples = synth_block(start/SR, n)
+        pcm = (samples * 32767).astype("<i2")
+        wav.writeframes(pcm.tobytes())
+
+# Convert to game-friendly OGG Vorbis using the runner's ffmpeg.
+subprocess.run([
+    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+    "-i", str(wav_path), "-c:a", "libvorbis", "-q:a", "5",
+    str(SONG_DIR / "Inst.ogg")
+], check=True)
+wav_path.unlink()
+
+# Create a deterministic chart whose note times are calculated from the same
+# 110 BPM grid used by the composition. No invented audio offsets.
+def chart_for(difficulty):
+    notes = []
+    for bar in range(BARS):
+        if bar < 8 or bar >= 56:
+            beats = [0, 2] if difficulty == "easy" else [0, 2, 3]
+        elif difficulty == "easy":
+            beats = [0, 2]
+        elif difficulty == "normal":
+            beats = [0, 1, 2, 3]
+        else:
+            beats = [0, 0.5, 1.5, 2, 2.5, 3.5]
+        for j, beat_in_bar in enumerate(beats):
+            absolute_beat = bar * 4 + beat_in_bar
+            t_ms = round(absolute_beat * 60000.0 / BPM, 3)
+            lane = (bar + j * (1 if difficulty != "hard" else 3)) % 4
+            note = {"t": t_ms, "d": int(lane)}
+            if difficulty == "hard" and j == 0 and bar % 8 == 4:
+                note["l"] = round(60000.0 / BPM * 0.75, 3)
+            notes.append(note)
+    return notes
+
+chart = {
+    "version": "2.0.0",
+    "scrollSpeed": {"easy": 1.0, "normal": 1.0, "hard": 1.05},
+    "events": [],
+    "notes": {name: chart_for(name) for name in ("easy", "normal", "hard")},
+    "generatedBy": "NEON ECLIPSE original procedural composition and chart generator"
+}
+(DATA_DIR / f"{SONG_ID}-chart.json").write_text(json.dumps(chart, indent=2), encoding="utf-8")
+
+metadata = {
+    "version": "2.2.4",
+    "songName": "Moonlit Signal",
+    "artist": "NEON ECLIPSE",
+    "charter": "broken_crown_1",
+    "divisions": 96,
+    "looped": False,
+    "timeFormat": "ms",
+    "timeChanges": [{"t": 0, "bpm": BPM, "n": 4, "d": 4}],
+    "generatedBy": "NEON ECLIPSE original procedural composition and chart generator",
+    "playData": {
+        "songVariations": [],
+        "difficulties": ["easy", "normal", "hard"],
+        "characters": {
+            "player": "luma",
+            "girlfriend": "none",
+            "opponent": "vesper"
+        },
+        "stage": "moonlit_rooftop",
+        "noteStyle": "funkin",
+        "ratings": {"easy": 2, "normal": 4, "hard": 6},
+        "previewStart": 8000,
+        "previewEnd": 23000
+    }
+}
+(DATA_DIR / f"{SONG_ID}-metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+
+# Original Story Mode title graphic.
+cover = Image.new("RGB", (1024, 512), (5, 10, 28))
+d = ImageDraw.Draw(cover)
+for r, col in ((190, (16, 50, 84)), (140, (28, 92, 132)), (90, (105, 177, 205))):
+    d.ellipse((730-r, 115-r, 730+r, 115+r), fill=col)
+d.ellipse((665, 50, 795, 180), fill=(221, 237, 250))
+d.polygon([(0,390),(1024,340),(1024,512),(0,512)], fill=(8,13,30))
+for x in range(0,1024,60):
+    h = 70 + ((x*17) % 150)
+    d.rectangle((x,390-h,x+42,390), fill=(12,22,48), outline=(38,105,135))
+    d.line((x+8,390-h+15,x+8,390-5), fill=(46,175,215), width=3)
+d.line((0,395,1024,345), fill=(60,213,245), width=5)
+d.text((55, 210), "NEON ECLIPSE", fill=(235,244,255), stroke_width=2, stroke_fill=(35,185,230))
+d.text((60, 275), "MOONLIT SIGNAL", fill=(113,218,245))
+cover.save(TITLE_DIR / "neon-eclipse.png")
+
+print(f"Generated original {DURATION:.2f}s Moonlit Signal instrumental, three charts and Story Mode title art.")
