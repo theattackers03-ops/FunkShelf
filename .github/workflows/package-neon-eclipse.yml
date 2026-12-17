@@ -30,6 +30,9 @@ jobs:
       - name: Generate original VFX strips
         run: python mods/NEON_ECLIPSE/tools/generate_vfx.py
 
+      - name: Generate aurora and rooftop reflection ambience
+        run: python mods/NEON_ECLIPSE/tools/generate_ambience.py
+
       - name: Generate original LUMA and VESPER character atlases
         run: python mods/NEON_ECLIPSE/tools/generate_characters.py
 
