@@ -1,30 +1,37 @@
 # NEON ECLIPSE
 
-Original Friday Night Funkin' V-Slice mod project by **broken_crown_1**.
+An original Friday Night Funkin' V-Slice mod project.
 
-## Target
-FNF 0.8.8 / V-Slice. The mod metadata is set to API version 0.8.8; it still must be loaded and tested against the exact game build before release.
+## Credits
+- **Developer / project creator:** broken_crown_1
+- **Mod title:** NEON ECLIPSE
+- **Target game:** Friday Night Funkin' 0.8.8 (V-Slice)
+- **Original characters:** LUMA and VESPER
+- **Original song concept:** Moonlit Signal
 
-## Included structure
-- _polymod_meta.json — mod metadata.
-- data/characters/luma.json — LUMA character definition (male redesign; name retained).
-- data/characters/vesper.json — VESPER character definition (male villain).
-- data/stages/moonlit_rooftop.json — Moonlit Rooftop stage layout scaffold.
-- characters/, stages/, audio/, gameplay/ — production documentation and asset plans.
+The credit line identifies the project developer. Any third-party references used for learning mod construction are not represented as original work.
 
-## Required assets still missing
-The Sparrow PNG/XML files for LUMA and VESPER are not included yet. Stage PNG layers are also missing. The instrumental, vocal stems, final chart and level metadata are not included. Therefore this is a structured development scaffold, not yet a playable mod.
+## Current contents
+- `_polymod_meta.json` — mod metadata and developer credit.
+- `data/characters/luma.json` and `vesper.json` — V-Slice character definitions.
+- `data/stages/moonlit_rooftop.json` — Moonlit Rooftop stage layout.
+- `tools/generate_stage_art.py` — generates five original PNG layers for the rooftop scene.
+- `characters/`, `stages/`, `audio/`, `gameplay/` — production specifications and animation/audio/chart plans.
 
-## Character art rules
-LUMA is a boy with short silver-lavender hair, midnight streetwear and cyan moonlight accents. Keep the name LUMA. VESPER remains the masked male villain with dark angular clothing and crimson signal details. Both are original designs; do not reuse or trace existing FNF characters.
+## Stage art
+The packaging workflow generates the sky, moon, clouds, city skyline, and rooftop layers into `images/stages/moonlit_rooftop/`. These are original procedural art assets made for this project.
 
-## Song
-Working title: Moonlit Signal. Compose a fully original song with a dreamy nocturnal mood. Do not sample, interpolate, or recreate any existing song titled Moonlight.
+## Character direction
+- **LUMA:** a boy with short silver-lavender hair, midnight streetwear, cyan moonlight accents, and a crescent microphone. Keep the name LUMA.
+- **VESPER:** masked male antagonist, dark angular outfit, magenta/crimson signal accents, and a red signal microphone.
 
-## Build checklist
-1. Add original transparent sprite frames and valid Sparrow PNG/XML atlases.
-2. Add all stage PNG layers referenced in the stage JSON.
-3. Compose and export Inst.ogg and character vocal OGG files.
-4. Create song metadata, chart and level listing using the Chart Editor for the exact game build.
-5. Test in FNF 0.8.8, fix missing assets/JSON errors, and play the full song.
-6. Package only after a clean load and full playthrough.
+Both designs must remain original and must not trace or reuse existing FNF character art.
+
+## Song direction
+**Moonlit Signal** is an original dreamy nocturnal electronic rhythm battle. It may use a broad atmospheric mood reference, but must not sample, interpolate, or recreate an existing song titled “Moonlight”.
+
+## Development status
+This repository currently contains a structured mod scaffold and a generator for the stage PNG layers. It is **not yet confirmed playable**. The final character Sparrow PNG/XML atlases, song audio, final chart/level metadata, and in-game validation are still required before calling it a finished playable release.
+
+## Build and package
+GitHub Actions validates JSON, generates the five stage layers, and packages the mod folder into a ZIP artifact. The artifact is a development build until all missing assets are added and the mod passes a full playthrough in the exact FNF 0.8.8 build.
