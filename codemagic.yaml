@@ -210,7 +210,7 @@ workflows:
               "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk",
               "releaseUrl": "https://funkshelf-download.pages.dev/"
           }
-          Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n")
+          Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
           print("Prepared website update metadata for " + data["versionName"])
           PY
           npx --yes wrangler@4 pages deploy docs --project-name=funkshelf-download --branch=main
