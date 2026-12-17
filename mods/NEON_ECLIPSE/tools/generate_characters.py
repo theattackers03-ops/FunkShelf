@@ -129,7 +129,7 @@ def make_atlas(kind):
             ("singUPmiss", f"{prefix} Up Miss", 1),
             ("singRIGHTmiss", f"{prefix} Right Miss", 1),
         ]
-    groups += [("victory", f"{prefix} Victory", 2), ("defeat", f"{prefix} Defeat", 2)]
+    groups += [("hey", f"{prefix} Hey", 2), ("cheer", f"{prefix} Cheer", 2), ("victory", f"{prefix} Victory", 2), ("defeat", f"{prefix} Defeat", 2)]
     frames = []
     for anim, frame_prefix, count in groups:
         for i in range(count):
