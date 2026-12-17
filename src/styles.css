@@ -1986,3 +1986,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .app-shell.nav-page-discover .section-heading{display:flex;flex-direction:column;align-items:stretch;gap:16px}
 .app-shell.nav-page-discover .mod-grid{padding-bottom:22px}
 .modal-backdrop{z-index:1000}
+
+
+/* Navigation destinations that use existing app panels become edge-to-edge screens. */
+.modal-backdrop.nav-fullscreen{position:fixed!important;inset:0!important;padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:var(--bg,#080611)!important;z-index:1000!important}
+.modal-backdrop.nav-fullscreen .modal{position:relative!important;width:100%!important;max-width:none!important;height:100%!important;max-height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:calc(22px + env(safe-area-inset-top,0px)) 16px calc(22px + env(safe-area-inset-bottom,0px))!important;border:0!important;border-radius:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
