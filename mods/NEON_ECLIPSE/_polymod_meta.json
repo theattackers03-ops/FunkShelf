@@ -1,8 +1,11 @@
 {
-  "title": "NEON ECLIPSE",
-  "description": "An original moonlit rooftop rhythm battle featuring LUMA and VESPER.",
+  "title": "NEON ECLIPSE: Moonlit Signal",
+  "description": "An original moonlit rooftop rhythm battle featuring LUMA and VESPER. Project identity: NEON ECLIPSE: Moonlit Signal.",
   "contributors": [
-    { "name": "broken_crown_1", "role": "Project creator and developer" }
+    {
+      "name": "broken_crown_1",
+      "role": "Project creator and developer"
+    }
   ],
   "api_version": "0.8.8",
   "mod_version": "0.1.0",
