@@ -138,6 +138,29 @@ jobs:
               print(f"OK Sparrow: {character} ({len(frames)} frames)")
           PY
 
+      - name: Generate package provenance and SHA-256 manifest
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path("mods/NEON_ECLIPSE")
+          entries = []
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.name != "PROVENANCE.json":
+                  digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                  entries.append({"path": path.relative_to(root).as_posix(), "sha256": digest})
+          provenance = {
+              "project": "NEON ECLIPSE: Moonlit Signal",
+              "creator": "broken_crown_1",
+              "version": "0.1.0-dev",
+              "target": "Friday Night Funkin' V-Slice 0.8.8",
+              "rights_notice": "RIGHTS_AND_ANTI_REUPLOAD.md",
+              "files": entries
+          }
+          (root / "PROVENANCE.json").write_text(json.dumps(provenance, indent=2), encoding="utf-8")
+          print(f"Recorded SHA-256 for {len(entries)} project files.")
+          PY
+
       - name: Build ZIP with install-ready folder layout
         run: |
           mkdir -p dist
