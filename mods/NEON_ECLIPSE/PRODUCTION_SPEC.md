@@ -2,49 +2,80 @@
 
 **Developer credit:** broken_crown_1  
 **Target engine:** Friday Night Funkin' 0.8.8 (V-Slice)  
-**Status:** pre-production; not yet a playable mod.
+**Status:** production scaffold; not yet a playable release.
 
 ## Creative direction
-An original cyberpunk rhythm battle set in a rain-soaked digital city. The visual target is polished, expressive pixel animation with strong silhouettes and readable poses. It may take broad quality cues from polished pixel-art rhythm mods, but all characters, sprites, backgrounds, music, lyrics, UI, and effects must be newly created.
+An original cinematic nocturnal rhythm battle in a rain-soaked neon city. The art direction uses deep black/navy foundations, cyan moonlight, restrained lavender and crimson accents. Pixel animation must have clean silhouettes, expressive poses and readable gameplay. All characters, sprites, backgrounds, music, UI, voices and effects must be original or properly licensed.
 
-## Cast
-- **broken_crown_1 (player):** black streetwear, cyan-blue edge light, headphones bearing a small crown mark, handheld microphone. Expressive confident stance; four directional singing poses, idle dance, miss/hurt, death, and victory states.
-- **Red Rival:** original red-and-black silhouette, sharp angular jacket, deep/rough fictional voice, four directional singing poses, idle, miss/hurt, defeat and victory states.
+## Canonical cast
+- **LUMA:** male protagonist; short silver-lavender hair, crescent hair clip, midnight streetwear, cyan moonlight accents and crescent microphone. Preserve the exact name LUMA.
+- **VESPER:** male masked antagonist; dark coat/angular clothing, crimson/plum signal accents and a distinct microphone.
+- Keep these two as the canonical characters throughout all metadata, art, charts and credits. Do not substitute older placeholder character names.
 
-## Stage and presentation
-- Animated futuristic city at night, layered parallax skyline, rain, neon signage, drifting particles and reflective floor.
-- Camera follows the active singer; restrained zooms and shake on strong beats.
-- Glitch intensity increases during the song, but note lanes and characters must remain readable.
-- Original FunkShelf-styled pause, results, retry, and HUD elements. Do not reuse copyrighted game UI artwork.
+## Story and song flow
+The story takes place on a rain-wet rooftop above a futuristic city. LUMA encounters VESPER as a strange signal interrupts the night. The battle escalates from a quiet exchange into a visual/audio signal storm, then resolves with a cinematic outro. Dialogue and cutscenes should be short, purposeful and skippable.
 
-## Gameplay and animation requirements
-- Four-lane chart with clear hit windows and calibrated scroll speed.
-- Character idle dance and directional singing animations must sync to the chart.
-- Include sing, miss/hurt, transition, death, retry, and victory states.
-- Death sequence: brief digital fracture, controlled pixel disintegration, stage fade, original sound cue, then a custom retry screen. Keep flashes optional/reduced for accessibility.
-- Mobile landscape first: large touch targets, safe margins, no clipped HUD, responsive scaling and performance-friendly particles.
+## Character animation requirements
+Each character needs:
+- Idle dance with multiple frames and smooth return-to-idle transitions.
+- Four directional singing animations with distinct poses and clear anticipation/recovery.
+- Miss/hurt and recovery animations; no permanent stuck pose after a miss.
+- Hey/cheer, intro, transition, defeat/death and victory animations.
+- Expression variants and secondary motion for hair, clothing, accessories and microphone.
+- Animation timing and offsets verified in-game against the actual Sparrow atlas.
 
-## Audio and rights
-The final track must be a newly composed and recorded work: original melody, arrangement, lyrics, instrumental stems, and fictional vocal performances. Do not sample, remix, reproduce, or imitate the recording or identifiable melody/lyrics of “Moonlight” by XXXTENTACION. A broad dark, nocturnal, melodic-rap mood is acceptable. Do not clone or imitate any real singer's voice. Obtain written permissions for any third-party material before distribution.
+## Stage and visual effects
+### Layered environment
+- Deep navy star field, large pale moon and soft halo.
+- Two cloud layers moving at different parallax speeds.
+- Distant and mid-distance neon skyline with restrained animated windows/signage.
+- Rooftop fence, vents, antennas, utility objects and wet reflective floor.
+- Optional foreground rain and particles, never obscuring receptors, notes or character faces.
+
+### Beat-reactive effects
+- Gentle moon-halo breathing and cloud drift throughout the song.
+- Rain streaks and puddle reflections with subtle beat response.
+- Cyan/crimson rim-light pulses when each character takes a turn.
+- Small particles, sparks and signal fragments on selected strong beats and combo milestones.
+- Brief glitch distortion at section transitions and a stronger controlled signal burst at the climax.
+- Camera follow, restrained beat zoom and short impact shake; no disorienting constant movement.
+- Song-end visual payoff and fade into results.
+
+### Accessibility and performance
+- Reduced-flash / reduced-effects option.
+- Never use rapid full-screen flashing; avoid high-contrast strobing.
+- Keep note lanes, receptors, HUD and faces legible at all times.
+- Cap particles, use efficient layered textures and profile memory/performance on Android landscape.
+
+## Gameplay and chart design
+- Four-lane chart calibrated against the final audio, never placeholder BPM/timestamps.
+- Easy, Normal and Hard difficulties only if each is properly authored and tested.
+- Call-and-response phrases between LUMA and VESPER.
+- Gradual density curve, rests, readable holds and a challenging but fair climax.
+- Distinct feedback for perfect/good/miss, combo milestones and section changes.
+- Validate audio offsets, note timing, sustain handling, end events and touch input.
+
+## Music and sound
+The working track is **Moonlit Signal**. Compose an original melody, harmony, bass, drums, lyrics (if any), and fictional vocal performances. Do not sample, interpolate, recreate or imitate any identifiable melody, lyrics, recording or vocal cadence from existing songs. Do not clone real singers' voices.
+- Export a mastered stereo mix and separate instrumental/vocal stems.
+- Add original UI selection/click cues and gameplay feedback sounds.
+- Optional per-mod menu preview should use a short approved excerpt of the mod's own track. It belongs to FNF's mod-selection/menu integration only if the exact 0.8.8 API supports it; it is not a FunkShelf feature.
+- Ensure previews stop cleanly when another mod is selected or gameplay begins.
+
+## Presentation
+- Original title/intro presentation, short story scenes, transitions and credits.
+- Cohesive pause, retry, results and end-of-song screens where supported by V-Slice.
+- Clear settings for effects intensity and reduced flashes.
+- Consistent typography, iconography and sound design.
 
 ## Build and release gates
-1. Finish original character concept art and create correctly sliced sprite atlases with documented frame names.
-2. Record original vocals and produce instrumental + vocal stems.
-3. Implement the V-Slice song metadata, chart, stage, scripts, and custom UI against the exact 0.8.8 format.
-4. Validate every asset path and metadata file.
-5. Test in FNF 0.8.8 on desktop, then test Android landscape touch controls and multiple screen ratios.
-6. Publish only after rights review and a successful playable build.
+1. Finish and export original character Sparrow atlases and stage/UI assets.
+2. Compose, record and export the original track and sound effects.
+3. Implement V-Slice song metadata, chart, stage, scripts and supported presentation hooks.
+4. Verify every path and metadata field against the exact FNF 0.8.8 build.
+5. Play every chart from start to finish and fix all animation/audio/gameplay issues.
+6. Test Android landscape controls, safe areas, memory and performance on multiple screen ratios.
+7. Publish only after rights review and successful testing.
 
 ## Current limitations
-This specification is not a mod package and does not claim compatibility. No playable ZIP, completed sprite atlas, finished audio, or verified 0.8.8 build exists yet.
-
-## Moonlit visual direction — inspired by the broad mood of “Moonlight”
-The stage should evoke a dreamy, lonely, nocturnal atmosphere without copying the song's recording, melody, lyrics, vocal cadence, or recognizable arrangement.
-
-- Place a large luminous full moon high in the background as the main visual focal point.
-- Use layered indigo and midnight-blue clouds, distant stars, and a futuristic city skyline with restrained cyan and violet window lights.
-- Set the battle on a rain-wet rooftop or elevated platform; reflections should shimmer subtly with the beat.
-- Add slow cloud drift, sparse falling rain, a few floating light particles, and gentle moon-halo pulses. Keep motion calm during verses and let the skyline/glitch accents intensify only at the climax.
-- Use moonlight as a cool rim light on both characters: cyan-blue on broken_crown_1 and muted crimson-violet on Red Rival.
-- Keep the moon visible and unobstructed during gameplay; avoid bright flashes or visual clutter over the note lanes.
-- The emotional direction is wistful, late-night, atmospheric, and melodic, while all music and story content remain original.
+This specification is a production plan, not a finished mod. The current repository scaffold does not yet contain final character atlases, finished music/vocals, final chart data, all stage assets or verified in-game integration. Do not describe it as complete until those release gates pass.
