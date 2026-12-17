@@ -59,6 +59,49 @@ jobs:
               print(f"OK JSON: {path}")
           PY
 
+      - name: Validate V-Slice song, chart, level and asset references
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          root = Path("mods/NEON_ECLIPSE")
+          song_id = "moonlit-signal"
+          data = root / "data" / "songs" / song_id
+          meta = json.loads((data / f"{song_id}-metadata.json").read_text())
+          chart = json.loads((data / f"{song_id}-chart.json").read_text())
+          level = json.loads((root / "data/levels/neon-eclipse.json").read_text())
+          duration = float(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries", "format=duration",
+              "-of", "default=noprint_wrappers=1:nokey=1",
+              str(root / "songs" / song_id / "Inst.ogg")
+          ], text=True).strip())
+          difficulties = meta["playData"]["difficulties"]
+          if not all(diff in chart["notes"] for diff in difficulties):
+              raise SystemExit("A metadata difficulty is missing from chart.notes")
+          if song_id not in level["songs"]:
+              raise SystemExit("Story Mode level does not include Moonlit Signal")
+          if meta["playData"]["stage"] != "moonlit_rooftop":
+              raise SystemExit("Song metadata references the wrong stage")
+          if meta["playData"].get("album") != "neon-eclipse":
+              raise SystemExit("Song metadata does not reference its Freeplay album")
+          for diff in difficulties:
+              notes = chart["notes"][diff]
+              times = [float(note["t"]) for note in notes]
+              if times != sorted(times):
+                  raise SystemExit(f"{diff} notes are not time-sorted")
+              for note in notes:
+                  if not 0 <= int(note["d"]) <= 3:
+                      raise SystemExit(f"Invalid lane in {diff}: {note}")
+                  if not 0 <= float(note["t"]) < duration * 1000:
+                      raise SystemExit(f"Note outside audio duration in {diff}: {note}")
+          album = json.loads((root / "data/ui/freeplay/albums/neon-eclipse.json").read_text())
+          for key in ("albumArtAsset", "albumTitleAsset"):
+              asset = root / "images" / (album[key] + ".png")
+              if not asset.is_file():
+                  raise SystemExit(f"Missing Freeplay album image: {asset}")
+          print(f"OK V-Slice references: {duration:.2f}s, {len(difficulties)} difficulties")
+          PY
+
       - name: Validate generated images and Sparrow atlases
         run: |
           python - <<'PY'
