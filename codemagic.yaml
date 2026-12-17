@@ -1,0 +1,99 @@
+workflows:
+  funkshelf-android:
+    name: FunkShelf Android APK
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      node: 24
+      java: 21
+      vars:
+        VITE_SUPABASE_URL: "https://ydwrsqhmervtmyiykesf.supabase.co"
+        VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_JrELecZ8RyjQH8UEV-ZDdQ_kRtPnTbZ"
+    cache:
+      cache_paths:
+        - $HOME/.gradle/caches
+        - $CM_BUILD_DIR/node_modules
+    scripts:
+      - name: Extract FunkShelf launcher icon artwork
+        script: |
+          set -e
+          test -f FunkShelf-48-launcher-icons.zip
+          unzip -o FunkShelf-48-launcher-icons.zip -d .
+          test "$(find assets/launcher-icon-source -maxdepth 1 -name 'fs_launcher_*.png' | wc -l)" -eq 48
+      - name: Install JavaScript dependencies
+        script: npm install
+      - name: Build FunkShelf web application
+        script: npm run build
+      - name: Create Android project
+        script: npx cap add android
+      - name: Configure native notification icon
+        script: python3 scripts/setup-notification-icon.py
+      - name: Configure notification sound
+        script: python3 scripts/setup-notification-sound.py
+      - name: Add native Wi-Fi settings action
+        script: python3 scripts/setup-wifi-settings.py
+      - name: Add native APK installer
+        script: python3 scripts/setup-apk-installer.py
+      - name: Add native media gallery
+        script: python3 scripts/setup-media-gallery.py
+      - name: Add native background downloads
+        script: python3 scripts/setup-background-downloads.py
+      - name: Sync Capacitor plugins
+        script: npx cap sync android
+      - name: Verify native plugin registration
+        script: |
+          set -e
+          PLUGIN="$(find android/app/src/main/java -name BackgroundDownloadsPlugin.java -print -quit)"
+          ACTIVITY="$(find android/app/src/main/java -name MainActivity.java -print -quit)"
+          test -n "$PLUGIN" && test -s "$PLUGIN"
+          test -n "$ACTIVITY" && grep -q 'registerPlugin(BackgroundDownloadsPlugin.class);' "$ACTIVITY"
+          grep -q '@CapacitorPlugin(name = "BackgroundDownloads")' "$PLUGIN"
+          GALLERY="$(find android/app/src/main/java -name MediaGalleryPlugin.java -print -quit)"
+          test -n "$GALLERY" && test -s "$GALLERY"
+          grep -q 'registerPlugin(MediaGalleryPlugin.class);' "$ACTIVITY"
+          grep -q '@CapacitorPlugin(name = "MediaGallery"' "$GALLERY"
+      - name: Apply FunkShelf Android system bar colors
+        script: python3 scripts/setup-system-bars.py
+      - name: Generate launcher icon choices
+        script: python3 scripts/setup-launcher-icons.py
+      - name: Register native Capacitor plugins
+        script: python3 scripts/register-native-plugins.py
+      - name: Reapply system bar colors after plugin registration
+        script: python3 scripts/setup-system-bars.py
+      - name: Rebuild web assets
+        script: npm run build
+      - name: Sync final app assets
+        script: npx cap sync android
+      - name: Add microphone, camera, and OAuth callback configuration
+        script: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          for permission in [
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+              "android.permission.CAMERA",
+          ]:
+              if f'android:name="{permission}"' not in s:
+                  line = f'    <uses-permission android:name="{permission}" />'
+                  s, count = re.subn(r'(<manifest[^>]*>)', lambda m: m.group(1) + "\\n" + line, s, count=1)
+                  if count != 1:
+                      raise SystemExit(f"Could not add {permission}")
+          intent = '''\\n                <intent-filter>\\n                    <action android:name="android.intent.action.VIEW" />\\n                    <category android:name="android.intent.category.DEFAULT" />\\n                    <category android:name="android.intent.category.BROWSABLE" />\\n                    <data android:scheme="com.funkshelf.app" android:host="auth" android:path="/callback" />\\n                </intent-filter>'''
+          if 'android:scheme="com.funkshelf.app"' not in s:
+              s, count = re.subn(r'(</activity>)', lambda m: intent + "\\n            " + m.group(1), s, count=1)
+              if count != 1:
+                  raise SystemExit("Could not register OAuth callback")
+          p.write_text(s)
+          PY
+      - name: Set Android SDK location
+        script: echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
+      - name: Build installable Android APK
+        script: |
+          cd android
+          ./gradlew clean assembleDebug
+    artifacts:
+      - android/app/build/outputs/apk/debug/*.apk
+      - android/app/build/outputs/mapping/**/mapping.txt
