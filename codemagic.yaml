@@ -4,6 +4,8 @@ workflows:
     max_build_duration: 120
     instance_type: mac_mini_m2
     environment:
+      groups:
+        - android_signing
       node: 24
       java: 21
       vars:
@@ -90,10 +92,91 @@ workflows:
           PY
       - name: Set Android SDK location
         script: echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
-      - name: Build installable Android APK
+      - name: Restore and verify the existing FunkShelf signing key
+        script: |
+          set -e
+          test -n "$ANDROID_KEYSTORE_BASE64" || { echo "ANDROID_KEYSTORE_BASE64 is missing from android_signing"; exit 1; }
+          mkdir -p "$HOME/.android"
+          export KEYSTORE_PATH="$HOME/.android/debug.keystore"
+          python3 - <<'PY'
+          import base64, os
+          raw = os.environ["ANDROID_KEYSTORE_BASE64"].strip()
+          data = base64.b64decode(raw, validate=False)
+          if not data:
+              raise SystemExit("Decoded signing keystore is empty")
+          open(os.environ["KEYSTORE_PATH"], "wb").write(data)
+          print("Signing keystore decoded.")
+          PY
+          keytool -list -keystore "$KEYSTORE_PATH" -storepass android -alias androiddebugkey >/dev/null
+          echo "Existing FunkShelf signing key verified."
+      - name: Set compatible Android release version
+        script: |
+          set -e
+          VERSION_CODE=$((547 + BUILD_NUMBER))
+          VERSION_NAME="1.1.$VERSION_CODE"
+          export VERSION_CODE VERSION_NAME
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          s, c1 = re.subn(r'(?m)^(\\s*versionCode\\s+)\\d+\\s*, lambda m: m.group(1) + os.environ["VERSION_CODE"], s)
+          s, c2 = re.subn(r'(?m)^(\\s*versionName\\s+)[\\"\'].*?[\\"\']\\s*, lambda m: m.group(1) + '"' + os.environ["VERSION_NAME"] + '"', s)
+          if c1 != 1 or c2 != 1:
+              raise SystemExit(f"Could not safely set Android version (versionCode matches={c1}, versionName matches={c2})")
+          p.write_text(s)
+          print("Configured version " + os.environ["VERSION_NAME"])
+          PY
+      - name: Configure Release signing with the existing FunkShelf key
+        script: |
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          marker = "// FunkShelf release signing configuration"
+          if marker not in s:
+              s += """
+          
+          // FunkShelf release signing configuration
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file(System.getProperty('user.home') + '/.android/debug.keystore')
+                      storePassword 'android'
+                      keyAlias 'androiddebugkey'
+                      keyPassword 'android'
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          """
+              p.write_text(s)
+          PY
+      - name: Build signed Android Release APK
         script: |
           cd android
-          ./gradlew clean assembleDebug
+          ./gradlew clean assembleRelease
+      - name: Verify Release APK package, version, and signature
+        script: |
+          set -e
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          AAPT="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          APKSIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          test -x "$APKSIGNER"
+          BADGING="$("$AAPT" dump badging "$APK")"
+          grep -F "name='com.funkshelf.app' versionCode='$(($((547 + BUILD_NUMBER))))' versionName='1.1.$(($((547 + BUILD_NUMBER))))'" <<< "$BADGING"
+          if grep -q '^application-debuggable' <<< "$BADGING"; then
+            echo "Release APK is marked debuggable."
+            exit 1
+          fi
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
     artifacts:
-      - android/app/build/outputs/apk/debug/*.apk
+      - android/app/build/outputs/apk/release/*.apk
       - android/app/build/outputs/mapping/**/mapping.txt
