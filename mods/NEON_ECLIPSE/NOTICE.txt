@@ -1,0 +1,9 @@
+NEON ECLIPSE: Moonlit Signal
+Project creator/developer: broken_crown_1
+Version: 0.1.0-dev
+Target: Friday Night Funkin' V-Slice 0.8.8
+
+Original project materials are not licensed for re-upload, mirroring, repackaging, redistribution, or use in another mod without prior written permission from the relevant rights holder(s).
+See RIGHTS_AND_ANTI_REUPLOAD.md for scope and limitations.
+
+This notice does not claim ownership of Friday Night Funkin' or third-party materials. Their respective licences remain applicable.
