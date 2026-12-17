@@ -56,5 +56,24 @@ for frame in range(FRAMES):
         r = 1 + (i % 3)
         d.ellipse((x-r, y-r, x+r, y+r), fill=(120, 225, 255, 65 + (i % 4) * 35))
     sheet.alpha_composite(cell, (frame*CELL, 0))
-sheet.save(Path("mods/NEON_ECLIPSE/images/effects/ambient_fireflies_strip.png"))
-print("Generated aurora veil, puddle reflections, and ambient firefly animation strip.")
+sheet_path = Path("mods/NEON_ECLIPSE/images/effects/ambient_fireflies_strip.png")
+sheet.save(sheet_path)
+
+# Export Sparrow metadata so the ambient strip is a real looping V-Slice prop.
+from xml.etree.ElementTree import Element, SubElement, ElementTree
+atlas = Element("TextureAtlas", imagePath=sheet_path.name)
+for frame in range(FRAMES):
+    SubElement(
+        atlas, "SubTexture",
+        name=f"firefly{frame:04d}",
+        x=str(frame * CELL), y="0",
+        width=str(CELL), height=str(CELL),
+        frameX="0", frameY="0",
+        frameWidth=str(CELL), frameHeight=str(CELL)
+    )
+ElementTree(atlas).write(
+    sheet_path.with_suffix(".xml"),
+    encoding="utf-8",
+    xml_declaration=True
+)
+print("Generated aurora veil, puddle reflections, and an 8-frame animated firefly Sparrow prop.")
