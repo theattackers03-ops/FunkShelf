@@ -121,6 +121,38 @@
         1,
         1
       ]
+    },
+    {
+      "name": "ambient-fireflies",
+      "assetPath": "effects/ambient_fireflies_strip",
+      "position": [
+        -80,
+        180
+      ],
+      "zIndex": 11,
+      "scale": [
+        1,
+        1
+      ],
+      "scroll": [
+        0.28,
+        0.28
+      ],
+      "animType": "sparrow",
+      "startingAnimation": "idle",
+      "danceEvery": 0,
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "firefly",
+          "frameRate": 12,
+          "looped": true,
+          "offsets": [
+            0,
+            0
+          ]
+        }
+      ]
     }
   ],
   "characters": {
