@@ -187,6 +187,33 @@ workflows:
             exit 1
           fi
           "$APKSIGNER" verify --verbose --print-certs "$APK"
+      - name: Publish APK and update metadata to FunkShelf website
+        script: |
+          set -e
+          VERSION_CODE=$((547 + BUILD_NUMBER))
+          VERSION_NAME="1.1.$VERSION_CODE"
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN in android_signing"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing CLOUDFLARE_ACCOUNT_ID in android_signing"; exit 1; }
+          mkdir -p docs
+          cp "$APK" docs/FunkShelf.apk
+          export VERSION_CODE VERSION_NAME
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = {
+              "app": "FunkShelf",
+              "channel": "stable",
+              "versionName": os.environ["VERSION_NAME"],
+              "versionCode": int(os.environ["VERSION_CODE"]),
+              "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk",
+              "releaseUrl": "https://funkshelf-download.pages.dev/"
+          }
+          Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n")
+          print("Prepared website update metadata for " + data["versionName"])
+          PY
+          npx --yes wrangler@4 pages deploy docs --project-name=funkshelf-download --branch=main
     artifacts:
       - android/app/build/outputs/apk/release/*.apk
       - android/app/build/outputs/mapping/**/mapping.txt
