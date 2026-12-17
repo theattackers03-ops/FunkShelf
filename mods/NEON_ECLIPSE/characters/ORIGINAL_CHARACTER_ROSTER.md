@@ -4,12 +4,12 @@
 **Target:** FNF 0.8.8 V-Slice  
 **Status:** original character concepts approved as direction; sprite atlases and engine integration pending.
 
-Both characters are original male characters created for NEON ECLIPSE. They must not reuse Friday Night Funkin' characters, silhouettes, outfits, names, poses, or sprite assets. Microphones are rhythm-battle props only.
+Both characters are original male characters created for NEON ECLIPSE. They must not reuse Friday Night Funkin' characters, silhouettes, outfits, poses, or sprite assets. Microphones are rhythm-battle props only.
 
-## Character 1 — LUNAR (moonlit challenger)
-- Gender: boy / male.
+## Character 1 — LUMA (moonlit challenger)
+- Gender: boy / male. LUMA keeps the original name; only the character's gender and visual design have changed.
 - Role: mysterious performer appearing on the rooftop beneath the full moon.
-- Silhouette: messy silver-lavender hair with a crescent clip, oversized midnight jacket, layered streetwear trousers, high-top boots; clearly distinct from existing FNF protagonists.
+- Silhouette: messy silver-lavender short hair with a crescent clip, youthful masculine face and build, oversized midnight jacket, streetwear trousers and high-top boots. No skirt, dress, or feminine silhouette.
 - Palette: moon silver, midnight navy, icy cyan and restrained violet.
 - Signature prop: custom microphone with a crescent-shaped grille.
 - Personality: calm, observant and quietly determined.
@@ -17,7 +17,7 @@ Both characters are original male characters created for NEON ECLIPSE. They must
 
 ## Character 2 — VESPER (signal-breaker rival)
 - Gender: boy / male.
-- Role: masked rooftop signal-breaker who challenges Lunar.
+- Role: masked rooftop signal-breaker who challenges LUMA.
 - Silhouette: angular oversized coat with split tails, high collar, asymmetrical hood and narrow antenna-like ornament; spiky dark hair with magenta highlights and a distinct masked face.
 - Palette: charcoal, deep plum, crimson and hot-pink signal accents.
 - Signature prop: angular microphone with a pulsing red signal ring.
@@ -34,7 +34,7 @@ Both characters are original male characters created for NEON ECLIPSE. They must
 - Concept posters are visual references only; they are not sprite sheets and cannot be loaded as playable characters.
 
 ## Next production gates
-- [ ] Approve Lunar and Vesper turnaround sketches.
+- [ ] Approve LUMA and VESPER turnaround sketches.
 - [ ] Draw neutral idle pose for each.
 - [ ] Draw four singing poses per character.
 - [ ] Draw miss, victory and defeat poses.
