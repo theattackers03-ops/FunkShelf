@@ -115,5 +115,19 @@ else:
     )
 if "registerPlugin(BackgroundDownloadsPlugin.class);" not in source:
     raise SystemExit("Could not register BackgroundDownloadsPlugin")
+if source.count("registerPlugin(BackgroundDownloadsPlugin.class);") != 1:
+    raise SystemExit("BackgroundDownloadsPlugin must be registered exactly once")
+if "public class MainActivity extends BridgeActivity" not in source:
+    raise SystemExit("MainActivity is not a Capacitor BridgeActivity")
 activity.write_text(source)
-print("Registered Android DownloadManager integration for persistent background downloads.")
+plugin_source = plugin.read_text()
+required_plugin_markers = [
+    '@CapacitorPlugin(name = "BackgroundDownloads")',
+    "public class BackgroundDownloadsPlugin extends Plugin",
+    "public void enqueueDownload(PluginCall call)",
+    "public void getDownloadStatus(PluginCall call)",
+]
+missing = [marker for marker in required_plugin_markers if marker not in plugin_source]
+if missing:
+    raise SystemExit("Generated BackgroundDownloads plugin is incomplete: " + ", ".join(missing))
+print(f"Registered and verified BackgroundDownloads in {activity}; native DownloadManager plugin source is complete.")
