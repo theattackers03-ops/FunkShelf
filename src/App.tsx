@@ -22,7 +22,7 @@ const isAdminUser = (candidate:any) => Boolean(candidate?.id && DEVELOPER_USER_I
 const DEVELOPER_THEME_IDS = ["theme-blue"] as const;
 const THEME_NAMES:Record<string,{ar:string;en:string}>= {"purple-classic":{ar:"البنفسجي الكلاسيكي",en:"Classic Purple"},"theme-red":{ar:"الأحمر",en:"Red"},"theme-blue":{ar:"الأزرق الليلي الخاص",en:"Private Night Blue"},"theme-cyan":{ar:"السماوي",en:"Cyan"},"theme-green":{ar:"الأخضر",en:"Green"},"theme-orange":{ar:"البرتقالي",en:"Orange"},"theme-yellow":{ar:"الأصفر",en:"Yellow"},"theme-pink":{ar:"الوردي",en:"Pink"},"theme-violet":{ar:"البنفسجي",en:"Violet"},"theme-white":{ar:"الأبيض",en:"White"},"theme-black":{ar:"الأسود",en:"Black"},"theme-black-gold":{ar:"الأسود والذهبي",en:"Black & Gold"},"theme-ocean":{ar:"المحيط",en:"Ocean"},"theme-sunset":{ar:"الغروب",en:"Sunset"},"theme-neon":{ar:"نيون",en:"Neon"},"theme-rainbow":{ar:"قوس قزح",en:"Rainbow"},"theme-galaxy":{ar:"المجرة",en:"Galaxy"},"theme-fire":{ar:"النار",en:"Fire"},"theme-gray":{ar:"الرمادي",en:"Gray"},"theme-silver":{ar:"الفضي",en:"Silver"},"theme-gold":{ar:"الذهبي",en:"Gold"},"theme-rose-gold":{ar:"الذهبي الوردي",en:"Rose Gold"},"theme-ice":{ar:"الجليدي",en:"Ice"},"theme-crimson":{ar:"قرمزي",en:"Crimson"},"theme-teal":{ar:"تركوازي",en:"Teal"},"theme-midnight":{ar:"منتصف الليل",en:"Midnight"},"theme-lavender":{ar:"لافندر",en:"Lavender"},"theme-coral":{ar:"مرجاني",en:"Coral"}};
 
-type Mod = {id:string;title:string;creator:string;category:string;description:string;image:string;downloads:string;tag:string;storagePath:string|null;sourceUrl:string|null;previewAudioUrl:string|null;gameVersion:string;likeCount:number;ratingAverage:number;ratingCount:number};
+type Mod = {id:string;title:string;creator:string;category:string;description:string;image:string;downloads:string;tag:string;storagePath:string|null;boxFileId:string|null;storageProvider:string;sourceUrl:string|null;previewAudioUrl:string|null;gameVersion:string;likeCount:number;ratingAverage:number;ratingCount:number};
 type NotificationPreferences = { app_updates:boolean; new_mods:boolean; messages:boolean; friend_requests:boolean; announcements:boolean; points:boolean };
 const DEFAULT_NOTIFICATION_PREFERENCES:NotificationPreferences = { app_updates:true, new_mods:true, messages:true, friend_requests:true, announcements:true, points:true };
 const APP_THEME_PALETTES:Record<string,{lime:string;pink:string;line:string;panel2:string;neon:string;bg?:string;panel?:string;muted?:string;text?:string}>={
@@ -333,20 +333,33 @@ export default function App(){
   const row={title:String(form.get("title")||""),creator:String(form.get("creator")||""),category:String(form.get("category")||"Original"),description:String(form.get("description")||""),cover_image:String(form.get("cover")||"")||null,preview_audio_url:String(form.get("preview_audio_url")||"")||null,download_url:String(form.get("source")||"")||null,source_url:String(form.get("source")||"")||null,redistribution_license:String(form.get("license")||""),game_version:String(form.get("game_version")||"0.8.8"),engine:String(form.get("engine")||"V-Slice"),platforms:[String(form.get("platform")||"Android")],status:"pending",is_archived:false};
   const {data:created,error}=await supabase.from("mods").insert(row).select("id").single();
   if(error||!created){setNotice(error?.message??tx("تعذر إنشاء سجل المود.","Could not create the mod record."));return;}
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=String(created.id)+"/"+safeName;
-  const upload=await supabase.storage.from("mod-packages").upload(path,file,{contentType:"application/zip",upsert:false});
-  if(upload.error){setNotice(tx("تم إنشاء السجل لكن فشل رفع ZIP: ","The record was created, but the ZIP upload failed: ")+upload.error.message);return;}
-  const {error:publishError}=await supabase.from("mods").update({storage_path:path,status:"approved"}).eq("id",created.id);
-  if(publishError){setNotice(tx("تم رفع الحزمة لكن لم تُنشر: ","The package was uploaded, but publishing failed: ")+publishError.message);return;}
+  try{
+   const {data:sessionData}=await supabase.auth.getSession();const accessToken=sessionData.session?.access_token;if(!accessToken)throw new Error("Authentication session expired.");
+   const edgeUrl=supabase.supabaseUrl+"/functions/v1/box-storage";const edgeHeaders={"Authorization":"Bearer "+accessToken,"apikey":supabase.supabaseKey,"Content-Type":"application/json"};
+   const startResponse=await fetch(edgeUrl,{method:"POST",headers:edgeHeaders,body:JSON.stringify({action:"upload_session",file_name:file.name,file_size:file.size})});
+   const startData=await startResponse.json();if(!startResponse.ok||!startData.session_id)throw new Error(startData.error||"Could not start Box upload.");
+   const partSize=Number(startData.part_size);if(!Number.isSafeInteger(partSize)||partSize<=0||partSize>9*1024*1024)throw new Error("Box returned an unsupported upload part size.");
+   const parts:any[]=[];
+   for(let offset=0;offset<file.size;offset+=partSize){
+    const chunk=file.slice(offset,Math.min(file.size,offset+partSize));const bytes=await chunk.arrayBuffer();const digestBytes=new Uint8Array(await crypto.subtle.digest("SHA-1",bytes));const digest=btoa(String.fromCharCode(...digestBytes));
+    const partResponse=await fetch(edgeUrl,{method:"POST",headers:{"Authorization":"Bearer "+accessToken,"apikey":supabase.supabaseKey,"Content-Type":"application/octet-stream","x-box-action":"upload_part","x-box-session":startData.session_id,"x-box-offset":String(offset),"x-box-total":String(file.size),"x-box-digest":digest},body:bytes});
+    const partData=await partResponse.json();if(!partResponse.ok||!partData.part_id)throw new Error(partData.error||"A Box upload part failed.");parts.push(partData);
+   }
+   const wholeDigestBytes=new Uint8Array(await crypto.subtle.digest("SHA-1",await file.arrayBuffer()));const wholeDigest=btoa(String.fromCharCode(...wholeDigestBytes));
+   const commitResponse=await fetch(edgeUrl,{method:"POST",headers:edgeHeaders,body:JSON.stringify({action:"upload_commit",session_id:startData.session_id,parts,digest:wholeDigest})});
+   const commitData=await commitResponse.json();if(!commitResponse.ok||!commitData.file_id)throw new Error(commitData.error||"Box could not finish the upload.");
+   const {error:publishError}=await supabase.from("mods").update({box_file_id:commitData.file_id,box_folder_id:commitData.folder_id,storage_provider:"box",storage_path:null,status:"approved"}).eq("id",created.id);
+   if(publishError)throw new Error("File uploaded to Box, but the mod record could not be published: "+publishError.message);
+  }catch(uploadError){setNotice(tx("فشل رفع الحزمة إلى Box: ","Box package upload failed: ")+(uploadError instanceof Error?uploadError.message:"Unknown error"));return;}
   setNotice(tx("تم نشر المود وحزمة ZIP بعد تأكيد صلاحية إعادة التوزيع.","The mod and ZIP package were published after redistribution permission was confirmed."));void supabase.functions.invoke("send-push-notification",{body:{kind:"new_mod",title:"New mod in FunkShelf",body:row.title,title_ar:"مود جديد في FunkShelf",body_ar:row.title,title_en:"New mod in FunkShelf",body_en:row.title}}).then(({error})=>{if(error)console.warn("New-mod push failed",error.message);});formElement.reset();await loadMods();
  }
  async function loadMods(){
   if(!supabase)return;
-  const {data}=await supabase.from("mods").select("id,title,creator,category,description,cover_image,preview_audio_url,download_count,featured,game_version,engine,platforms,storage_path,source_url,download_url").eq("status","approved").eq("is_archived",false).eq("game_version","0.8.8").contains("platforms",["Android"]).or("storage_path.not.is.null,slug.eq.neon-eclipse-moonlit-signal").order("created_at",{ascending:false});
+  const {data}=await supabase.from("mods").select("id,title,creator,category,description,cover_image,preview_audio_url,download_count,featured,game_version,engine,platforms,storage_path,box_file_id,storage_provider,source_url,download_url").eq("status","approved").eq("is_archived",false).eq("game_version","0.8.8").contains("platforms",["Android"]).or("storage_path.not.is.null,slug.eq.neon-eclipse-moonlit-signal").order("created_at",{ascending:false});
   if(!data)return;
   const ids=data.map((m:any)=>m.id);
   const [{data:likes},{data:ratings}]=ids.length?await Promise.all([supabase.from("mod_likes").select("mod_id,user_id").in("mod_id",ids),supabase.from("mod_ratings").select("mod_id,rating,user_id").in("mod_id",ids)]):[{data:[]},{data:[]}];
-  const next=data.map((m:any)=>{const ml=(likes??[]).filter((x:any)=>x.mod_id===m.id);const mr=(ratings??[]).filter((x:any)=>x.mod_id===m.id);return {id:m.id,title:m.title,creator:m.creator,category:m.category,description:m.description??"",image:m.cover_image??"",downloads:String(m.download_count??0),tag:!m.storage_path?"IN DEVELOPMENT":m.featured?"FEATURED":"COMMUNITY",storagePath:m.storage_path??null,sourceUrl:m.source_url||m.download_url||null,previewAudioUrl:m.preview_audio_url??null,gameVersion:m.game_version||"0.8.8",likeCount:ml.length,ratingAverage:mr.length?mr.reduce((s:number,x:any)=>s+Number(x.rating),0)/mr.length:0,ratingCount:mr.length};});
+  const next=data.map((m:any)=>{const ml=(likes??[]).filter((x:any)=>x.mod_id===m.id);const mr=(ratings??[]).filter((x:any)=>x.mod_id===m.id);return {id:m.id,title:m.title,creator:m.creator,category:m.category,description:m.description??"",image:m.cover_image??"",downloads:String(m.download_count??0),tag:!m.storage_path?"IN DEVELOPMENT":m.featured?"FEATURED":"COMMUNITY",storagePath:m.storage_path??null,boxFileId:m.box_file_id??null,storageProvider:m.storage_provider||'supabase',sourceUrl:m.source_url||m.download_url||null,previewAudioUrl:m.preview_audio_url??null,gameVersion:m.game_version||"0.8.8",likeCount:ml.length,ratingAverage:mr.length?mr.reduce((s:number,x:any)=>s+Number(x.rating),0)/mr.length:0,ratingCount:mr.length};});
   setMods(next);if(user?.id)setLikedModIds((likes??[]).filter((x:any)=>x.user_id===user.id).map((x:any)=>x.mod_id));
  }
  async function downloadMod(mod:Mod){
@@ -357,8 +370,16 @@ export default function App(){
   let progressHandle:{remove:()=>Promise<void>}|null=null;
   setModDownload({title:mod.title,progress:0});
   try{
-   const {data,error}=await supabase.storage.from("mod-packages").createSignedUrl(mod.storagePath,600,{download:true});
-   if(error||!data?.signedUrl)throw new Error(error?.message??tx("تعذر إنشاء رابط التنزيل الآمن.","Could not create a secure download URL."));
+   let downloadUrl:string;
+   if(mod.boxFileId){
+    const {data,error}=await supabase.functions.invoke("box-storage",{body:{action:"download_url",file_id:mod.boxFileId}});
+    if(error||!data?.download_url)throw new Error(data?.error||error?.message||tx("تعذر إنشاء رابط تنزيل Box الآمن.","Could not create a secure Box download URL."));
+    downloadUrl=data.download_url;
+   }else{
+    const {data,error}=await supabase.storage.from("mod-packages").createSignedUrl(mod.storagePath!,600,{download:true});
+    if(error||!data?.signedUrl)throw new Error(error?.message??tx("تعذر إنشاء رابط التنزيل الآمن.","Could not create a secure download URL."));
+    downloadUrl=data.signedUrl;
+   }
    if(Capacitor.isNativePlatform()){
     const filePath=`funkshelf/mods/${mod.id}.zip`;
     await Filesystem.mkdir({directory:Directory.Data,path:"funkshelf/mods",recursive:true});
@@ -367,11 +388,11 @@ export default function App(){
     progressHandle=await FileTransfer.addListener("progress",(progress:any)=>{
      if(progress.contentLength>0)setModDownload(current=>current?{...current,progress:Math.max(0,Math.min(100,Math.round(progress.bytes/progress.contentLength*100)))}:null);
     });
-    await FileTransfer.downloadFile({url:data.signedUrl,path:fileUri.uri,progress:true});
+    await FileTransfer.downloadFile({url:downloadUrl,path:fileUri.uri,progress:true});
     const saved=await Filesystem.stat({directory:Directory.Data,path:filePath});
     if(!saved.size)throw new Error(tx("الملف الذي تم تنزيله فارغ.","The downloaded file is empty."));
    }else{
-    const link=document.createElement("a");link.href=data.signedUrl;link.download=`${mod.title}.zip`;link.rel="noopener";document.body.appendChild(link);link.click();link.remove();
+    const link=document.createElement("a");link.href=downloadUrl;link.download=`${mod.title}.zip`;link.rel="noopener";document.body.appendChild(link);link.click();link.remove();
    }
    const {data:updatedDownloadCount,error:recordError}=await supabase.rpc("record_mod_download",{p_mod_id:mod.id});
    if(typeof updatedDownloadCount==="number")setMods(current=>current.map(item=>item.id===mod.id?{...item,downloads:String(updatedDownloadCount)}:item));
