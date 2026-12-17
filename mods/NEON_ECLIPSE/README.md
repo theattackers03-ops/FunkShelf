@@ -22,7 +22,7 @@ See RIGHTS_AND_ANTI_REUPLOAD.md and NOTICE.txt. Do not re-upload, mirror, repack
 - `tools/generate_vfx.py` — generates five original animated VFX strips.
 - `tools/generate_ambience.py` — generates the aurora veil, rooftop puddle reflections, and ambient firefly strip.
 - `tools/generate_characters.py` — generates original pixel-art Sparrow atlases/XML for LUMA and VESPER, plus their Freeplay icons.
-- `tools/generate_song.py` — synthesizes the original instrumental, generates Easy/Normal/Hard charts on the same 110 BPM grid, and creates Story Mode and Freeplay album art.
+- `tools/generate_song.py` — synthesizes the original instrumental and a separate wordless LUMA/VESPER formant-vocal stem, generates Easy/Normal/Hard draft charts on the same 110 BPM grid, and creates Story Mode and Freeplay album art. The vocal stem is synthetic vowel singing, not recorded human vocals.
 - `characters/`, `stages/`, `audio/`, `gameplay/` — production specifications and animation/audio/chart plans.
 
 ## Stage art
