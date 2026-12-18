@@ -137,8 +137,9 @@ Deno.serve(async (req: Request) => {
   if (isInternal && kind !== "app_updates") return json({ error: "Internal key can only publish app updates" }, 403);
   if (!["messages", "friend_request", "new_mod", "app_updates", "announcements", "points", "bug_report", "test"].includes(kind ?? "")) return json({ error: "Unsupported notification type" }, 400);
 
-  let title = (request.title ?? "").slice(0, 100);
-  let body = (request.body ?? "").slice(0, 240);
+  // Keep full announcement text in the in-app inbox. Push previews are shortened separately below.
+  let title = kind === "announcements" ? String(request.title ?? "").trim() : String(request.title ?? "").slice(0, 100);
+  let body = kind === "announcements" ? String(request.body ?? "").trim() : String(request.body ?? "").slice(0, 240);
   let targetUserIds: string[] = [];
   let data: Record<string,string> = { kind: kind! };
 
@@ -293,7 +294,7 @@ Deno.serve(async (req: Request) => {
       const localizedBody = kind === "bug_report" ? (arabic ? "وصل بلاغ جديد إلى FunkShelf. افتح لوحة الإدارة لمراجعته." : "A user submitted a new report. Open the admin panel to review it.") : kind === "messages" && (!body || !body.trim()) ? (arabic ? "أرسل لك " + title.slice("Message from ".length) + " مرفقاً جديداً." : title.slice("Message from ".length) + " sent you an attachment.") : kind === "messages" ? body : kind === "test" ? (arabic ? "إذا ظهر هذا الإشعار، فإن استقبال الإشعارات يعمل على هاتفك." : "If you can see this, push notifications are working on your phone.") : kind === "points" && arabic ? `تمت إضافة ${request.points} توكن إلى رصيدك. رصيدك الحالي: ${request.balance}.` : arabic ? (request.body_ar || body) : (request.body_en || body);
       const selectedIcon = iconByUser.get(item.user_id) ?? "fs-boyfriend";
       const imageUrl = "https://funkshelf-download.pages.dev/launcher-icons/" + selectedIcon + ".png";
-      return { user_id: item.user_id, ...(await sendToDevice(serviceAccount.project_id, accessToken, item.token, localizedTitle, localizedBody, data, imageUrl)) };
+      return { user_id: item.user_id, ...(await sendToDevice(serviceAccount.project_id, accessToken, item.token, localizedTitle.slice(0, 100), localizedBody.slice(0, 240), data, imageUrl)) };
     }));
     const sent = results.filter((result) => result.ok).length;
     const failed = results.length - sent;
