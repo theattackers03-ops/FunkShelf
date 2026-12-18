@@ -56,7 +56,12 @@ async function getGoogleAccessToken(serviceAccount: any): Promise<string> {
   if (!response.ok || !result.access_token) throw new Error("Google OAuth token exchange failed");
   return result.access_token as string;
 }
-function pushPreview(value: string, maxLength: number): string {\n  const text = String(value ?? "").trim();\n  return text.length > maxLength ? text.slice(0, maxLength - 1).trimEnd() + "…" : text;\n}\n\nasync function sendToDevice(projectId: string, accessToken: string, token: string, title: string, body: string, data: Record<string,string>, imageUrl: string) {
+function pushPreview(value: string, maxLength: number): string {
+  const text = String(value ?? "").trim();
+  return text.length > maxLength ? text.slice(0, maxLength - 1).trimEnd() + "…" : text;
+}
+
+async function sendToDevice(projectId: string, accessToken: string, token: string, title: string, body: string, data: Record<string,string>, imageUrl: string) {
   const response = await fetch("https://fcm.googleapis.com/v1/projects/" + projectId + "/messages:send", {
     method: "POST",
     headers: { Authorization: "Bearer " + accessToken, "Content-Type": "application/json" },
