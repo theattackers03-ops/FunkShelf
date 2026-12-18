@@ -22,7 +22,7 @@ for fragment, label in [
 ]:
     if fragment not in app + social:
         raise SystemExit(f"Missing {label}")
-if 'kind:"app_updates"' not in edge and 'kind: "app_updates"' not in edge:
+if 'kind === "app_updates"' not in edge:
     raise SystemExit("Missing app update notification route")
 for preference in ["app_updates", "new_mods", "messages", "friend_requests", "announcements", "points"]:
     if preference not in edge:
