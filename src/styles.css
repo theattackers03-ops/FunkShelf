@@ -1092,7 +1092,14 @@ html{background:var(--fs-system-bar)!important}
 .notification-pref span{display:flex;flex-direction:column;gap:4px;min-width:0}
 .notification-pref b{font-size:13px;color:var(--text)}
 .notification-pref small,.notification-pref-help{font-size:11px;color:var(--muted);line-height:1.5}
-.notification-pref input{width:20px;height:20px;flex:0 0 auto;accent-color:#2699d0;cursor:pointer}
+.notification-switch{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 46px;width:46px;height:28px}
+.notification-switch input{position:absolute;inset:0;width:46px;height:28px;margin:0;opacity:0;cursor:pointer;z-index:2}
+.notification-switch-track{position:relative;display:block;width:46px;height:28px;border-radius:999px;background:#64748b;transition:background .22s ease,box-shadow .22s ease;pointer-events:none}
+.notification-switch-track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0005;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.notification-switch input:checked+.notification-switch-track{background:#168bd2;box-shadow:0 0 0 2px #168bd233}
+.notification-switch input:checked+.notification-switch-track::after{transform:translateX(18px)}
+.notification-switch input:focus-visible+.notification-switch-track{outline:3px solid #38bdf8;outline-offset:3px}
+.notification-switch input:disabled{cursor:not-allowed}
 .notification-pref-help{display:block;margin:0 0 10px}
 
 
