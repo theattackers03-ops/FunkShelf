@@ -28,6 +28,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Audit notification routes and launcher artwork
+        run: python3 scripts/audit-notifications.py
+
       - name: Extract the 48 supplied launcher icon designs
         run: |
           test -f FunkShelf-48-launcher-icons.zip
