@@ -76,14 +76,75 @@ export default function App(){
  // Update checks are user-initiated: the Check Update button opens the official download page.
  useEffect(()=>{void loadRatingSummary();},[user?.id]);
  useEffect(()=>{if(!user?.id||!supabase)return;const promptKey="fs-rating-prompted-v1:"+user.id;if(localStorage.getItem(promptKey))return;let active=true;void (async()=>{const {data,error}=await supabase!.from("app_ratings").select("rating").eq("user_id",user.id).maybeSingle();if(!active||error)return;localStorage.setItem(promptKey,"1");if(!data){setDraftRating(5);setModal("rating");}})();return()=>{active=false;};},[user?.id]);
-  // TEMPORARY STARTUP ISOLATION: keep automatic push-notification plugin
-  // initialization disabled while diagnosing the Android process closing shortly
-  // after launch. Push notifications can be restored after device testing.
   useEffect(()=>{
-   if(Capacitor.isNativePlatform()){
-    console.info("FunkShelf startup diagnostic: automatic push initialization is paused.");
+  if(!Capacitor.isNativePlatform())return;
+  let active=true;let handles:any[]=[];
+  const syncToken=async(value:string)=>{
+   if(!value||!active)return;
+   localStorage.setItem("fs-fcm-token",value);
+   if(user?.id&&supabase){
+    const {error}=await supabase.functions.invoke("register-push-token",{body:{token:value,platform:"android",locale:language}});
+    if(error)console.warn("FCM account token sync failed",error.message);
    }
-  },[]);
+  };
+  const registerDevice=async()=>{
+   if(!active)return;
+   try{
+    const permission=await PushNotifications.checkPermissions();
+    if(permission.receive!=="granted")return;
+    await PushNotifications.createChannel({id:"fs_alerts_v1",name:"FunkShelf",description:"FunkShelf messages and alerts",importance:5,visibility:1,sound:"funkshelf_notify",vibration:true});
+    await LocalNotifications.createChannel({id:"fs_alerts_v1",name:"FunkShelf",description:"FunkShelf messages and alerts",importance:5,visibility:1,sound:"funkshelf_notify",vibration:true});
+    const localPermission=await LocalNotifications.checkPermissions();
+    if(localPermission.display==="prompt")await LocalNotifications.requestPermissions();
+    await PushNotifications.register();
+    const saved=localStorage.getItem("fs-fcm-token");
+    if(saved&&user?.id&&supabase){
+     const {error}=await supabase.functions.invoke("register-push-token",{body:{token:saved,platform:"android",locale:language}});
+     if(error)console.warn("FCM saved token re-sync failed",error.message);
+    }
+   }catch(error){console.warn("FCM re-registration failed",error);}
+  };
+  void (async()=>{
+   try{
+    handles.push(await PushNotifications.addListener("registration",token=>{void syncToken(token.value);}));
+    handles.push(await PushNotifications.addListener("registrationError",error=>console.warn("FCM registration error",error)));
+    handles.push(await PushNotifications.addListener("pushNotificationActionPerformed",event=>{
+     const data=event.notification.data??{};
+     if(data.kind==="bug_report"){setPendingAdminNotification(true);return;}
+     if(data.kind==="app_updates"){void inspectAppUpdate(true);return;}
+     if(data.kind==="messages"&&typeof data.senderId==="string"){setPendingChatUserId(data.senderId);setModal("social");return;}
+     if(data.kind==="friend_request"){setModal("social");return;}
+     void openNotifications();
+    }));
+    handles.push(await LocalNotifications.addListener("localNotificationActionPerformed",event=>{
+     const data=event.notification.extra??{};
+     if(data.kind==="app_updates"||data.versionCode){void inspectAppUpdate(true);return;}
+     if(data.kind==="bug_report"){setPendingAdminNotification(true);return;}
+     if(data.kind==="messages"&&typeof data.senderId==="string"){setPendingChatUserId(data.senderId);setModal("social");return;}
+     if(data.kind==="friend_request"){setModal("social");return;}
+     void openNotifications();
+    }));
+    handles.push(await PushNotifications.addListener("pushNotificationReceived",event=>{
+     const notification=event.notification;
+     void (async()=>{try{const permission=await LocalNotifications.checkPermissions();if(permission.display==="granted")await LocalNotifications.schedule({notifications:[{id:Math.floor(Date.now()%2147483000),title:notification.title||"FunkShelf",body:notification.body||"",schedule:{at:new Date(Date.now()+300)},channelId:"fs_alerts_v1",smallIcon:"ic_stat_funkshelf",largeIcon:"fs_launcher_"+(selectedIcon||"fs-boyfriend").replace(/-/g,"_"),extra:notification.data??{}}]});}catch(error){console.warn("Foreground notification display failed",error);}})();
+    }));
+    const permission=await PushNotifications.checkPermissions();
+    if(active&&(permission.receive==="prompt"||permission.receive==="prompt-with-rationale")){
+     const granted=await PushNotifications.requestPermissions();
+     if(granted.receive==="granted")await registerDevice();
+     else setNotice(tx("إذن الإشعارات غير مفعّل. فعّله من إعدادات Android.","Notification permission is disabled. Enable it in Android settings."));
+    }else if(active&&permission.receive==="granted"){
+     await registerDevice();
+     const localPermission=await LocalNotifications.checkPermissions();
+     if(localPermission.display==="prompt")await LocalNotifications.requestPermissions();
+    }else if(active&&permission.receive==="denied"){
+     setNotice(tx("إشعارات FunkShelf متوقفة. فعّلها من إعدادات إشعارات التطبيق في Android.","FunkShelf notifications are disabled. Enable them in Android app notification settings."));
+    }
+    handles.push(await CapacitorApp.addListener("appStateChange",({isActive})=>{if(isActive)void registerDevice();}));
+   }catch(error){console.warn("FCM setup failed",error);}
+  })();
+  return()=>{active=false;for(const handle of handles)void handle.remove();};
+ },[user?.id,language,selectedIcon]);
  const UPDATE_PAGE_URL="https://funkshelf-download.pages.dev/";
  const UPDATE_INFO_URL=UPDATE_PAGE_URL+"latest.json";
  const CURRENT_APP_VERSION_CODE=0;
