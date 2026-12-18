@@ -297,15 +297,30 @@ jobs:
           import org.gradle.api.artifacts.repositories.MavenArtifactRepository
 
           def centralMirror = uri("https://maven-central-eu.storage-download.googleapis.com/maven2/")
-          gradle.beforeProject { project ->
-              def redirectCentral = { repo ->
-                  if (repo instanceof MavenArtifactRepository && repo.url.toString().contains("repo.maven.apache.org")) {
-                      println("Using Google-hosted Maven Central mirror for ${repo.name}")
-                      repo.url = centralMirror
+          def redirectCentral = { repo ->
+              if (repo instanceof MavenArtifactRepository) {
+                  def host = repo.url.host
+                  if (host == "repo.maven.apache.org" || host == "repo1.maven.org") {
+                      repo.setUrl(centralMirror)
+                      println("Redirected ${repo.name} to Google Maven Central mirror: ${repo.url}")
                   }
               }
-              project.buildscript.repositories.whenObjectAdded { repo -> redirectCentral(repo) }
-              project.repositories.whenObjectAdded { repo -> redirectCentral(repo) }
+          }
+
+          // Cover repositories declared in settings, buildscript blocks, and project plugins.
+          gradle.settingsEvaluated { settings ->
+              settings.pluginManagement.repositories.all { repo -> redirectCentral(repo) }
+              settings.dependencyResolutionManagement.repositories.all { repo -> redirectCentral(repo) }
+          }
+          gradle.beforeProject { project ->
+              project.buildscript.repositories.all { repo -> redirectCentral(repo) }
+              project.repositories.all { repo -> redirectCentral(repo) }
+          }
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects.each { project ->
+                  project.buildscript.repositories.each { repo -> redirectCentral(repo) }
+                  project.repositories.each { repo -> redirectCentral(repo) }
+              }
           }
           GRADLE
           ./gradlew --no-daemon --init-script "$RUNNER_TEMP/maven-central-mirror.init.gradle" clean assembleRelease
