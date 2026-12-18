@@ -13,7 +13,7 @@ import { Directory, Filesystem } from "@capacitor/filesystem";
 type WifiSettingsPlugin = {openWifiSettings():Promise<void>};
 type ApkInstallerPlugin = {installApk(options:{fileUri:string}):Promise<{permissionRequired:boolean}>};
 const WifiSettings = registerPlugin("WifiSettings") as unknown as WifiSettingsPlugin;
-type BackgroundDownloadsPlugin = {enqueueDownload(options:{url:string;fileName:string;title:string;description:string}):Promise<{downloadId:number;fileName:string}>;getDownloadStatus(options:{downloadId:number}):Promise<{status:string;bytesDownloaded:number;totalBytes:number;reason:number;localUri?:string}>};
+type BackgroundDownloadsPlugin = {enqueueDownload(options:{url:string;fileName:string;title:string;description:string}):Promise<{downloadId:string|number;fileName:string}>;getDownloadStatus(options:{downloadId:string|number}):Promise<{status:string;bytesDownloaded:number;totalBytes:number;reason:number}>};
 const BackgroundDownloads = registerPlugin("BackgroundDownloads") as unknown as BackgroundDownloadsPlugin;
 const ApkInstaller = registerPlugin("ApkInstaller") as unknown as ApkInstallerPlugin;
 
@@ -457,14 +457,19 @@ export default function App(){
     downloadUrl=data.signedUrl;
    }
    if(Capacitor.isNativePlatform()){
+    let notificationPermission=await LocalNotifications.checkPermissions();
+    if(notificationPermission.display==="prompt")notificationPermission=await LocalNotifications.requestPermissions();
+    if(notificationPermission.display!=="granted")throw new Error(tx("اسمح بإشعارات FunkShelf ليظهر تقدم التنزيل في إشعار التطبيق.","Allow FunkShelf notifications to see download progress in the app notification."));
     const queued=await BackgroundDownloads.enqueueDownload({url:downloadUrl,fileName:mod.id+".zip",title:mod.title,description:tx("تنزيل مود من FunkShelf","Downloading a mod from FunkShelf")});
+    const downloadId=String(queued?.downloadId??"");
+    if(!downloadId||downloadId==="0"||downloadId==="NaN")throw new Error(tx("لم يستلم التطبيق معرّف مهمة التنزيل.","FunkShelf did not receive a download task ID."));
     let task:{status:string;bytesDownloaded:number;totalBytes:number;reason:number};
     while(true){
      await new Promise(resolve=>window.setTimeout(resolve,900));
-     task=await BackgroundDownloads.getDownloadStatus({downloadId:queued.downloadId});
+     task=await BackgroundDownloads.getDownloadStatus({downloadId});
      if(task.totalBytes>0)setModDownload(current=>current?{...current,progress:Math.max(0,Math.min(100,Math.round(task.bytesDownloaded/task.totalBytes*100)))}:null);
      if(task.status==="SUCCESSFUL")break;
-     if(task.status==="FAILED")throw new Error(tx("فشل تنزيل Android. رمز الخطأ: ","Android download failed. Error code: ")+task.reason);
+     if(task.status==="FAILED")throw new Error(tx("فشل تنزيل FunkShelf. رمز الخطأ: ","FunkShelf download failed. Error code: ")+task.reason);
     }
     setModDownload(current=>current?{...current,progress:100}:null);
    }else{
