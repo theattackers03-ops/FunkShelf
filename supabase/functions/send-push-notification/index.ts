@@ -56,7 +56,7 @@ async function getGoogleAccessToken(serviceAccount: any): Promise<string> {
   if (!response.ok || !result.access_token) throw new Error("Google OAuth token exchange failed");
   return result.access_token as string;
 }
-async function sendToDevice(projectId: string, accessToken: string, token: string, title: string, body: string, data: Record<string,string>, imageUrl: string) {
+function pushPreview(value: string, maxLength: number): string {\n  const text = String(value ?? "").trim();\n  return text.length > maxLength ? text.slice(0, maxLength - 1).trimEnd() + "…" : text;\n}\n\nasync function sendToDevice(projectId: string, accessToken: string, token: string, title: string, body: string, data: Record<string,string>, imageUrl: string) {
   const response = await fetch("https://fcm.googleapis.com/v1/projects/" + projectId + "/messages:send", {
     method: "POST",
     headers: { Authorization: "Bearer " + accessToken, "Content-Type": "application/json" },
@@ -294,7 +294,7 @@ Deno.serve(async (req: Request) => {
       const localizedBody = kind === "bug_report" ? (arabic ? "وصل بلاغ جديد إلى FunkShelf. افتح لوحة الإدارة لمراجعته." : "A user submitted a new report. Open the admin panel to review it.") : kind === "messages" && (!body || !body.trim()) ? (arabic ? "أرسل لك " + title.slice("Message from ".length) + " مرفقاً جديداً." : title.slice("Message from ".length) + " sent you an attachment.") : kind === "messages" ? body : kind === "test" ? (arabic ? "إذا ظهر هذا الإشعار، فإن استقبال الإشعارات يعمل على هاتفك." : "If you can see this, push notifications are working on your phone.") : kind === "points" && arabic ? `تمت إضافة ${request.points} توكن إلى رصيدك. رصيدك الحالي: ${request.balance}.` : arabic ? (request.body_ar || body) : (request.body_en || body);
       const selectedIcon = iconByUser.get(item.user_id) ?? "fs-boyfriend";
       const imageUrl = "https://funkshelf-download.pages.dev/launcher-icons/" + selectedIcon + ".png";
-      return { user_id: item.user_id, ...(await sendToDevice(serviceAccount.project_id, accessToken, item.token, localizedTitle.slice(0, 100), localizedBody.slice(0, 240), data, imageUrl)) };
+      return { user_id: item.user_id, ...(await sendToDevice(serviceAccount.project_id, accessToken, item.token, pushPreview(localizedTitle, 100), pushPreview(localizedBody, 240), data, imageUrl)) };
     }));
     const sent = results.filter((result) => result.ok).length;
     const failed = results.length - sent;
