@@ -6,6 +6,8 @@ on:
     paths:
       - "docs/**"
       - ".github/workflows/deploy-download-site.yml"
+      - "FunkShelf-48-launcher-icons.zip"
+      - "scripts/publish-notification-icons.py"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +25,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Publish launcher images for push notifications
+        run: |
+          unzip -o FunkShelf-48-launcher-icons.zip -d .
+          python3 scripts/publish-notification-icons.py
 
       - name: Validate download page markup and JavaScript
         run: |
