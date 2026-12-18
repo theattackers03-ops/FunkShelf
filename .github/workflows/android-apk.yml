@@ -290,7 +290,22 @@ jobs:
 
       - name: Build signed Android Release APK
         working-directory: android
-        run: ./gradlew clean assembleRelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4; do
+            echo "Gradle release build attempt $attempt/4"
+            if ./gradlew --no-daemon clean assembleRelease; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              echo "::error::Gradle release build failed after 4 attempts."
+              exit 1
+            fi
+            delay=$((attempt * 30))
+            echo "Build failed; waiting ${delay}s before retrying transient dependency/network errors."
+            sleep "$delay"
+          done
 
       - name: Verify APK package, version, and signature
         env:
