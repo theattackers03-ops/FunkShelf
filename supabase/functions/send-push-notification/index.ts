@@ -136,7 +136,7 @@ Deno.serve(async (req: Request) => {
     if (authError || !user) return json({ error: "Invalid user session" }, 401);
   }
 
-  let request: { kind?: string; message_id?: string; friendship_id?: string; feedback_id?: string; title?: string; body?: string; title_ar?:string; body_ar?:string; title_en?:string; body_en?:string; points?: number; balance?: number };
+  let request: { kind?: string; message_id?: string; friendship_id?: string; feedback_id?: string; topup_request_id?: string; title?: string; body?: string; title_ar?:string; body_ar?:string; title_en?:string; body_en?:string; points?: number; balance?: number };
   try { request = await req.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
   const kind = request.kind;
   if (isInternal && kind !== "app_updates") return json({ error: "Internal key can only publish app updates" }, 403);
@@ -191,6 +191,14 @@ Deno.serve(async (req: Request) => {
     title = "New app feedback";
     body = "A user submitted a new report. Open the admin panel to review it.";
     data = { kind: "bug_report", feedbackId: feedback.id };
+  } else if (kind === "token_topup") {
+    if (isInternal || !user || !request.topup_request_id) return json({ error: "Authenticated top-up request is required" }, 400);
+    const { data: topup, error: topupError } = await admin.from("token_topup_requests").select("id,user_id,operator,amount_dinars,status").eq("id",request.topup_request_id).maybeSingle();
+    if (topupError || !topup || topup.user_id !== user.id || topup.status !== "pending") return json({ error: "Top-up request not found or not pending" }, 403);
+    targetUserIds = ["9788f8b5-2f8f-4985-8a46-6fa6f8a786be"];
+    title = "New token top-up request";
+    body = "A user submitted a " + topup.amount_dinars + " TND " + topup.operator + " voucher. Open the admin panel to verify it.";
+    data = { kind: "token_topup", topupRequestId: topup.id };
   } else if (kind === "test") {
     if (isInternal || !user) return json({ error: "User authentication required" }, 403);
     targetUserIds = [user.id];
