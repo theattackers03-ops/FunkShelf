@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { ArrowDownToLine, Search, Home, Sun, Moon, X, Gamepad2, Sparkles, Upload, UserRound, Star, Bug, ChevronRight, LogOut, RefreshCw, Instagram, Coins, Store, Heart, Music2, Mail, Settings, MessageCircle, Users2, ShieldCheck, Share2, Share2 } from "lucide-react";
+import { ArrowDownToLine, Search, Home, Sun, Moon, X, Gamepad2, Sparkles, Upload, UserRound, Star, Bug, ChevronRight, LogOut, RefreshCw, Instagram, Coins, Store, Heart, Music2, Mail, Settings, MessageCircle, Users2, ShieldCheck, Share2 } from "lucide-react";
 import { supabase, supabaseUrl, supabasePublishableKey } from "./lib/supabase";
 import SocialHub from "./SocialHub";
 import AuthSecurity from "./AuthSecurity";
