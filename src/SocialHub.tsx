@@ -114,7 +114,7 @@ async function createAutoCutoutVideoSticker(file:File,onProgress:(percent:number
  }finally{cancelAnimationFrame(raf);stream?.getTracks().forEach(track=>track.stop());video.pause();video.removeAttribute("src");video.load();URL.revokeObjectURL(url);}
 }
 
-export default function SocialHub({client,userId,language="ar",onNotice,initialFriendUserId,onInitialFriendOpened,onShowProfile,onTokenBalanceChange,initialShareModId,onInitialShareModHandled,onOpenMod,vipActive=false}:{client:SupabaseClient|null;userId:string;language?:"ar"|"en";onNotice:(message:string)=>void;initialFriendUserId?:string|null;onInitialFriendOpened?:()=>void;initialShareModId?:string|null;onInitialShareModHandled?:()=>void;onShowProfile?:(profile:Profile)=>void;onOpenMod?:(modId:string)=>void;onTokenBalanceChange?:(balance:number)=>void;vipActive?:boolean}){ void onTokenBalanceChange; const tx=(ar:string,en:string)=>language==="ar"?ar:en;
+export default function SocialHub({client,userId,language="ar",onNotice,initialFriendUserId,onInitialFriendOpened,onShowProfile,onTokenBalanceChange,initialShareModId,onInitialShareModHandled,onOpenMod,vipActive=false,vipLoaded=false}:{client:SupabaseClient|null;userId:string;language?:"ar"|"en";onNotice:(message:string)=>void;initialFriendUserId?:string|null;onInitialFriendOpened?:()=>void;initialShareModId?:string|null;onInitialShareModHandled?:()=>void;onShowProfile?:(profile:Profile)=>void;onOpenMod?:(modId:string)=>void;onTokenBalanceChange?:(balance:number)=>void;vipActive?:boolean;vipLoaded?:boolean}){ void onTokenBalanceChange; const tx=(ar:string,en:string)=>language==="ar"?ar:en;
  const [term,setTerm]=useState("");
  const [results,setResults]=useState<Profile[]>([]);
  const [friends,setFriends]=useState<Profile[]>([]);
@@ -127,7 +127,7 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  const [incomingBubbleColor,setIncomingBubbleColor]=useState("#171e2a");
  const [bubbleShape,setBubbleShape]=useState("classic");
  const [chatFont,setChatFont]=useState("system");
- useEffect(()=>{if(vipActive)return;if(!["system","rounded"].includes(chatFont)){setChatFont("system");void saveChatAppearance({chat_font:"system"});}if(!["classic","rounded"].includes(bubbleShape)){setBubbleShape("classic");void saveChatAppearance({bubble_shape:"classic"});}},[vipActive,chatFont,bubbleShape]);
+ useEffect(()=>{if(!vipLoaded||vipActive)return;if(!["system","rounded"].includes(chatFont)){setChatFont("system");void saveChatAppearance({chat_font:"system"});}if(!["classic","rounded"].includes(bubbleShape)){setBubbleShape("classic");void saveChatAppearance({bubble_shape:"classic"});}},[vipActive,vipLoaded,chatFont,bubbleShape]);
  const wallpaperInput=useRef<HTMLInputElement>(null);
  const [muted,setMuted]=useState(false);
  const [mutedUntil,setMutedUntil]=useState<string|null>(null);
