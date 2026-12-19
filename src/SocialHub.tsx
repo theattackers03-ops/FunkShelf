@@ -412,7 +412,7 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
        <span className="ig-avatar">{selected.avatar_url?<img src={selected.avatar_url} alt=""/>:<Users size={20}/>}<i/></span>
        <span><b>{display(selected)}</b><small>@{selected.username||"user"}</small></span>
       </button>
-      <div className="ig-header-actions"><button type="button" title={tx("مكالمة صوتية أو فيديو","Voice or video call")} onClick={()=>setCallTarget({friendId:selected.user_id,label:display(selected)})}><Phone size={19}/></button><button type="button" title={tx("مظهر المحادثة","Chat appearance")} onClick={()=>setShowChatAppearance(true)}><Palette size={19}/></button><button type="button" title={tx("مشاركة الحساب","Share account")} onClick={()=>setShowShareAccountPicker(true)}><Share2 size={19}/></button></div>
+      <div className="ig-header-actions"><button type="button" title={tx("خيارات الصديق","Friend options")} onClick={()=>setShowFriendQuickProfile(true)}><Users size={19}/></button></div>
     </header>
     <div className="ig-chat-scroll" onTouchStart={e=>{pullRefreshStartY.current=e.currentTarget.scrollTop<=1?e.touches[0].clientY:null;}} onTouchEnd={e=>{const start=pullRefreshStartY.current;pullRefreshStartY.current=null;if(start===null||refreshingChat||e.currentTarget.scrollTop>1)return;const distance=e.changedTouches[0].clientY-start;if(distance>82){setRefreshingChat(true);void (async()=>{try{await loadMessages(selected);}finally{setRefreshingChat(false);}})();}}} style={chatWallpaperUrl?{backgroundImage:"linear-gradient(#05091488,#05091488),url("+chatWallpaperUrl+")",backgroundSize:"cover",backgroundPosition:"center"}:{background:chatThemes.find(t=>t.id===chatTheme)?.bg||chatThemes[0].bg}}>
       {refreshingChat&&<div className="ig-pull-refresh" role="status">{tx("جارٍ تحديث المحادثة...","Refreshing conversation...")}</div>}
@@ -465,8 +465,10 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
       <small className="ig-friend-profile-username">@{selected.username||"user"}</small>
       {selected.bio&&<p>{selected.bio}</p>}
       <div className="ig-friend-profile-actions">
-        <button type="button" className="ig-friend-profile-primary" onClick={()=>{setShowFriendQuickProfile(false);onShowProfile?.(selected);}}><Eye size={17}/>{tx("الملف الشخصي","Profile")}</button>
+        <button type="button" className="ig-friend-profile-primary" onClick={()=>{setShowFriendQuickProfile(false);setCallTarget({friendId:selected.user_id,label:display(selected)});}}><Phone size={17}/>{tx("اتصال صوتي أو فيديو","Voice or video call")}</button>
+        <button type="button" onClick={()=>{setShowFriendQuickProfile(false);setShowChatAppearance(true);}}><Palette size={17}/>{tx("مظهر المحادثة","Chat appearance")}</button>
         <button type="button" onClick={()=>{setShowFriendQuickProfile(false);setShowShareAccountPicker(true);}}><Share2 size={17}/>{tx("مشاركة الحساب","Share account")}</button>
+        <button type="button" onClick={()=>{setShowFriendQuickProfile(false);onShowProfile?.(selected);}}><Eye size={17}/>{tx("الملف الشخصي","Profile")}</button>
         <button type="button" onClick={()=>{setShowFriendQuickProfile(false);setShowMuteOptions(true);}}>{muted?<Volume2 size={17}/>:<VolumeX size={17}/>} {muted?tx("إلغاء الكتم / تغيير المدة","Unmute / change duration"):tx("كتم المحادثة","Mute chat")}</button>
         <button type="button" className="danger" onClick={()=>{setShowFriendQuickProfile(false);void toggleBlockUser();}}>{blocked?<ShieldCheck size={17}/>:<Ban size={17}/>} {blocked?tx("فك الحظر","Unblock"):tx("حظر","Block")}</button>
       </div>
