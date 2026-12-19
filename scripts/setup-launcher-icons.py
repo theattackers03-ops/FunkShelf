@@ -110,7 +110,7 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
     el = ET.Element("activity-alias", {
         A+"name": "."+alias,
         A+"targetActivity": ".MainActivity",
-        A+"icon": "@drawable/"+resname,
+        A+"icon": "@mipmap/"+resname,
         A+"label": "FunkShelf",
         A+"exported": "true",
         A+"enabled": "true" if idx == 0 else "false"
@@ -351,7 +351,25 @@ for number, icon_id in enumerate(icon_ids, start=1):
     shutil.copy2(source, native_png / f"{icon_id}.png")
     shutil.copy2(source, drawable_nodpi / f"{resource}.png")
     (drawable / f"{resource}.xml").unlink(missing_ok=True)
-print("Installed all 48 supplied FunkShelf launcher PNG designs.")
+
+# Supply legacy and adaptive resources for Android launchers, including OEM launchers.
+mipmap_nodpi = Path("android/app/src/main/res/mipmap-nodpi")
+mipmap_adaptive = Path("android/app/src/main/res/mipmap-anydpi-v26")
+mipmap_nodpi.mkdir(parents=True, exist_ok=True)
+mipmap_adaptive.mkdir(parents=True, exist_ok=True)
+for number, icon_id in enumerate(icon_ids, start=1):
+    resource = "fs_launcher_" + icon_id.replace("-", "_")
+    image = source_dir / f"fs_launcher_{number:02d}.png"
+    shutil.copy2(image, mipmap_nodpi / f"{resource}.png")
+    shutil.copy2(image, res / "drawable-nodpi" / f"{resource}_foreground.png")
+    adaptive = (
+        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">'
+        '<background android:drawable="@color/fs_launcher_background"/>'
+        f'<foreground android:drawable="@drawable/{resource}_foreground"/>'
+        '</adaptive-icon>'
+    )
+    (mipmap_adaptive / f"{resource}.xml").write_text(adaptive, encoding="utf-8")
+print("Installed all 48 supplied FunkShelf launcher PNG designs and adaptive icon resources.")
 
 
 # Brand the actual Android install icon (not just the in-app icon shop previews).
