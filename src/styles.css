@@ -2052,3 +2052,11 @@ button,a{-webkit-tap-highlight-color:transparent}
 .bubble-shape-preview.bubble-shape-pill{border-radius:999px}
 .bubble-shape-preview.bubble-shape-soft{border-radius:14px 14px 14px 3px}
 .ig-chat .ig-chat-scroll[style*="background-image"]{background-repeat:no-repeat;background-size:cover;background-position:center}
+
+
+/* Chat font selector */
+.ig-chat .ig-message-bubble{font-family:var(--chat-font,system-ui,sans-serif)!important}
+.ig-chat-appearance-card .ig-chat-font-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:5px 0 12px}
+.ig-chat-font-grid button{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-size:12px}
+.ig-chat-font-grid button span{font-size:20px;font-weight:800;min-width:34px}
+.ig-chat-font-grid button.active{border-color:var(--neon,#38bdf8);background:color-mix(in srgb,var(--neon,#38bdf8) 15%,var(--panel))}
