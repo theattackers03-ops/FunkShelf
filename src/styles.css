@@ -2358,3 +2358,58 @@ button,a{-webkit-tap-highlight-color:transparent}
   .app-shell { padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px)) !important; }
   .modal { padding: 15px; }
 }
+
+
+/* Direct messages open as a true full-screen conversation, not a centered card. */
+.ig-chat {
+  position: fixed !important; inset: 0 !important; z-index: 1200 !important;
+  width: 100vw !important; max-width: none !important;
+  height: 100dvh !important; min-height: 0 !important; max-height: 100dvh !important;
+  margin: 0 !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.ig-chat-scroll { flex: 1 1 auto; min-height: 0; }
+.ig-compose { flex: 0 0 auto; padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+.ig-chat-header { padding-top: env(safe-area-inset-top, 0px); }
+
+.ig-friend-profile-backdrop {
+  position: fixed; inset: 0; z-index: 1500; display: grid; place-items: center;
+  padding: 20px; background: #020617a8; backdrop-filter: blur(9px);
+}
+.ig-friend-profile-card {
+  position: relative; width: min(360px, 100%); display: flex; flex-direction: column;
+  align-items: center; gap: 8px; padding: 28px 20px 20px;
+  border: 1px solid #38bdf855; border-radius: 24px; color: var(--text);
+  background: linear-gradient(155deg,#101d2c,#080e19 72%);
+  box-shadow: 0 24px 80px #000b, 0 0 32px #0284c733; text-align: center;
+}
+.ig-friend-profile-close {
+  position: absolute; top: 10px; inset-inline-end: 10px; width: 36px; height: 36px;
+  display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%;
+  background: #ffffff0b; color: var(--text);
+}
+.ig-friend-profile-avatar {
+  width: 86px; height: 86px; display: grid; place-items: center; overflow: hidden;
+  border-radius: 50%; border: 3px solid #38bdf8; background: #10243b;
+  box-shadow: 0 0 0 5px #38bdf822, 0 0 28px #0ea5e955;
+}
+.ig-friend-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.ig-friend-profile-name { font-size: 19px; font-weight: 900; }
+.ig-friend-profile-username { color: var(--muted); font-size: 12px; }
+.ig-friend-profile-card p { max-width: 100%; margin: 3px 0 8px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.ig-friend-profile-actions { width: 100%; display: grid; gap: 8px; margin-top: 10px; }
+.ig-friend-profile-actions button {
+  width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center;
+  gap: 9px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 13px;
+  color: var(--text); background: #ffffff09; font-weight: 750;
+}
+.ig-friend-profile-actions .ig-friend-profile-primary {
+  color: #06111d; border-color: #38bdf8; background: linear-gradient(100deg,#38bdf8,#67e8f9);
+}
+.ig-friend-profile-actions button.danger { color: #ff8b9a; border-color: #fb718544; background: #7f1d1d24; }
+@media (max-width: 520px) {
+  .ig-chat-header { gap: 7px; padding-inline: 9px; }
+  .ig-header-actions { gap: 3px; }
+  .ig-header-actions button { min-width: 34px; width: 36px; height: 36px; }
+  .ig-friend-profile-card { border-radius: 21px; padding: 26px 17px 17px; }
+}
