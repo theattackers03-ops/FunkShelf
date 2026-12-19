@@ -2252,3 +2252,5 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-chat .ig-compose fieldset>button,.ig-chat .ig-compose fieldset>button:hover,.ig-chat .ig-compose fieldset>button:focus,.ig-chat .ig-compose fieldset>button:focus-visible,.ig-chat .ig-compose fieldset>button:active{background:transparent!important;background-color:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important}
 .ig-chat .ig-compose fieldset>button.is-recording{background:transparent!important;color:#ff718c!important}
 .ig-chat .ig-compose fieldset>button:focus-visible{color:var(--neon,#38bdf8)!important}
+
+.ig-chat .ig-message-bubble,.ig-chat .ig-reply-quote,.ig-chat .ig-shared-card{font-family:var(--chat-font,system-ui,sans-serif)!important;}
