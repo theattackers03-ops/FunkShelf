@@ -167,6 +167,15 @@ public class LauncherIconPlugin extends Plugin {{
         String pkg = getContext().getPackageName();
         try {{
             String selected = pkg + ".Launcher" + componentSuffix(iconId);
+            // Avoid re-toggling Android launcher aliases when this icon is already active.
+            // Repeated package-component changes can make some launchers refresh or animate the icon.
+            if (pm.getComponentEnabledSetting(new ComponentName(pkg, selected))
+                    == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {{
+                JSObject result = new JSObject();
+                result.put("iconId", iconId);
+                call.resolve(result);
+                return;
+            }}
             if (Build.VERSION.SDK_INT >= 33) {{
                 List<PackageManager.ComponentEnabledSetting> changes = new ArrayList<>();
                 for (String id : ICONS) {{
