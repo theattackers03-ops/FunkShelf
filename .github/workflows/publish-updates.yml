@@ -113,10 +113,10 @@ jobs:
 
       - name: Send app update notification
         if: steps.version.outputs.publish == 'true'
-        continue-on-error: true
         env:
           VERSION_NAME: 1.1.${{ github.event.workflow_run.run_number }}
         run: |
+          set -euo pipefail
           oidc_response=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=funkshelf-update-publisher")
           oidc_token=$(python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])' <<< "$oidc_response")
           if [ -z "$oidc_token" ]; then
@@ -139,11 +139,14 @@ jobs:
           )
           response=$(curl -sS -w '\n%{http_code}' -X POST "https://ydwrsqhmervtmyiykesf.supabase.co/functions/v1/send-push-notification" \
             -H "Content-Type: application/json" \
+            -H "apikey: sb_publishable_JrELecZ8RyjQ8HUEV-ZDdQ_kRtPnTbZ" \
             -H "x-funkshelf-github-oidc: $oidc_token" \
             --data "$payload")
           status="${response##*$'\n'}"
           body="${response%$'\n'*}"
           echo "$body"
           if [[ ! "$status" =~ ^2[0-9][0-9]$ ]]; then
-            echo "::warning::Update push failed with HTTP $status; the APK and latest-version metadata remain published."
+            echo "::error::Update push failed with HTTP $status."
+            exit 1
           fi
+          python3 -c 'import json,sys; d=json.loads(sys.argv[1]); print("Push delivery:", d); sys.exit(0 if d.get("ok") and int(d.get("sent",0)) > 0 and int(d.get("failed",0)) == 0 else 1)' "$body"
