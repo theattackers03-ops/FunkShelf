@@ -38,6 +38,7 @@ export default function LiveKitCallPanel({ client, target, language, onClose, on
   const [cameraOn, setCameraOn] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [participants, setParticipants] = useState<Participant[]>([]);
+  const [trackRevision, setTrackRevision] = useState(0);
   const [mode, setMode] = useState<"audio" | "video">("audio");
   const roomRef = useRef<Room | null>(null);
   const t = (a: string, b: string) => ar ? a : b;
@@ -65,7 +66,7 @@ export default function LiveKitCallPanel({ client, target, language, onClose, on
       if (!data?.token || !data?.serverUrl) throw new Error(data?.error || "تعذر الحصول على رمز المكالمة");
       const nextRoom = new Room({ adaptiveStream: true, dynacast: true });
       roomRef.current = nextRoom;
-      const refresh = () => setParticipants([nextRoom.localParticipant, ...Array.from(nextRoom.remoteParticipants.values())]);
+      const refresh = () => { setParticipants([nextRoom.localParticipant, ...Array.from(nextRoom.remoteParticipants.values())]); setTrackRevision(value => value + 1); };
       nextRoom.on(RoomEvent.ParticipantConnected, refresh);
       nextRoom.on(RoomEvent.ParticipantDisconnected, refresh);
       nextRoom.on(RoomEvent.TrackSubscribed, refresh);
@@ -120,7 +121,7 @@ export default function LiveKitCallPanel({ client, target, language, onClose, on
       {status === "idle" && <div className="fs-call-start"><div className="fs-call-logo"><PhoneOff size={30}/></div><b>{t("ابدأ مكالمتك","Start your call")}</b><p>{t("اختر مكالمة صوتية أو مكالمة فيديو.","Choose an audio or video call.")}</p><button type="button" onClick={() => void startCall("audio")}><Mic size={18}/>{t("مكالمة صوتية","Voice call")}</button><button type="button" onClick={() => void startCall("video")}><Video size={18}/>{t("مكالمة فيديو","Video call")}</button></div>}
       {status === "connecting" && <div className="fs-call-state">{t("جارٍ الاتصال بغرفة المكالمة...","Connecting to call room...")}</div>}
       {status === "error" && <div className="fs-call-state fs-call-error"><p>{error}</p><button type="button" onClick={() => setStatus("idle")}>{t("حاول مجدداً","Try again")}</button></div>}
-      {status === "connected" && <><div className="fs-call-grid">{participants.map((participant) => <MediaTile key={participant.identity} participant={participant} local={participant === room?.localParticipant} cameraOn={participant === room?.localParticipant ? cameraOn : true}/>)}</div><div className="fs-call-controls">
+      {status === "connected" && <><div className="fs-call-grid">{participants.map((participant) => <MediaTile key={participant.identity + "-" + trackRevision} participant={participant} local={participant === room?.localParticipant} cameraOn={participant === room?.localParticipant ? cameraOn : true}/>)}</div><div className="fs-call-controls">
         <button type="button" onClick={() => void toggleMic()} title={muted ? t("تشغيل الميكروفون","Unmute") : t("كتم الميكروفون","Mute")}>{muted ? <MicOff/> : <Mic/>}</button>
         <button type="button" onClick={() => void toggleCamera()} title={cameraOn ? t("إيقاف الكاميرا","Turn camera off") : t("تشغيل الكاميرا","Turn camera on")}>{cameraOn ? <VideoOff/> : <Video/>}</button>
         <button type="button" onClick={() => void toggleScreen()} title={sharing ? t("إيقاف مشاركة الشاشة","Stop screen share") : t("مشاركة الشاشة","Share screen")}>{sharing ? <MonitorOff/> : <MonitorUp/>}</button>
