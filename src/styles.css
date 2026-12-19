@@ -2217,3 +2217,24 @@ button,a{-webkit-tap-highlight-color:transparent}
 .fs-story-busy{display:block;margin-top:8px;color:#70d6ff}
 
 .fs-vip-countdown{display:block!important;margin-top:5px;color:#f8d98a!important;font-weight:800;font-size:12px!important;letter-spacing:.1px;}
+
+
+/* Minimal attachment controls: keep the icons, remove the grey button tiles. */
+.ig-chat .ig-compose fieldset>button,
+.ig-chat .ig-compose fieldset>button:hover,
+.ig-chat .ig-compose fieldset>button:focus,
+.ig-chat .ig-compose fieldset>button:focus-visible,
+.ig-chat .ig-compose fieldset>button:active{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.ig-chat .ig-compose fieldset>button.is-recording{
+  background:transparent!important;
+  color:#ff718c!important;
+}
+.ig-chat .ig-compose fieldset>button:focus-visible{
+  color:var(--accent,#38bdf8)!important;
+}
