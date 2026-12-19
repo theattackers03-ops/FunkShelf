@@ -2060,3 +2060,16 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-chat-font-grid button{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-size:12px}
 .ig-chat-font-grid button span{font-size:20px;font-weight:800;min-width:34px}
 .ig-chat-font-grid button.active{border-color:var(--neon,#38bdf8);background:color-mix(in srgb,var(--neon,#38bdf8) 15%,var(--panel))}
+
+
+/* FunkShelf VIP seven-day pass */
+.fs-vip-store-card{margin:16px 0;padding:15px;border:1px solid #d6a84d;border-radius:18px;background:radial-gradient(circle at 90% 0%,#a9781f33,transparent 45%),linear-gradient(135deg,#111827,#201a12 55%,#0b1220);box-shadow:0 10px 30px #0004;color:#fff}
+.fs-vip-store-card.active{border-color:#f5d47a;box-shadow:0 0 20px #e5b84b22}
+.fs-vip-store-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.fs-vip-crown{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:14px;background:linear-gradient(135deg,#f6d77b,#9b6a19);color:#241705;font-size:26px}
+.fs-vip-store-head>div{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.fs-vip-store-head strong{font-size:17px;color:#f8d98a}
+.fs-vip-store-head small,.fs-vip-store-card>small{font-size:11px;line-height:1.5;color:#e6d8b9}
+.fs-vip-store-head>b{white-space:nowrap;color:#f8d98a;font-size:14px}
+.fs-vip-store-card .primary-btn{background:linear-gradient(100deg,#9b6a19,#f2d078)!important;color:#1b1408!important;border:0!important;font-weight:900}
+.ig-chat-font-grid button.vip-locked,.ig-chat-shape-grid button.vip-locked{opacity:.48;filter:saturate(.5)}
