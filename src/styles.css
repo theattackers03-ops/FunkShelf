@@ -2092,3 +2092,12 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-group-member-strip img{width:100%;height:100%;object-fit:cover}
 .ig-group-sender{display:block;font-size:10px;font-weight:800;opacity:.7;margin-bottom:4px}
 .ig-group-chat .ig-message-list{padding-bottom:18px}
+
+.fs-topup-panel{display:flex;flex-direction:column;gap:14px;padding:16px;border:1px solid #38bdf855;border-radius:18px;background:linear-gradient(145deg,#0b1c2c,#101322)}
+.fs-topup-panel h3,.fs-topup-panel p{margin:0}
+.fs-topup-panel form{display:flex;flex-direction:column;gap:12px}
+.fs-topup-panel label{display:flex;flex-direction:column;gap:7px;font-weight:650}
+.fs-topup-panel input,.fs-topup-panel select,.account-list textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid #ffffff24;border-radius:11px;background:#090f19;color:inherit}
+.fs-topup-estimate{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;background:#38bdf81c}
+.fs-topup-estimate b{font-size:22px;color:#67d7ff}
+.fs-topup-estimate small{opacity:.75}
