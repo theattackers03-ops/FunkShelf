@@ -141,6 +141,8 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  useEffect(()=>{if(initialShareModId){setShowShareModPicker(true);}},[initialShareModId]);
  useEffect(()=>{if(!client||!userId)return;void client.from("user_profiles").select("display_name").eq("user_id",userId).maybeSingle().then(({data})=>{if(data?.display_name?.trim())setMyDisplayName(data.display_name.trim());});},[client,userId]);
  const [messages,setMessages]=useState<Message[]>([]);
+ const [refreshingChat,setRefreshingChat]=useState(false);
+ const pullRefreshStartY=useRef<number|null>(null);
  const [replyTo,setReplyTo]=useState<Message|null>(null);
  const swipeStart=useRef<{id:string;x:number;y:number}|null>(null);
  const longPressActivated=useRef(false);
@@ -373,7 +375,8 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
       </button>
       <div className="ig-header-actions"><button type="button" title={tx("مظهر المحادثة","Chat appearance")} onClick={()=>setShowChatAppearance(true)}><Palette size={19}/></button><button type="button" title={tx("معلومات الملف الشخصي","Profile information")} onClick={()=>onShowProfile?.(selected)}><Eye size={20}/></button><button type="button" title={tx("مشاركة الحساب","Share account")} onClick={()=>setShowShareAccountPicker(true)}><Share2 size={19}/></button><button type="button" title={muted?tx("تغيير مدة الكتم أو إلغاؤه","Change mute duration or unmute"):tx("كتم المحادثة","Mute conversation")} onClick={()=>setShowMuteOptions(true)}>{muted?<Volume2 size={19}/>:<VolumeX size={19}/>}</button><button type="button" title={blocked?tx("فك الحظر","Unblock user"):tx("حظر المستخدم","Block user")} onClick={()=>void toggleBlockUser()}>{blocked?<ShieldCheck size={19}/>:<Ban size={19}/>}</button></div>
     </header>
-    <div className="ig-chat-scroll" style={chatWallpaperUrl?{backgroundImage:"linear-gradient(#05091488,#05091488),url("+chatWallpaperUrl+")",backgroundSize:"cover",backgroundPosition:"center"}:undefined}>
+    <div className="ig-chat-scroll" onTouchStart={e=>{pullRefreshStartY.current=e.currentTarget.scrollTop<=1?e.touches[0].clientY:null;}} onTouchEnd={e=>{const start=pullRefreshStartY.current;pullRefreshStartY.current=null;if(start===null||refreshingChat||e.currentTarget.scrollTop>1)return;const distance=e.changedTouches[0].clientY-start;if(distance>82){setRefreshingChat(true);void (async()=>{try{await loadMessages(selected);}finally{setRefreshingChat(false);}})();}}} style={chatWallpaperUrl?{backgroundImage:"linear-gradient(#05091488,#05091488),url("+chatWallpaperUrl+")",backgroundSize:"cover",backgroundPosition:"center"}:undefined}>
+      {refreshingChat&&<div className="ig-pull-refresh" role="status">{tx("جارٍ تحديث المحادثة...","Refreshing conversation...")}</div>}
       <div className="ig-profile-intro">
        <span className="ig-large-avatar">{selected.avatar_url?<img src={selected.avatar_url} alt=""/>:<Users size={34}/>}</span>
        <b>{display(selected)}</b><small>@{selected.username||"user"} · FunkShelf</small>
@@ -406,7 +409,8 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
       </section>
     </div>}
 
-    {uploadProgress&&<div className="ig-upload-progress"><span className="fs-gallery-spinner"/><span>{tx("جارٍ إرسال الصور... ","Sending photos... ")}{uploadProgress.done}/{uploadProgress.total}</span><div><i style={{width:(uploadProgress.done/uploadProgress.total*100)+"%"}}/></div></div>}\n    <form className="ig-compose" onSubmit={sendMessage}>
+    {uploadProgress&&<div className="ig-upload-progress"><span className="fs-gallery-spinner"/><span>{tx("جارٍ إرسال الصور... ","Sending photos... ")}{uploadProgress.done}/{uploadProgress.total}</span><div><i style={{width:(uploadProgress.done/uploadProgress.total*100)+"%"}}/></div></div>}
+    <form className="ig-compose" onSubmit={sendMessage}>
       <fieldset disabled={blocked} style={{border:0,padding:0,margin:0,display:"contents"}}>
       <input ref={imageInput} hidden type="file" accept="image/*" multiple onChange={e=>void onMediaPicked(e,"image")}/><input ref={videoStickerInput} hidden type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>{const file=e.target.files?.[0];e.target.value="";setStickerCreationMode(false);if(file)void createVideoSticker(file);}}/>
       
