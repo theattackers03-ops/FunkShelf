@@ -2106,3 +2106,15 @@ button,a{-webkit-tap-highlight-color:transparent}
 /* Keep the social hub content clear of the modal close control on narrow screens. */
 .modal.social-modal > .social-hub{padding-top:48px!important;box-sizing:border-box!important;}
 @media (max-width:600px){.modal.social-modal > .social-hub{padding-top:56px!important;}}
+
+
+/* Instagram-style inbox rows: tap the avatar/name row to open the conversation. */
+.social-person.ig-openable-person{width:100%;box-sizing:border-box;cursor:pointer;transition:background .16s,border-color .16s,transform .16s;}
+.social-person.ig-openable-person:hover,.social-person.ig-openable-person:focus-visible{background:var(--panel2);border-color:var(--lime);outline:none;}
+.social-person.ig-openable-person:active{transform:scale(.99);}
+.ig-open-hint{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:50%;color:var(--muted);background:var(--panel2);}
+.ig-open-hint svg{transform:rotate(180deg);}
+.ig-group-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.ig-group-list-head h3{min-width:0;flex:1 1 auto;}
+.ig-group-list-head>.primary-btn{flex:0 0 auto;white-space:nowrap;}
+@media(max-width:390px){.ig-group-list-head{align-items:stretch}.ig-group-list-head>.primary-btn{font-size:10px;padding:8px 9px;}}
