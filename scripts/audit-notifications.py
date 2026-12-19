@@ -38,4 +38,24 @@ if icon_export.count('"fs-') < 48:
     raise SystemExit("Notification icon publisher does not list all 48 launcher icons")
 if len(re.findall(r'"fs-[a-z0-9-]+"', icon_export)) != 48:
     raise SystemExit("Notification icon publisher mapping must contain exactly 48 icon IDs")
+for fragment, label in [
+    ("window.setInterval(()=>{void check();},60_000)", "60-second in-app update polling"),
+    ("appStateChange", "update check after app resume"),
+    ("function dismissUpdatePrompt()", "persistent update prompt dismissal"),
+    ('"fs-update-dismissed-"', "per-version update dismissal key"),
+]:
+    if fragment not in app:
+        raise SystemExit(f"Missing {label}")
+if "x-funkshelf-github-oidc" not in edge:
+    raise SystemExit("Update publisher OIDC header is not allowed by the push function CORS policy")
+if "verifyGithubActionsPublisher" not in edge or "githubOidcToken" not in edge:
+    raise SystemExit("Update publisher OIDC verification is missing")
+workflow = Path(".github/workflows/publish-updates.yml").read_text(encoding="utf-8")
+for fragment, label in [
+    ('"apikey: sb_publishable_', "Supabase API key header"),
+    ("x-funkshelf-github-oidc: $oidc_token", "GitHub OIDC publisher header"),
+    ("refusing to publish without an update notification", "strict update notification failure"),
+]:
+    if fragment not in workflow:
+        raise SystemExit(f"Missing {label}")
 print("Notification routes, six user preferences, recipient-specific FCM artwork, manual voucher top-up notifications, and 48 icon assets verified.")
