@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Plus, X, ChevronLeft, ChevronRight, Clock3, BookmarkPlus, Trash2, ImagePlus } from "lucide-react";
+import { Plus, X, ChevronLeft, ChevronRight, Clock3, BookmarkPlus, Trash2 } from "lucide-react";
 
 type Story = { id:string; user_id:string; media_path:string; media_type:"image"|"video"; caption:string; created_at:string; expires_at:string };
 type Highlight = { id:string; user_id:string; title:string; cover_url:string|null; sort_order:number };
