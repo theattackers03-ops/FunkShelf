@@ -151,7 +151,7 @@ Deno.serve(async (req: Request) => {
   if (kind === "messages") {
     if (!request.message_id) return json({ error: "message_id is required" }, 400);
     const { data: message, error } = await admin.from("direct_messages")
-      .select("id,sender_id,recipient_id,body").eq("id", request.message_id).maybeSingle();
+      .select("id,sender_id,recipient_id,body,shared_profile_id,shared_mod_id").eq("id", request.message_id).maybeSingle();
     if (isInternal || error || !message || message.sender_id !== user?.id) return json({ error: "Message not found or not sent by this user" }, 403);
     const { data: preference } = await admin.from("user_notification_preferences")
       .select("messages").eq("user_id", message.recipient_id).maybeSingle();
@@ -161,7 +161,7 @@ Deno.serve(async (req: Request) => {
     const { data: sender } = await admin.from("user_profiles").select("display_name,username").eq("user_id", user.id).maybeSingle();
     const senderName = String(sender?.username ? "@" + sender.username : sender?.display_name || "FunkShelf user").trim().slice(0, 70);
     title = "Message from " + senderName;
-    body = String(message.body || "").trim().slice(0, 180);
+    body = String(message.body || (message.shared_profile_id ? "Shared a FunkShelf account with you." : message.shared_mod_id ? "Shared a Friday Night Funkin’ mod with you." : "Sent you a message.")).trim().slice(0, 180);
     targetUserIds = [message.recipient_id];
     data = { kind: "messages", senderId: message.sender_id, messageId: message.id };
   } else if (kind === "friend_request") {
