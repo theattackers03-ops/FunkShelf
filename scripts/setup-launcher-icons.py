@@ -130,6 +130,9 @@ plugin = f'''package {APP_ID};
 
 import android.content.ComponentName;
 import android.content.pm.PackageManager;
+import android.os.Build;
+import java.util.ArrayList;
+import java.util.List;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -164,13 +167,27 @@ public class LauncherIconPlugin extends Plugin {{
         String pkg = getContext().getPackageName();
         try {{
             String selected = pkg + ".Launcher" + componentSuffix(iconId);
-            pm.setComponentEnabledSetting(new ComponentName(pkg, selected),
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
-            for (String id : ICONS) {{
-                if (id.equals(iconId)) continue;
-                String cls = pkg + ".Launcher" + componentSuffix(id);
-                pm.setComponentEnabledSetting(new ComponentName(pkg, cls),
-                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+            if (Build.VERSION.SDK_INT >= 33) {{
+                List<PackageManager.ComponentEnabledSetting> changes = new ArrayList<>();
+                for (String id : ICONS) {{
+                    String cls = pkg + ".Launcher" + componentSuffix(id);
+                    int state = id.equals(iconId)
+                        ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                        : PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
+                    changes.add(new PackageManager.ComponentEnabledSetting(
+                        new ComponentName(pkg, cls), state, PackageManager.DONT_KILL_APP));
+                }}
+                pm.setComponentEnabledSettings(changes);
+            }} else {{
+                // Older Android versions: disable other aliases first, then enable the chosen one.
+                for (String id : ICONS) {{
+                    if (id.equals(iconId)) continue;
+                    String cls = pkg + ".Launcher" + componentSuffix(id);
+                    pm.setComponentEnabledSetting(new ComponentName(pkg, cls),
+                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+                }}
+                pm.setComponentEnabledSetting(new ComponentName(pkg, selected),
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
             }}
             JSObject result = new JSObject();
             result.put("iconId", iconId);
