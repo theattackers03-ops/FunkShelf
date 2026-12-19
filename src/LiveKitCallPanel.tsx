@@ -39,7 +39,6 @@ export default function LiveKitCallPanel({ client, target, language, onClose, on
   const [sharing, setSharing] = useState(false);
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [trackRevision, setTrackRevision] = useState(0);
-  const [mode, setMode] = useState<"audio" | "video">("audio");
   const roomRef = useRef<Room | null>(null);
   const t = (a: string, b: string) => ar ? a : b;
 
@@ -56,7 +55,6 @@ export default function LiveKitCallPanel({ client, target, language, onClose, on
 
   const startCall = async (callMode: "audio" | "video") => {
     if (!client || status === "connecting" || status === "connected") return;
-    setMode(callMode);
     setStatus("connecting");
     setError("");
     try {
