@@ -2238,3 +2238,17 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-chat .ig-compose fieldset>button:focus-visible{
   color:var(--accent,#38bdf8)!important;
 }
+
+/* Chat customization tabs, theme previews and clean composer icons */
+.ig-appearance-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px;border-bottom:1px solid #ffffff18}
+.ig-appearance-tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:12px 8px;font-weight:800}
+.ig-appearance-tabs button.active{color:var(--text);border-bottom-color:var(--neon,#38bdf8)}
+.ig-chat-theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.ig-chat-theme-grid button{display:grid;gap:7px;min-width:0;padding:5px;border:1px solid #ffffff20;border-radius:14px;background:#ffffff08;color:var(--text)}
+.ig-chat-theme-grid button>span{display:block;width:100%;aspect-ratio:3/4;border-radius:10px;border:1px solid #ffffff22}
+.ig-chat-theme-grid button.active{border:2px solid var(--neon,#38bdf8);padding:4px}
+.ig-chat-theme-grid small{text-align:center;font-size:11px}
+.ig-chat-font-grid button small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.ig-chat .ig-compose fieldset>button,.ig-chat .ig-compose fieldset>button:hover,.ig-chat .ig-compose fieldset>button:focus,.ig-chat .ig-compose fieldset>button:focus-visible,.ig-chat .ig-compose fieldset>button:active{background:transparent!important;background-color:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important}
+.ig-chat .ig-compose fieldset>button.is-recording{background:transparent!important;color:#ff718c!important}
+.ig-chat .ig-compose fieldset>button:focus-visible{color:var(--neon,#38bdf8)!important}
