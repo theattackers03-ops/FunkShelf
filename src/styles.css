@@ -2413,3 +2413,14 @@ button,a{-webkit-tap-highlight-color:transparent}
   .ig-header-actions button { min-width: 34px; width: 36px; height: 36px; }
   .ig-friend-profile-card { border-radius: 21px; padding: 26px 17px 17px; }
 }
+
+/* Admin token gifting panel */
+.admin-token-grant{margin:18px 0 24px;padding:18px;border:1px solid color-mix(in srgb,var(--cyan) 48%,var(--line));border-radius:22px;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--cyan) 16%,transparent),transparent 55%),linear-gradient(145deg,var(--panel2),var(--panel));box-shadow:0 12px 32px #00000018}
+.admin-token-grant-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-token-grant-head h3{margin:5px 0 0}
+.admin-token-gift{display:grid;place-items:center;min-width:58px;height:58px;border-radius:18px;background:linear-gradient(145deg,#0e7490,#2563eb);color:#fff;font-weight:900;box-shadow:0 0 22px #0ea5e944}
+.admin-token-grant>p{color:var(--muted);font-size:.92rem;line-height:1.55}
+.admin-token-grant form{display:grid;gap:12px}
+.admin-token-grant label{display:grid;gap:6px;font-weight:650}
+.admin-token-grant input{width:100%;min-width:0}
+.admin-token-grant button{margin-top:4px}
