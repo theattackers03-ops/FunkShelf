@@ -220,6 +220,11 @@ export default function App(){
   }catch(error){console.warn("FunkShelf update check failed",error);if(showMessage)setUpdateMessage(tx("تعذّر التحقق من التحديث. تحقق من الإنترنت وحاول مجدداً.","Could not check for updates. Check your internet connection and try again."));return false;}
   finally{if(showMessage)setUpdateCheckBusy(false);}
  }
+ // Automatic native startup update check: prompt once for each newly published version.
+ useEffect(()=>{
+  if(!Capacitor.isNativePlatform())return;
+  void inspectAppUpdate(false);
+ },[]);
  async function fetchLatestUpdateMetadata(){const url=UPDATE_INFO_URL+"?v="+Date.now();if(Capacitor.isNativePlatform()){const response=await CapacitorHttp.get({url,headers:{"Cache-Control":"no-cache"}});if(response.status<200||response.status>=300)throw new Error("Update info request failed with HTTP "+response.status);return typeof response.data==="string"?JSON.parse(response.data):response.data;}const response=await fetch(url,{cache:"no-store",headers:{"Cache-Control":"no-cache"}});if(!response.ok)throw new Error("Update info unavailable (HTTP "+response.status+")");return await response.json();}
  async function getLatestAppRelease(){const latest=await fetchLatestUpdateMetadata();if(!latest.apkUrl||!/^https:\/\//.test(latest.apkUrl)||!latest.versionName||!Number.isFinite(Number(latest.versionCode)))throw new Error("Invalid APK update metadata");setLatestAvailableVersion(String(latest.versionName));return latest;}
  async function downloadAppUpdate(){try{setUpdateMessage(tx("جارٍ فتح موقع تحديثات FunkShelf…","Opening the FunkShelf update website…"));if(Capacitor.isNativePlatform())await Browser.open({url:UPDATE_PAGE_URL});else window.open(UPDATE_PAGE_URL,"_blank","noopener,noreferrer");}catch(error){console.warn("Could not open update website",error);setUpdateMessage(tx("تعذّر فتح موقع التحديث. حاول مرة أخرى.","Could not open the update website. Please try again."));}}
