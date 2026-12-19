@@ -361,7 +361,7 @@ for number, icon_id in enumerate(icon_ids, start=1):
     resource = "fs_launcher_" + icon_id.replace("-", "_")
     image = source_dir / f"fs_launcher_{number:02d}.png"
     shutil.copy2(image, mipmap_nodpi / f"{resource}.png")
-    shutil.copy2(image, res / "drawable-nodpi" / f"{resource}_foreground.png")
+    shutil.copy2(image, drawable_nodpi / f"{resource}_foreground.png")
     adaptive = (
         '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">'
         '<background android:drawable="@color/fs_launcher_background"/>'
