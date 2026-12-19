@@ -2073,3 +2073,22 @@ button,a{-webkit-tap-highlight-color:transparent}
 .fs-vip-store-head>b{white-space:nowrap;color:#f8d98a;font-size:14px}
 .fs-vip-store-card .primary-btn{background:linear-gradient(100deg,#9b6a19,#f2d078)!important;color:#1b1408!important;border:0!important;font-weight:900}
 .ig-chat-font-grid button.vip-locked,.ig-chat-shape-grid button.vip-locked{opacity:.48;filter:saturate(.5)}
+
+
+/* FunkShelf group chat */
+.ig-group-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 8px}
+.ig-group-list-head h3{margin:0}
+.ig-group-avatar{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#15558a,#7c3aed);color:#fff}
+.ig-group-modal{max-height:88dvh;overflow-y:auto}
+.ig-group-modal>input:not([type=checkbox]){width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.ig-group-friend-picker{display:flex;flex-direction:column;gap:5px;max-height:42dvh;overflow-y:auto;margin:8px 0 12px}
+.ig-group-friend-picker label{display:flex;align-items:center;gap:10px;padding:9px;border-radius:10px;background:var(--surface);color:var(--text)}
+.ig-group-friend-picker label input{width:18px;height:18px;accent-color:var(--neon,#38bdf8)}
+.ig-group-friend-picker label span{display:flex;flex-direction:column;gap:2px}
+.ig-group-friend-picker label small{opacity:.65}
+.ig-group-member-strip{display:flex;gap:12px;overflow-x:auto;padding:12px 14px;border-bottom:1px solid #ffffff18}
+.ig-group-member-strip>span{display:flex;align-items:center;flex-direction:column;gap:4px;min-width:54px;max-width:70px;font-size:10px;text-align:center}
+.ig-group-member-strip i{width:34px;height:34px;border-radius:50%;overflow:hidden;background:#26364b;display:grid;place-items:center;font-style:normal}
+.ig-group-member-strip img{width:100%;height:100%;object-fit:cover}
+.ig-group-sender{display:block;font-size:10px;font-weight:800;opacity:.7;margin-bottom:4px}
+.ig-group-chat .ig-message-list{padding-bottom:18px}
