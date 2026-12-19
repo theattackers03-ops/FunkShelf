@@ -23,5 +23,5 @@ begin
  insert into public.token_transactions(user_id,amount,reason,idempotency_key,description) values(v_user,-5,'chat_font_purchase','chat-font:'||p_font_id||':'||gen_random_uuid()::text,'شراء خط محادثة: '||p_font_id);
  return jsonb_build_object('owned',true,'font_id',p_font_id,'balance',v_balance);
 end; $$;
-revoke all on function public.purchase_chat_font(text) from public;
+revoke all on function public.purchase_chat_font(text) from public, anon;
 grant execute on function public.purchase_chat_font(text) to authenticated;
