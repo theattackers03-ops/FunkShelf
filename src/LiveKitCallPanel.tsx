@@ -1,0 +1,133 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { Room, RoomEvent, Track, type Participant, type TrackPublication } from "livekit-client";
+import { PhoneOff, Mic, MicOff, Video, VideoOff, MonitorUp, MonitorOff, Users, X } from "lucide-react";
+
+type Target = { friendId?: string; groupId?: string; label: string };
+type Props = { client: SupabaseClient | null; target: Target; language: "ar" | "en"; onClose: () => void; onNotice: (message: string) => void };
+
+function MediaTile({ participant, local = false, cameraOn = true }: { participant: Participant; local?: boolean; cameraOn?: boolean }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [hasVideo, setHasVideo] = useState(false);
+  useEffect(() => {
+    const element = videoRef.current;
+    if (!element) return;
+    const publications = Array.from(participant.videoTrackPublications.values());
+    const publication = publications.find((item: TrackPublication) => item.track && (item.source === Track.Source.Camera || item.source === Track.Source.ScreenShare));
+    const track = publication?.track;
+    if (track && cameraOn) {
+      track.attach(element);
+      setHasVideo(true);
+      return () => { track.detach(element); setHasVideo(false); };
+    }
+    setHasVideo(false);
+  }, [participant, cameraOn]);
+  return <div className="fs-call-tile">
+    <video ref={videoRef} autoPlay playsInline muted={local} className={hasVideo ? "visible" : "hidden"} />
+    {!hasVideo && <div className="fs-call-avatar"><Users size={28}/></div>}
+    <small>{local ? "أنت" : participant.identity}</small>
+  </div>;
+}
+
+export default function LiveKitCallPanel({ client, target, language, onClose, onNotice }: Props) {
+  const ar = language === "ar";
+  const [room, setRoom] = useState<Room | null>(null);
+  const [status, setStatus] = useState<"idle" | "connecting" | "connected" | "error">("idle");
+  const [error, setError] = useState("");
+  const [muted, setMuted] = useState(false);
+  const [cameraOn, setCameraOn] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [participants, setParticipants] = useState<Participant[]>([]);
+  const [mode, setMode] = useState<"audio" | "video">("audio");
+  const roomRef = useRef<Room | null>(null);
+  const t = (a: string, b: string) => ar ? a : b;
+
+  const cleanup = useCallback(async () => {
+    const current = roomRef.current;
+    roomRef.current = null;
+    setRoom(null);
+    if (current) await current.disconnect();
+    setParticipants([]);
+    setStatus("idle");
+  }, []);
+
+  useEffect(() => () => { void roomRef.current?.disconnect(); }, []);
+
+  const startCall = async (callMode: "audio" | "video") => {
+    if (!client || status === "connecting" || status === "connected") return;
+    setMode(callMode);
+    setStatus("connecting");
+    setError("");
+    try {
+      const body = target.groupId ? { group_id: target.groupId } : { friend_id: target.friendId };
+      const { data, error: tokenError } = await client.functions.invoke("livekit-token", { body });
+      if (tokenError) throw tokenError;
+      if (!data?.token || !data?.serverUrl) throw new Error(data?.error || "تعذر الحصول على رمز المكالمة");
+      const nextRoom = new Room({ adaptiveStream: true, dynacast: true });
+      roomRef.current = nextRoom;
+      const refresh = () => setParticipants([nextRoom.localParticipant, ...Array.from(nextRoom.remoteParticipants.values())]);
+      nextRoom.on(RoomEvent.ParticipantConnected, refresh);
+      nextRoom.on(RoomEvent.ParticipantDisconnected, refresh);
+      nextRoom.on(RoomEvent.TrackSubscribed, refresh);
+      nextRoom.on(RoomEvent.TrackUnsubscribed, refresh);
+      nextRoom.on(RoomEvent.LocalTrackPublished, refresh);
+      nextRoom.on(RoomEvent.LocalTrackUnpublished, refresh);
+      nextRoom.on(RoomEvent.Disconnected, () => { setStatus("idle"); setRoom(null); setParticipants([]); });
+      await nextRoom.connect(data.serverUrl, data.token);
+      await nextRoom.localParticipant.setMicrophoneEnabled(true);
+      if (callMode === "video") {
+        await nextRoom.localParticipant.setCameraEnabled(true);
+        setCameraOn(true);
+      }
+      setRoom(nextRoom);
+      setParticipants([nextRoom.localParticipant, ...Array.from(nextRoom.remoteParticipants.values())]);
+      setStatus("connected");
+    } catch (e) {
+      const message = e instanceof Error ? e.message : String(e);
+      setError(message);
+      setStatus("error");
+      roomRef.current = null;
+    }
+  };
+
+  const toggleMic = async () => {
+    if (!room) return;
+    const next = !muted;
+    await room.localParticipant.setMicrophoneEnabled(!next);
+    setMuted(next);
+  };
+  const toggleCamera = async () => {
+    if (!room) return;
+    const next = !cameraOn;
+    await room.localParticipant.setCameraEnabled(next);
+    setCameraOn(next);
+  };
+  const toggleScreen = async () => {
+    if (!room) return;
+    try {
+      const next = !sharing;
+      await room.localParticipant.setScreenShareEnabled(next);
+      setSharing(next);
+    } catch (e) {
+      onNotice(t("مشاركة الشاشة غير مدعومة على هذا الجهاز أو المتصفح.", "Screen sharing is not supported on this device or browser."));
+    }
+  };
+  const endCall = async () => { await cleanup(); onClose(); };
+
+  return <div className="fs-call-backdrop" role="dialog" aria-modal="true" aria-label={t("المكالمة","Call")}>
+    <section className="fs-call-panel">
+      <header><div><b>{target.label}</b><small>{status === "connected" ? t("متصل","Connected") : status === "connecting" ? t("جارٍ الاتصال...","Connecting...") : t("مكالمة FunkShelf","FunkShelf call")}</small></div><button type="button" onClick={endCall} aria-label={t("إغلاق","Close")}><X size={20}/></button></header>
+      {status === "idle" && <div className="fs-call-start"><div className="fs-call-logo"><PhoneOff size={30}/></div><b>{t("ابدأ مكالمتك","Start your call")}</b><p>{t("اختر مكالمة صوتية أو مكالمة فيديو.","Choose an audio or video call.")}</p><button type="button" onClick={() => void startCall("audio")}><Mic size={18}/>{t("مكالمة صوتية","Voice call")}</button><button type="button" onClick={() => void startCall("video")}><Video size={18}/>{t("مكالمة فيديو","Video call")}</button></div>}
+      {status === "connecting" && <div className="fs-call-state">{t("جارٍ الاتصال بغرفة المكالمة...","Connecting to call room...")}</div>}
+      {status === "error" && <div className="fs-call-state fs-call-error"><p>{error}</p><button type="button" onClick={() => setStatus("idle")}>{t("حاول مجدداً","Try again")}</button></div>}
+      {status === "connected" && <><div className="fs-call-grid">{participants.map((participant) => <MediaTile key={participant.identity} participant={participant} local={participant === room?.localParticipant} cameraOn={participant === room?.localParticipant ? cameraOn : true}/>)}</div><div className="fs-call-controls">
+        <button type="button" onClick={() => void toggleMic()} title={muted ? t("تشغيل الميكروفون","Unmute") : t("كتم الميكروفون","Mute")}>{muted ? <MicOff/> : <Mic/>}</button>
+        <button type="button" onClick={() => void toggleCamera()} title={cameraOn ? t("إيقاف الكاميرا","Turn camera off") : t("تشغيل الكاميرا","Turn camera on")}>{cameraOn ? <VideoOff/> : <Video/>}</button>
+        <button type="button" onClick={() => void toggleScreen()} title={sharing ? t("إيقاف مشاركة الشاشة","Stop screen share") : t("مشاركة الشاشة","Share screen")}>{sharing ? <MonitorOff/> : <MonitorUp/>}</button>
+        <button type="button" className="danger" onClick={() => void endCall()} title={t("إنهاء المكالمة","End call")}><PhoneOff/></button>
+      </div></>}
+      <footer>{t("تحتاج المكالمة إلى اتصال إنترنت وإذن الميكروفون/الكاميرا.","Calls require internet and microphone/camera permission.")}</footer>
+    </section>
+    <style>{`.fs-call-backdrop{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:14px;background:#020611eF}.fs-call-panel{width:min(100%,620px);max-height:92dvh;overflow:auto;border:1px solid #29445e;border-radius:22px;background:linear-gradient(145deg,#0b1624,#080d16);color:#eff7ff;box-shadow:0 20px 70px #000a}.fs-call-panel header{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid #ffffff16}.fs-call-panel header div{display:flex;flex-direction:column;gap:4px}.fs-call-panel header small,.fs-call-panel footer{color:#9eb4c9;font-size:11px}.fs-call-panel header button,.fs-call-controls button{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff20;border-radius:50%;background:#142538;color:#e9f5ff}.fs-call-start{display:flex;align-items:center;flex-direction:column;gap:12px;padding:28px 18px}.fs-call-logo{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#123c59;color:#66d7ff}.fs-call-start p{margin:0;color:#a8bbce;font-size:13px;text-align:center}.fs-call-start>button,.fs-call-state button{display:flex;align-items:center;justify-content:center;gap:9px;width:min(100%,280px);min-height:46px;border:1px solid #258ec4;border-radius:14px;background:linear-gradient(120deg,#087eae,#2359bd);color:white;font-weight:800}.fs-call-state{padding:32px 18px;text-align:center}.fs-call-error{color:#ff9ba9;overflow-wrap:anywhere}.fs-call-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;padding:12px}.fs-call-tile{position:relative;display:grid;place-items:center;min-height:190px;overflow:hidden;border:1px solid #28445c;border-radius:16px;background:#101e2d}.fs-call-tile video{width:100%;height:100%;min-height:190px;object-fit:cover}.fs-call-tile video.hidden{display:none}.fs-call-tile small{position:absolute;bottom:8px;left:8px;right:8px;padding:5px 8px;border-radius:8px;background:#0009;color:white;overflow:hidden;text-overflow:ellipsis}.fs-call-avatar{color:#65cfff}.fs-call-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px}.fs-call-controls button{width:52px;height:52px}.fs-call-controls button.danger{background:#a8203a;border-color:#ed536a}.fs-call-panel footer{padding:10px 16px 16px;text-align:center}`}</style>
+  </div>;
+}
