@@ -378,7 +378,15 @@ for number, icon_id in enumerate(icon_ids, start=1):
     resource = "fs_launcher_" + icon_id.replace("-", "_")
     image = source_dir / f"fs_launcher_{number:02d}.png"
     shutil.copy2(image, mipmap_nodpi / f"{resource}.png")
-    shutil.copy2(image, drawable_nodpi / f"{resource}_foreground.png")
+    # Keep adaptive foreground artwork inside Android's central safe area.
+    safe_foreground = drawable / f"{resource}_foreground.xml"
+    safe_foreground.write_text(
+        '<inset xmlns:android="http://schemas.android.com/apk/res/android" '
+        f'android:drawable="@drawable/{resource}" '
+        'android:insetLeft="20dp" android:insetTop="20dp" '
+        'android:insetRight="20dp" android:insetBottom="20dp"/>',
+        encoding="utf-8"
+    )
     adaptive = (
         '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">'
         '<background android:drawable="@color/fs_launcher_background"/>'
@@ -395,13 +403,12 @@ res = Path("android/app/src/main/res")
 brand = res / "drawable" / "fs_launcher_brand.xml"
 brand.parent.mkdir(parents=True, exist_ok=True)
 brand.write_text("""<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-<path android:fillColor="#090014" android:pathData="M0,0h108v108h-108z"/>
-<path android:fillColor="#8B00FF" android:pathData="M5,5h98v98h-98z"/>
-<path android:fillColor="#090014" android:pathData="M12,12h84v84h-84z"/>
+<group android:scaleX="0.70" android:scaleY="0.70" android:pivotX="54" android:pivotY="54">
 <path android:fillColor="#FFD52A" android:pathData="M16,39 L23,17 L39,31 L54,7 L69,31 L85,17 L92,39 L85,45 L23,45 Z"/>
 <path android:fillColor="#FFF18A" android:pathData="M23,36 L27,23 L40,36 L54,13 L68,36 L81,23 L85,36 Z"/>
 <path android:fillColor="#F000FF" android:pathData="M19,55 L19,49 L49,49 L49,59 L31,59 L31,67 L46,67 L46,77 L31,77 L31,91 L19,91 Z"/>
 <path android:fillColor="#FFFFFF" android:pathData="M88,51 L88,60 L69,60 Q65,60 65,63 Q65,66 71,67 L80,70 Q91,73 91,82 Q91,91 78,91 L58,91 L58,82 L78,82 Q81,82 81,80 Q81,78 76,77 L66,74 Q54,70 54,62 Q54,51 69,51 Z"/>
+</group>
 </vector>
 """, encoding="utf-8")
 colors = res / "values" / "fs_launcher_colors.xml"
@@ -413,9 +420,11 @@ legacy_xml = """<vector xmlns:android="http://schemas.android.com/apk/res/androi
 <path android:fillColor="#090014" android:pathData="M0,0h108v108h-108z"/>
 <path android:fillColor="#8B00FF" android:pathData="M5,5h98v98h-98z"/>
 <path android:fillColor="#090014" android:pathData="M12,12h84v84h-84z"/>
+<group android:scaleX="0.70" android:scaleY="0.70" android:pivotX="54" android:pivotY="54">
 <path android:fillColor="#FFD52A" android:pathData="M16,39 L23,17 L39,31 L54,7 L69,31 L85,17 L92,39 L85,45 L23,45 Z"/>
 <path android:fillColor="#F000FF" android:pathData="M19,55 L19,49 L49,49 L49,59 L31,59 L31,67 L46,67 L46,77 L31,77 L31,91 L19,91 Z"/>
 <path android:fillColor="#FFFFFF" android:pathData="M88,51 L88,60 L69,60 Q65,60 65,63 Q65,66 71,67 L80,70 Q91,73 91,82 Q91,91 78,91 L58,91 L58,82 L78,82 Q81,82 81,80 Q81,78 76,77 L66,74 Q54,70 54,62 Q54,51 69,51 Z"/>
+</group>
 </vector>
 """
 for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
