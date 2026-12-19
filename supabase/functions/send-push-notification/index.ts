@@ -3,7 +3,7 @@ import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-funkshelf-internal-key",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-funkshelf-internal-key, x-funkshelf-github-oidc",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
