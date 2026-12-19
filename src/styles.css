@@ -2101,3 +2101,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .fs-topup-estimate{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;background:#38bdf81c}
 .fs-topup-estimate b{font-size:22px;color:#67d7ff}
 .fs-topup-estimate small{opacity:.75}
+
+
+/* Keep the social hub content clear of the modal close control on narrow screens. */
+.modal.social-modal > .social-hub{padding-top:48px!important;box-sizing:border-box!important;}
+@media (max-width:600px){.modal.social-modal > .social-hub{padding-top:56px!important;}}
