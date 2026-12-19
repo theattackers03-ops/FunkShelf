@@ -127,6 +127,7 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  const [incomingBubbleColor,setIncomingBubbleColor]=useState("#171e2a");
  const [bubbleShape,setBubbleShape]=useState("classic");
  const [chatFont,setChatFont]=useState("system");
+ useEffect(()=>{if(vipActive)return;if(!["system","rounded"].includes(chatFont)){setChatFont("system");void saveChatAppearance({chat_font:"system"});}if(!["classic","rounded"].includes(bubbleShape)){setBubbleShape("classic");void saveChatAppearance({bubble_shape:"classic"});}},[vipActive,chatFont,bubbleShape]);
  const wallpaperInput=useRef<HTMLInputElement>(null);
  const [muted,setMuted]=useState(false);
  const [mutedUntil,setMutedUntil]=useState<string|null>(null);
