@@ -156,6 +156,8 @@ Deno.serve(async (req: Request) => {
     const { data: preference } = await admin.from("user_notification_preferences")
       .select("messages").eq("user_id", message.recipient_id).maybeSingle();
     if (preference?.messages === false) return json({ ok: true, skipped: "recipient disabled message notifications" });
+    const { data: conversationPreference } = await admin.from("conversation_preferences").select("muted").eq("user_id", message.recipient_id).eq("peer_user_id", message.sender_id).maybeSingle();
+    if (conversationPreference?.muted === true) return json({ ok: true, skipped: "recipient muted this conversation" });
     const { data: sender } = await admin.from("user_profiles").select("display_name,username").eq("user_id", user.id).maybeSingle();
     const senderName = String(sender?.username ? "@" + sender.username : sender?.display_name || "FunkShelf user").trim().slice(0, 70);
     title = "Message from " + senderName;
