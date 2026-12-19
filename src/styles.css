@@ -2425,3 +2425,16 @@ button,a{-webkit-tap-highlight-color:transparent}
 .admin-token-grant label{display:grid;gap:6px;font-weight:650}
 .admin-token-grant input{width:100%;min-width:0}
 .admin-token-grant button{margin-top:4px}
+
+/* Expanded chat-only theme and message bubble styles */
+.ig-chat .ig-message-bubble.bubble-shape-notch{border-radius:18px 18px 18px 3px!important;clip-path:polygon(0 0,100% 0,100% 100%,12px 100%,0 calc(100% - 12px))}
+.ig-chat .ig-message-row.outgoing .ig-message-bubble.bubble-shape-notch{clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.ig-chat .ig-message-bubble.bubble-shape-double{border:3px double color-mix(in srgb,var(--neon,#38bdf8) 75%,white)!important;border-radius:18px!important}
+.ig-chat .ig-message-bubble.bubble-shape-glass{background:color-mix(in srgb,var(--panel2) 58%,transparent)!important;backdrop-filter:blur(16px) saturate(1.5);border:1px solid #ffffff55!important;box-shadow:inset 0 1px #ffffff30,0 8px 24px #0003}
+.ig-chat .ig-message-bubble.bubble-shape-gradient{background:linear-gradient(120deg,#2563eb,#7c3aed,#db2777)!important;color:#fff!important;border:0!important;border-radius:20px!important;background-size:200% 200%!important;animation:fsBubbleFlow 7s ease infinite}
+.ig-chat .ig-message-bubble.bubble-shape-comic{border:2px solid currentColor!important;border-radius:18px 18px 18px 4px!important;box-shadow:3px 3px 0 #0008!important;font-weight:700}
+.ig-chat .ig-message-bubble.bubble-shape-outline{background:transparent!important;border:2px solid var(--neon,#38bdf8)!important;border-radius:18px!important}
+.ig-chat .ig-message-bubble.bubble-shape-heart{border-radius:24px 24px 24px 5px!important;box-shadow:0 0 0 1px #fb718555,0 0 18px #fb718533!important}
+.ig-chat .ig-message-bubble.bubble-shape-ticket{border-radius:12px!important;border:1px dashed #ffffff99!important;mask-image:radial-gradient(circle at 0 50%,transparent 5px,black 5.5px),radial-gradient(circle at 100% 50%,transparent 5px,black 5.5px)}
+.ig-chat-theme-grid button>span{background-size:cover;background-position:center}
+@keyframes fsBubbleFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
