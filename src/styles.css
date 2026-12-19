@@ -2215,3 +2215,5 @@ button,a{-webkit-tap-highlight-color:transparent}
 .fs-story-viewer-actions button{display:flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid #ffffff24;border-radius:13px;background:#172432;color:white;font-size:11px}
 .fs-story-viewer>small{display:flex;align-items:center;gap:5px;color:#9aafc3;font-size:10px}
 .fs-story-busy{display:block;margin-top:8px;color:#70d6ff}
+
+.fs-vip-countdown{display:block!important;margin-top:5px;color:#f8d98a!important;font-weight:800;font-size:12px!important;letter-spacing:.1px;}
