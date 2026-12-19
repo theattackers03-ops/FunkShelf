@@ -53,7 +53,6 @@ export default function ProfileStories({client,userId,profileId,language}:{clien
  async function deleteStory(story:Story){
   if(!own)return;const {error}=await client.from("profile_stories").delete().eq("id",story.id).eq("user_id",profileId);if(error)alert(error.message);else{await client.storage.from("profile-stories").remove([story.media_path]);await load();setViewer(null);}
  }
- const activeHighlight=viewer?.kind==="highlight"?highlights.find(h=>h.id===viewer.id):null;
  const activeItems=viewer?.kind==="highlight"?items.filter(x=>x.highlight_id===viewer.id):stories;
  const active=viewer?activeItems[viewer.index]:null;
  return <section className="fs-profile-stories">
