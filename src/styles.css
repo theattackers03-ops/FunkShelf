@@ -2438,3 +2438,13 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-chat .ig-message-bubble.bubble-shape-ticket{border-radius:12px!important;border:1px dashed #ffffff99!important;mask-image:radial-gradient(circle at 0 50%,transparent 5px,black 5.5px),radial-gradient(circle at 100% 50%,transparent 5px,black 5.5px)}
 .ig-chat-theme-grid button>span{background-size:cover;background-position:center}
 @keyframes fsBubbleFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* Distinct previews for every new bubble option */
+.bubble-shape-preview.bubble-shape-notch{clip-path:polygon(0 0,100% 0,100% 100%,9px 100%,0 calc(100% - 9px));border-radius:9px}
+.bubble-shape-preview.bubble-shape-double{border:3px double #bfdbfe;background:linear-gradient(135deg,#2563eb,#38bdf8)}
+.bubble-shape-preview.bubble-shape-glass{background:linear-gradient(135deg,#ffffff88,#38bdf888);border:1px solid #ffffffaa;box-shadow:inset 0 1px #fff8}
+.bubble-shape-preview.bubble-shape-gradient{background:linear-gradient(110deg,#2563eb,#7c3aed,#db2777);background-size:200% 200%;animation:fsBubbleFlow 4s ease infinite}
+.bubble-shape-preview.bubble-shape-comic{border:2px solid #fff;border-radius:12px 12px 12px 3px;box-shadow:2px 2px 0 #000;background:#f97316}
+.bubble-shape-preview.bubble-shape-outline{background:transparent;border:2px solid #38bdf8}
+.bubble-shape-preview.bubble-shape-heart{background:linear-gradient(135deg,#fb7185,#be185d);box-shadow:0 0 9px #fb7185}
+.bubble-shape-preview.bubble-shape-ticket{border:1px dashed #fff;border-radius:8px;background:#475569}
