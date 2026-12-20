@@ -2492,3 +2492,44 @@ button,a{-webkit-tap-highlight-color:transparent}
 .ig-wallpaper-blur-control label{font-size:12px;font-weight:800;color:var(--text)}
 .ig-wallpaper-blur-control input[type=range]{width:100%;accent-color:var(--fs-violet,#8b20ff);min-height:24px}
 .ig-wallpaper-blur-control>div{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+
+
+/* Landscape phone layout: keep every bottom-navigation item visible and centered. */
+@media (orientation:landscape) and (max-height:520px) {
+  .bottom-nav {
+    left:50%;
+    right:auto;
+    transform:translateX(-50%);
+    width:min(780px,calc(100vw - 20px));
+    bottom:calc(5px + env(safe-area-inset-bottom,0px));
+    display:flex;
+    flex-direction:row;
+    align-items:stretch;
+    justify-content:center;
+    gap:2px;
+    padding:4px 6px;
+    border-radius:18px;
+  }
+  .bottom-nav .bottom-nav-item {
+    flex:1 1 0;
+    min-width:0;
+    min-height:48px;
+    gap:2px;
+    padding:3px 1px;
+    font-size:10px;
+    border-left-width:1px;
+  }
+  .bottom-nav .bottom-nav-item svg {
+    width:20px;
+    height:20px;
+  }
+  .bottom-nav .bottom-nav-item span {
+    font-size:clamp(8px,1.45vw,10px);
+    line-height:1.05;
+  }
+  .bottom-nav .bottom-nav-item small {
+    font-size:7px;
+    line-height:1;
+  }
+  .app-shell { padding-bottom:68px; }
+}
