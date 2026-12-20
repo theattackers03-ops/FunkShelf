@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { registerPlugin } from "@capacitor/core";
-import { Search, UserPlus, Check, X, MessageCircle, Send, ArrowLeft, Users, ImagePlus, Film, Mic, Square, Paperclip, Eye, Download, Trash2, Camera, Copy, Forward, Zap, SwitchCamera, Video, Aperture, RotateCcw, Sticker, Share2, VolumeX, Volume2, Ban, ShieldCheck, Palette, Phone, PhoneOff } from "lucide-react";
+import { Search, UserPlus, Check, X, Info, MessageCircle, Send, ArrowLeft, Users, ImagePlus, Film, Mic, Square, Paperclip, Eye, Download, Trash2, Camera, Copy, Forward, Zap, SwitchCamera, Video, Aperture, RotateCcw, Sticker, Share2, VolumeX, Volume2, Ban, ShieldCheck, Palette, Phone, PhoneOff } from "lucide-react";
 import LiveKitCallPanel from "./LiveKitCallPanel";
 
 type Profile = { user_id:string; username?:string|null; display_name:string|null; bio:string|null; avatar_url:string|null; banner_url?:string|null };
@@ -457,6 +457,7 @@ const chatThemes=[{id:"default",ar:"الافتراضي",en:"Default",bg:"linear-
       <div className="ig-header-actions">
         <button type="button" title={tx("اتصال صوتي","Voice call")} aria-label={tx("اتصال صوتي","Voice call")} onClick={()=>setCallTarget({friendId:selected.user_id,label:display(selected),mode:"audio"})}><Phone size={21}/></button>
         <button type="button" title={tx("مكالمة فيديو","Video call")} aria-label={tx("مكالمة فيديو","Video call")} onClick={()=>setCallTarget({friendId:selected.user_id,label:display(selected),mode:"video"})}><Video size={21}/></button>
+        <button type="button" title={tx("معلومات المحادثة","Chat details")} aria-label={tx("معلومات المحادثة","Chat details")} onClick={()=>setShowFriendQuickProfile(true)}><Info size={21}/></button>
       </div>
     </header>
     <div className="ig-chat-scroll" onTouchStart={e=>{pullRefreshStartY.current=e.currentTarget.scrollTop<=1?e.touches[0].clientY:null;}} onTouchEnd={e=>{const start=pullRefreshStartY.current;pullRefreshStartY.current=null;if(start===null||refreshingChat||e.currentTarget.scrollTop>1)return;const distance=e.changedTouches[0].clientY-start;if(distance>82){setRefreshingChat(true);void (async()=>{try{await loadMessages(selected);}finally{setRefreshingChat(false);}})();}}} style={{background:chatWallpaperUrl?"#070b16":(chatThemes.find(t=>t.id===chatTheme)?.bg||chatThemes[0].bg),"--chat-wallpaper":chatWallpaperUrl?"url("+chatWallpaperUrl+")":"none","--chat-wallpaper-blur":wallpaperBlur+"px","--chat-outgoing-color":outgoingBubbleColor,"--chat-incoming-color":incomingBubbleColor} as React.CSSProperties}>
