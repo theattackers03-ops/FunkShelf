@@ -2448,3 +2448,16 @@ button,a{-webkit-tap-highlight-color:transparent}
 .bubble-shape-preview.bubble-shape-outline{background:transparent;border:2px solid #38bdf8}
 .bubble-shape-preview.bubble-shape-heart{background:linear-gradient(135deg,#fb7185,#be185d);box-shadow:0 0 9px #fb7185}
 .bubble-shape-preview.bubble-shape-ticket{border:1px dashed #fff;border-radius:8px;background:#475569}
+
+/* New profile frame and avatar effect finishes */
+.profile-avatar-frame.frame-obsidian{filter:drop-shadow(0 0 7px #38bdf8aa)}
+.profile-avatar-frame.frame-aurora{filter:drop-shadow(0 0 8px #5eead4aa) drop-shadow(0 0 5px #a78bfaaa)}
+.profile-avatar-frame.frame-cyber-circuit{border-style:dashed!important;filter:drop-shadow(0 0 5px #22d3eeaa)}
+.profile-avatar-frame.frame-ice-crystal{filter:drop-shadow(0 0 9px #bae6fdcc)}
+.profile-avatar-frame.frame-royal-flame{filter:drop-shadow(0 0 9px #f97316aa)}
+.profile-avatar-frame.effect-comet-trail:after{content:"✦  ·  ✧";position:absolute;inset:-9px;display:grid;place-items:start end;padding:2px 8px;color:#bae6fd;font-size:17px;pointer-events:none;text-shadow:0 0 9px #38bdf8;animation:fsCometOrbit 5s linear infinite}
+.profile-avatar-frame.effect-electric-pulse{animation:fsElectricPulse 2.2s ease-in-out infinite}
+.profile-avatar-frame.effect-starlight:after{content:"✧  ✦  ✧";position:absolute;inset:-7px;display:grid;place-items:start center;color:#f8fafc;font-size:12px;letter-spacing:7px;pointer-events:none;text-shadow:0 0 9px #fff;animation:fsStarTwinkle 2.5s ease-in-out infinite}
+@keyframes fsCometOrbit{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes fsElectricPulse{0%,100%{filter:drop-shadow(0 0 3px #22d3ee66)}50%{filter:drop-shadow(0 0 12px #22d3eecc)}}
+@keyframes fsStarTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
