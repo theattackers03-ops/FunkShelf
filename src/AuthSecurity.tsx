@@ -10,11 +10,13 @@ export default function AuthSecurity({ client, mode, language="ar", onComplete, 
   const [busy, setBusy] = useState(false);
 
   async function refreshFactors() {
-    const { data, error } = await client.auth.mfa.listFactors();
-    if (error) { onNotice(tx("تعذر تحميل المصادقة الثنائية: ","Could not load two-factor authentication: ") + error.message); return; }
-    const verified = (data?.totp ?? []).filter((factor: any) => factor.status === "verified");
-    setFactors(verified);
-    if (!factorId && verified[0]) setFactorId(verified[0].id);
+    try{
+      const { data, error } = await client.auth.mfa.listFactors();
+      if (error) throw error;
+      const verified = (data?.totp ?? []).filter((factor: any) => factor.status === "verified");
+      setFactors(verified);
+      if (!factorId && verified[0]) setFactorId(verified[0].id);
+    }catch(error){onNotice(tx("تعذر تحميل المصادقة الثنائية: ","Could not load two-factor authentication: ")+(error instanceof Error?error.message:"Unknown error"));}
   }
 
   useEffect(() => { void refreshFactors(); }, []);
@@ -82,10 +84,15 @@ export default function AuthSecurity({ client, mode, language="ar", onComplete, 
   async function removeFactor(id: string) {
     if (!window.confirm(factors.length <= 1 ? tx("هل تريد تعطيل المصادقة الثنائية لهذا الحساب؟","Disable two-factor authentication for this account?") : tx("هل تريد إزالة وسيلة المصادقة هذه؟","Remove this authentication method?"))) return;
     setBusy(true);
-    const { error } = await client.auth.mfa.unenroll({ factorId: id });
-    setBusy(false);
-    if (error) { onNotice(tx("تعذر إزالة وسيلة المصادقة: ","Could not remove authentication method: ") + error.message); return; }
-    await client.auth.refreshSession(); await refreshFactors(); onNotice(tx("تمت إزالة وسيلة المصادقة.","Authentication method removed."));
+    try{
+      const { error } = await client.auth.mfa.unenroll({ factorId: id });
+      if (error) throw error;
+      const {error:refreshError}=await client.auth.refreshSession();
+      if(refreshError)throw refreshError;
+      await refreshFactors();
+      onNotice(tx("تمت إزالة وسيلة المصادقة.","Authentication method removed."));
+    }catch(error){onNotice(tx("تعذر إزالة وسيلة المصادقة: ","Could not remove authentication method: ")+(error instanceof Error?error.message:"Unknown error"));}
+    finally{setBusy(false);}
   }
 
   if (mode === "challenge") return <div className="auth-security-panel" dir={language==="ar"?"rtl":"ltr"}>
