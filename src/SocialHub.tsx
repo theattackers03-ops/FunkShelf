@@ -169,7 +169,8 @@ const chatThemes=[{id:"default",ar:"الافتراضي",en:"Default",bg:"linear-
   try{
    context=new AudioContextCtor();
    const ring=()=>{if(context.state==="suspended")void context.resume();const now=context.currentTime;[0,0.32,0.64].forEach((offset,index)=>{const osc=context.createOscillator();const gain=context.createGain();osc.type="sine";osc.frequency.value=index===1?880:660;gain.gain.setValueAtTime(0.0001,now+offset);gain.gain.exponentialRampToValueAtTime(0.12,now+offset+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,now+offset+0.22);osc.connect(gain);gain.connect(context.destination);osc.start(now+offset);osc.stop(now+offset+0.24);});};
-   ring();timer=setInterval(ring,1700);
+   // Resume the audio context first; Android WebView may create it suspended.
+   void context.resume().then(()=>{if(!timer){ring();timer=setInterval(ring,1900);}}).catch((error:any)=>console.warn("Could not resume incoming-call ringtone audio",error));
   }catch(error){console.warn("Incoming call ringtone could not start",error);}
   return()=>{if(timer)clearInterval(timer);if(context&&context.state!=="closed")void context.close();};
  },[incomingCall]);
