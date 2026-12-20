@@ -2461,3 +2461,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 @keyframes fsCometOrbit{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 @keyframes fsElectricPulse{0%,100%{filter:drop-shadow(0 0 3px #22d3ee66)}50%{filter:drop-shadow(0 0 12px #22d3eecc)}}
 @keyframes fsStarTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
+
+.cosmetic-new-label{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin:0 0 5px;padding:3px 8px;border-radius:999px;background:linear-gradient(100deg,#0e7490,#2563eb);color:#fff;font-size:9px;font-weight:900;letter-spacing:.5px;box-shadow:0 0 12px #38bdf844}
+.theme-shop-card>.cosmetic-new-label{margin:4px 0 8px}
