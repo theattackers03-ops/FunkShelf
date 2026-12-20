@@ -354,10 +354,14 @@ export default function App(){
   finally{setAdminCodeBusy(false);}
  }
  async function loadWeeklyMissions(){
-  if(!supabase)return;setWeeklyMissionsBusy(true);
-  const {data,error}=await supabase.rpc("get_weekly_missions");
-  if(error){console.warn("Weekly missions could not be loaded",error.message);}else{setWeeklyMissions(Array.isArray(data?.missions)?data.missions:[]);}
-  setWeeklyMissionsBusy(false);
+  if(!supabase)return;
+  setWeeklyMissionsBusy(true);
+  try{
+    const {data,error}=await supabase.rpc("get_weekly_missions");
+    if(error){console.warn("Weekly missions could not be loaded",error.message);setNotice(tx("تعذر تحميل جوائز المهام: ","Could not load mission rewards: ")+error.message);return;}
+    setWeeklyMissions(Array.isArray(data?.missions)?data.missions:[]);
+  }catch(error:any){setNotice(tx("تعذر تحميل جوائز المهام: ","Could not load mission rewards: ")+(error?.message||"Unknown error"));}
+  finally{setWeeklyMissionsBusy(false);}
  }
  async function claimWeeklyMission(id:string){
   if(!supabase||!user||weeklyMissionLocks.current.has(id))return;
@@ -657,7 +661,7 @@ export default function App(){
   setThemeApplyBusy(true);
   try{
     const temporaryAccess=vipActive||DEVELOPER_THEME_IDS.includes(themeId as any);
-    if(!(await enforceMfaIfNeeded()))return;
+    if(!temporaryAccess&&!(await enforceMfaIfNeeded()))return;
     if(!temporaryAccess){
       const {data,error}=await supabase.from("user_cosmetic_preferences").upsert({user_id:user.id,slot:"app_theme",cosmetic_id:themeId},{onConflict:"user_id,slot"}).select("slot,cosmetic_id").single();
       if(error||!data||data.cosmetic_id!==themeId){setNotice(tx("لم يتم حفظ الثيم في حسابك: ","Could not save the theme to your account: ")+(error?.message||"Save could not be verified."));return;}
