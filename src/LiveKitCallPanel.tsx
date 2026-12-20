@@ -93,7 +93,7 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
       setError(message);
       setStatus("error");
       roomRef.current = null;
-      if(inviteRef.current){void client.from("call_invitations").update({status:"cancelled"}).eq("id",inviteRef.current).eq("status","ringing");inviteRef.current=null;}
+      if(inviteRef.current){void client.from("call_invitations").update({status:isIncoming?"ended":"cancelled"}).eq("id",inviteRef.current).eq("status",isIncoming?"accepted":"ringing");inviteRef.current=null;}
     }
   };
 
