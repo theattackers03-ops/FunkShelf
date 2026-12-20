@@ -47,8 +47,8 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
     const current = roomRef.current;
     roomRef.current = null;
     setRoom(null);
-    if (current) await current.disconnect();
-    if(inviteRef.current&&client){void client.from("call_invitations").update({status:"ended"}).eq("id",inviteRef.current).in("status",["ringing","accepted"]);inviteRef.current=null;}
+    if (current) {try{await current.disconnect();}catch(error){onNotice(t("تعذر إغلاق الاتصال بالكامل.","Could not fully close the connection."));}}
+    if(inviteRef.current&&client){const id=inviteRef.current;inviteRef.current=null;try{const {error}=await client.from("call_invitations").update({status:"ended"}).eq("id",id).in("status",["ringing","accepted"]);if(error)throw error;}catch(error){onNotice(t("تعذر تحديث حالة المكالمة.","Could not update call status."));}}
     setParticipants([]);
     setStatus("idle");
   }, []);
@@ -92,8 +92,8 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
       const message = e instanceof Error ? e.message : String(e);
       setError(message);
       setStatus("error");
-      roomRef.current = null;
-      if(inviteRef.current){void client.from("call_invitations").update({status:isIncoming?"ended":"cancelled"}).eq("id",inviteRef.current).eq("status",isIncoming?"accepted":"ringing");inviteRef.current=null;}
+      const failedRoom=roomRef.current;roomRef.current=null;if(failedRoom){try{await failedRoom.disconnect();}catch{}}
+      if(inviteRef.current&&client){const id=inviteRef.current;inviteRef.current=null;try{await client.from("call_invitations").update({status:isIncoming?"ended":"cancelled"}).eq("id",id).eq("status",isIncoming?"accepted":"ringing");}catch{}}
     }
   };
 
@@ -104,14 +104,12 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
   const toggleMic = async () => {
     if (!room) return;
     const next = !muted;
-    await room.localParticipant.setMicrophoneEnabled(!next);
-    setMuted(next);
+    try{await room.localParticipant.setMicrophoneEnabled(!next);setMuted(next);}catch(error){onNotice(t("تعذر تغيير حالة الميكروفون. تحقق من إذن الميكروفون.","Could not change microphone state. Check microphone permission."));}
   };
   const toggleCamera = async () => {
     if (!room) return;
     const next = !cameraOn;
-    await room.localParticipant.setCameraEnabled(next);
-    setCameraOn(next);
+    try{await room.localParticipant.setCameraEnabled(next);setCameraOn(next);}catch(error){onNotice(t("تعذر تغيير حالة الكاميرا. تحقق من إذن الكاميرا.","Could not change camera state. Check camera permission."));}
   };
   const toggleScreen = async () => {
     if (!room) return;
@@ -123,7 +121,7 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
       onNotice(t("مشاركة الشاشة غير مدعومة على هذا الجهاز أو المتصفح.", "Screen sharing is not supported on this device or browser."));
     }
   };
-  const endCall = async () => { await cleanup(); onClose(); };
+  const endCall = async () => { try{await cleanup();}finally{onClose();} };
 
   return <div className="fs-call-backdrop" role="dialog" aria-modal="true" aria-label={t("المكالمة","Call")}>
     <section className="fs-call-panel">
