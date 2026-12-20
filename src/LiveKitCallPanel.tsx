@@ -4,7 +4,7 @@ import { Room, RoomEvent, Track, type Participant, type TrackPublication } from 
 import { PhoneOff, Mic, MicOff, Video, VideoOff, MonitorUp, MonitorOff, Users, X } from "lucide-react";
 
 type Target = { friendId?: string; groupId?: string; label: string };
-type Props = { client: SupabaseClient | null; target: Target; initialMode?: "audio" | "video"; language: "ar" | "en"; onClose: () => void; onNotice: (message: string) => void };
+type Props = { client: SupabaseClient | null; target: Target; initialMode?: "audio" | "video"; isIncoming?: boolean; inviteId?: string; language: "ar" | "en"; onClose: () => void; onNotice: (message: string) => void };
 
 function MediaTile({ participant, local = false, cameraOn = true }: { participant: Participant; local?: boolean; cameraOn?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -29,7 +29,7 @@ function MediaTile({ participant, local = false, cameraOn = true }: { participan
   </div>;
 }
 
-export default function LiveKitCallPanel({ client, target, initialMode, language, onClose, onNotice }: Props) {
+export default function LiveKitCallPanel({ client, target, initialMode, isIncoming = false, inviteId, language, onClose, onNotice }: Props) {
   const ar = language === "ar";
   const [room, setRoom] = useState<Room | null>(null);
   const [status, setStatus] = useState<"idle" | "connecting" | "connected" | "error">("idle");
@@ -39,7 +39,7 @@ export default function LiveKitCallPanel({ client, target, initialMode, language
   const [sharing, setSharing] = useState(false);
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [trackRevision, setTrackRevision] = useState(0);
-  const roomRef = useRef<Room | null>(null);
+  const roomRef = useRef<Room | null>(null);\n  const inviteRef = useRef<string | null>(inviteId ?? null);
   const t = (a: string, b: string) => ar ? a : b;
 
   const cleanup = useCallback(async () => {
@@ -58,6 +58,11 @@ export default function LiveKitCallPanel({ client, target, initialMode, language
     setStatus("connecting");
     setError("");
     try {
+      if(target.friendId&&!isIncoming){
+        const {data:invite,error:inviteError}=await client.from("call_invitations").insert({caller_id:(await client.auth.getUser()).data.user?.id,callee_id:target.friendId,call_type:callMode}).select("id").single();
+        if(inviteError||!invite){throw inviteError||new Error("Could not create call invitation");}
+        inviteRef.current=invite.id;
+      }
       const body = target.groupId ? { group_id: target.groupId } : { friend_id: target.friendId };
       const { data, error: tokenError } = await client.functions.invoke("livekit-token", { body });
       if (tokenError) throw tokenError;
