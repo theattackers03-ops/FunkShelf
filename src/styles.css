@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Press+Start+2P&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Fira+Code:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@400;600;700;800&family=Special+Elite&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap");
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{font-family:'Space Grotesk',sans-serif;color-scheme:dark;--bg:#05020d;--panel:#0d0719;--panel2:#170b29;--text:#fff8ff;--muted:#b9a8cb;--line:#482078;--lime:#b52cff;--pink:#ff28c8} :root[data-theme=light]{color-scheme:light;--bg:#f8f1ff;--panel:#fffaff;--panel2:#f0e3ff;--text:#21102f;--muted:#725d85;--line:#d9b8f5;--lime:#8b20d6;--pink:#d51bb4}
@@ -2464,3 +2465,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 .cosmetic-new-label{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin:0 0 5px;padding:3px 8px;border-radius:999px;background:linear-gradient(100deg,#0e7490,#2563eb);color:#fff;font-size:9px;font-weight:900;letter-spacing:.5px;box-shadow:0 0 12px #38bdf844}
 .theme-shop-card>.cosmetic-new-label{margin:4px 0 8px}
+
+.fs-new-label{display:inline-flex;align-items:center;padding:2px 6px;margin-inline-start:4px;border-radius:999px;background:linear-gradient(110deg,#0891b2,#2563eb);color:#fff;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.4px;vertical-align:middle}
+.ig-chat .ig-message-bubble[style*="Press Start 2P"]{font-size:10px;line-height:1.9;letter-spacing:-.4px}
+.ig-chat-font-grid button:has(span[style*="Press Start 2P"]) span{font-size:12px;line-height:1.6}
