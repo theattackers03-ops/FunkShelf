@@ -123,7 +123,10 @@ export default function SocialHub({client,userId,language="ar",onNotice,initialF
  const [friends,setFriends]=useState<Profile[]>([]);
  const [requests,setRequests]=useState<Array<Friendship & {profile:Profile|null}>>([]);
  const [selected,setSelected]=useState<Profile|null>(null);
- const [callTarget,setCallTarget]=useState<{friendId?:string;groupId?:string;label:string;mode?:"audio"|"video";incoming?:boolean;inviteId?:string}|null>(null);\n const [incomingCall,setIncomingCall]=useState<{id:string;callerId:string;label:string;mode:"audio"|"video"}|null>(null);\n const [sendingMessage,setSendingMessage]=useState(false);\n const sendLock=useRef(false);
+ const [callTarget,setCallTarget]=useState<{friendId?:string;groupId?:string;label:string;mode?:"audio"|"video";incoming?:boolean;inviteId?:string}|null>(null);
+ const [incomingCall,setIncomingCall]=useState<{id:string;callerId:string;label:string;mode:"audio"|"video"}|null>(null);
+ const [sendingMessage,setSendingMessage]=useState(false);
+ const sendLock=useRef(false);
  const [groups,setGroups]=useState<ChatGroup[]>([]);const [selectedGroup,setSelectedGroup]=useState<ChatGroup|null>(null);const [groupMessages,setGroupMessages]=useState<GroupMessage[]>([]);const [groupDraft,setGroupDraft]=useState("");const [showCreateGroup,setShowCreateGroup]=useState(false);const [groupName,setGroupName]=useState("");const [groupSelectedMembers,setGroupSelectedMembers]=useState<string[]>([]);const [showAddGroupMembers,setShowAddGroupMembers]=useState(false);const [groupMemberIds,setGroupMemberIds]=useState<string[]>([]);const [groupMembers,setGroupMembers]=useState<Profile[]>([]);const [groupBusy,setGroupBusy]=useState(false);
  const [showChatAppearance,setShowChatAppearance]=useState(false);
  const [chatWallpaperUrl,setChatWallpaperUrl]=useState<string|null>(null);
