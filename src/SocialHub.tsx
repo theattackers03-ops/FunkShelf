@@ -453,7 +453,7 @@ const chatThemes=[{id:"default",ar:"الافتراضي",en:"Default",bg:"linear-
     const {error:fontError}=await client.from("user_chat_settings").upsert({user_id:userId,chat_font:nextFont,updated_at:new Date().toISOString()},{onConflict:"user_id"});
     if(fontError)throw fontError;
    }
-   const row={user_id:userId,peer_user_id:selected.user_id,muted,muted_until:mutedUntil,wallpaper_url:patch.wallpaper_url===undefined?chatWallpaperUrl:patch.wallpaper_url,wallpaper_blur:patch.wallpaper_blur??wallpaperBlur,outgoing_bubble_color:patch.outgoing_bubble_color??outgoingBubbleColor,incoming_bubble_color:patch.incoming_bubble_color??incomingBubbleColor,bubble_shape:patch.bubble_shape??bubbleShape,chat_font:nextFont,chat_theme:patch.chat_theme??chatTheme,updated_at:new Date().toISOString()};
+   const row={user_id:userId,peer_user_id:selected.user_id,muted,muted_until:mutedUntil,wallpaper_url:patch.wallpaper_url===undefined?chatWallpaperUrl:patch.wallpaper_url,wallpaper_blur:patch.wallpaper_blur??wallpaperBlur,outgoing_bubble_color:patch.outgoing_bubble_color??outgoingBubbleColor,incoming_bubble_color:patch.incoming_bubble_color??incomingBubbleColor,bubble_shape:patch.bubble_shape??bubbleShape,chat_theme:patch.chat_theme??chatTheme,updated_at:new Date().toISOString()};
    const {data,error}=await client.from("conversation_preferences").upsert(row,{onConflict:"user_id,peer_user_id"}).select("user_id,peer_user_id").single();
    if(error)throw error;
    if(!data)throw new Error("Preference save was not confirmed");
