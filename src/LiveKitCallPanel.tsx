@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { Room, RoomEvent, Track, type Participant, type TrackPublication } from "livekit-client";
-import { PhoneOff, Mic, MicOff, Video, VideoOff, MonitorUp, MonitorOff, Users, X } from "lucide-react";
+import { Phone, PhoneOff, Mic, MicOff, Video, VideoOff, MonitorUp, MonitorOff, Users, X } from "lucide-react";
 
 type Target = { friendId?: string; groupId?: string; label: string };
 type Props = { client: SupabaseClient | null; target: Target; initialMode?: "audio" | "video"; isIncoming?: boolean; inviteId?: string; language: "ar" | "en"; onClose: () => void; onNotice: (message: string) => void };
