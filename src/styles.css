@@ -1341,8 +1341,8 @@ button:after,.primary-btn:after,.secondary-btn:after,.icon-btn:after,.profile-bt
 .ig-profile-intro>button{margin-top:5px;border:0;border-radius:8px;padding:7px 12px;background:var(--panel2);color:var(--text);font-size:11px;cursor:pointer}
 .ig-message-list{display:flex;flex-direction:column;gap:7px}.ig-message-row{display:flex;width:100%}.ig-message-row.outgoing{justify-content:flex-end}.ig-message-row.incoming{justify-content:flex-start}
 .ig-message-bubble{max-width:min(76%,460px);padding:10px 13px 6px;border-radius:20px;background:var(--panel2);color:var(--text);overflow-wrap:anywhere;border:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
-.ig-message-row.outgoing .ig-message-bubble{background:var(--lime);color:#fff;border-color:transparent;border-bottom-right-radius:6px}
-.ig-message-row.incoming .ig-message-bubble{border-bottom-left-radius:6px}
+.ig-message-row.outgoing .ig-message-bubble{background:var(--chat-outgoing-color,var(--lime));color:#fff;border-color:transparent;border-bottom-right-radius:6px}
+.ig-message-row.incoming .ig-message-bubble{background:var(--chat-incoming-color,var(--panel2));color:var(--text);border-bottom-left-radius:6px}
 .ig-message-bubble p{margin:0;font-size:14px;line-height:1.45;white-space:pre-wrap}.ig-message-time{display:block;text-align:end;font-size:9px;opacity:.65;margin-top:4px}
 .ig-message-bubble .chat-attachment-image{display:block;max-width:100%;max-height:300px;border-radius:13px;object-fit:contain}
 .ig-message-bubble .chat-attachment-audio{max-width:100%;width:260px}.ig-message-bubble .chat-attachment-file{display:flex;align-items:center;gap:7px;font-size:12px}
