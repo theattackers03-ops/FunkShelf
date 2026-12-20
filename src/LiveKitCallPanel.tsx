@@ -39,7 +39,8 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
   const [sharing, setSharing] = useState(false);
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [trackRevision, setTrackRevision] = useState(0);
-  const roomRef = useRef<Room | null>(null);\n  const inviteRef = useRef<string | null>(inviteId ?? null);
+  const roomRef = useRef<Room | null>(null);
+  const inviteRef = useRef<string | null>(inviteId ?? null);
   const t = (a: string, b: string) => ar ? a : b;
 
   const cleanup = useCallback(async () => {
@@ -47,6 +48,7 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
     roomRef.current = null;
     setRoom(null);
     if (current) await current.disconnect();
+    if(inviteRef.current&&client){void client.from("call_invitations").update({status:"ended"}).eq("id",inviteRef.current).in("status",["ringing","accepted"]);inviteRef.current=null;}
     setParticipants([]);
     setStatus("idle");
   }, []);
@@ -91,6 +93,7 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
       setError(message);
       setStatus("error");
       roomRef.current = null;
+      if(inviteRef.current){void client.from("call_invitations").update({status:"cancelled"}).eq("id",inviteRef.current).eq("status","ringing");inviteRef.current=null;}
     }
   };
 
