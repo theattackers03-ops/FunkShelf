@@ -46,7 +46,25 @@ export default function ProfileStories({client,userId,profileId,language}:{clien
   try{const {data,error}=await client.from("profile_highlights").insert({user_id:profileId,title:draftTitle.trim(),sort_order:highlights.length}).select("*").single();if(error)throw error;if(!data)throw new Error("Highlight was not returned");setHighlights(v=>[...v,data]);setDraftTitle("");setShowCreate(false);}catch(error:any){alert(tx("تعذر إنشاء الألبوم: ","Could not create highlight: ")+(error?.message||""));}finally{setBusy(false);}
  }
  async function addStoryToHighlight(story:Story,highlightId:string){
-  if(!own||busy)return;setBusy(true);try{const {error}=await client.from("profile_highlight_items").insert({highlight_id:highlightId,user_id:profileId,media_path:story.media_path,media_type:story.media_type,caption:story.caption});if(error)throw error;await load();setViewer(null);}catch(error:any){alert(tx("تعذرت إضافة القصة: ","Could not add story: ")+(error?.message||""));}finally{setBusy(false);}
+  if(!own||busy)return;
+  setBusy(true);
+  let savedPath:string|undefined;
+  try{
+   // Keep a separate permanent copy so the 24-hour story can expire without breaking the Highlight.
+   const {data:blob,error:downloadError}=await client.storage.from("profile-stories").download(story.media_path);
+   if(downloadError)throw downloadError;
+   if(!blob)throw new Error("Story media could not be downloaded");
+   const fileName=story.media_path.split("/").pop()||"story-media";
+   savedPath=profileId+"/highlights/"+crypto.randomUUID()+"-"+fileName;
+   const {error:uploadError}=await client.storage.from("profile-stories").upload(savedPath,blob,{contentType:blob.type||(story.media_type==="video"?"video/mp4":"image/jpeg"),upsert:false});
+   if(uploadError)throw uploadError;
+   const {error}=await client.from("profile_highlight_items").insert({highlight_id:highlightId,user_id:profileId,media_path:savedPath,media_type:story.media_type,caption:story.caption});
+   if(error)throw error;
+   await load();setViewer(null);
+  }catch(error:any){
+   if(savedPath)await client.storage.from("profile-stories").remove([savedPath]);
+   alert(tx("تعذرت إضافة القصة: ","Could not add story: ")+(error?.message||""));
+  }finally{setBusy(false);}
  }
  async function deleteStory(story:Story){
   if(!own||busy)return;if(!window.confirm(tx("هل تريد حذف هذه القصة؟","Delete this story?")))return;setBusy(true);try{const {error}=await client.from("profile_stories").delete().eq("id",story.id).eq("user_id",profileId);if(error)throw error;const {error:storageError}=await client.storage.from("profile-stories").remove([story.media_path]);if(storageError)throw storageError;await load();setViewer(null);}catch(error:any){alert(tx("تعذر حذف القصة: ","Could not delete story: ")+(error?.message||""));}finally{setBusy(false);}
