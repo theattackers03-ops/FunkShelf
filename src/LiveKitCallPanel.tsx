@@ -4,7 +4,7 @@ import { Room, RoomEvent, Track, type Participant, type TrackPublication } from 
 import { PhoneOff, Mic, MicOff, Video, VideoOff, MonitorUp, MonitorOff, Users, X } from "lucide-react";
 
 type Target = { friendId?: string; groupId?: string; label: string };
-type Props = { client: SupabaseClient | null; target: Target; language: "ar" | "en"; onClose: () => void; onNotice: (message: string) => void };
+type Props = { client: SupabaseClient | null; target: Target; initialMode?: "audio" | "video"; language: "ar" | "en"; onClose: () => void; onNotice: (message: string) => void };
 
 function MediaTile({ participant, local = false, cameraOn = true }: { participant: Participant; local?: boolean; cameraOn?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -29,7 +29,7 @@ function MediaTile({ participant, local = false, cameraOn = true }: { participan
   </div>;
 }
 
-export default function LiveKitCallPanel({ client, target, language, onClose, onNotice }: Props) {
+export default function LiveKitCallPanel({ client, target, initialMode, language, onClose, onNotice }: Props) {
   const ar = language === "ar";
   const [room, setRoom] = useState<Room | null>(null);
   const [status, setStatus] = useState<"idle" | "connecting" | "connected" | "error">("idle");
@@ -88,6 +88,10 @@ export default function LiveKitCallPanel({ client, target, language, onClose, on
       roomRef.current = null;
     }
   };
+
+  useEffect(() => {
+    if (initialMode && status === "idle") void startCall(initialMode);
+  }, [initialMode]);
 
   const toggleMic = async () => {
     if (!room) return;
