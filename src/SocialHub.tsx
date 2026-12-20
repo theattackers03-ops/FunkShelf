@@ -454,7 +454,10 @@ const chatThemes=[{id:"default",ar:"الافتراضي",en:"Default",bg:"linear-
        <span className="ig-avatar">{selected.avatar_url?<img src={selected.avatar_url} alt=""/>:<Users size={20}/>}<i/></span>
        <span><b>{display(selected)}</b><small>@{selected.username||"user"}</small></span>
       </button>
-      <div className="ig-header-actions"><button type="button" title={tx("خيارات الصديق","Friend options")} onClick={()=>setShowFriendQuickProfile(true)}><Users size={19}/></button></div>
+      <div className="ig-header-actions">
+        <button type="button" title={tx("اتصال صوتي","Voice call")} aria-label={tx("اتصال صوتي","Voice call")} onClick={()=>setCallTarget({friendId:selected.user_id,label:display(selected),mode:"audio"})}><Phone size={21}/></button>
+        <button type="button" title={tx("مكالمة فيديو","Video call")} aria-label={tx("مكالمة فيديو","Video call")} onClick={()=>setCallTarget({friendId:selected.user_id,label:display(selected),mode:"video"})}><Video size={21}/></button>
+      </div>
     </header>
     <div className="ig-chat-scroll" onTouchStart={e=>{pullRefreshStartY.current=e.currentTarget.scrollTop<=1?e.touches[0].clientY:null;}} onTouchEnd={e=>{const start=pullRefreshStartY.current;pullRefreshStartY.current=null;if(start===null||refreshingChat||e.currentTarget.scrollTop>1)return;const distance=e.changedTouches[0].clientY-start;if(distance>82){setRefreshingChat(true);void (async()=>{try{await loadMessages(selected);}finally{setRefreshingChat(false);}})();}}} style={{background:chatWallpaperUrl?"#070b16":(chatThemes.find(t=>t.id===chatTheme)?.bg||chatThemes[0].bg),"--chat-wallpaper":chatWallpaperUrl?"url("+chatWallpaperUrl+")":"none","--chat-wallpaper-blur":wallpaperBlur+"px","--chat-outgoing-color":outgoingBubbleColor,"--chat-incoming-color":incomingBubbleColor} as React.CSSProperties}>
       {refreshingChat&&<div className="ig-pull-refresh" role="status">{tx("جارٍ تحديث المحادثة...","Refreshing conversation...")}</div>}
@@ -506,13 +509,11 @@ const chatThemes=[{id:"default",ar:"الافتراضي",en:"Default",bg:"linear-
       <b className="ig-friend-profile-name">{display(selected)}</b>
       <small className="ig-friend-profile-username">@{selected.username||"user"}</small>
       {selected.bio&&<p>{selected.bio}</p>}
+      <button type="button" className="ig-friend-profile-view" onClick={()=>{setShowFriendQuickProfile(false);onShowProfile?.(selected);}}>{tx("عرض الملف الشخصي","View profile")}</button>
       <div className="ig-friend-profile-actions">
-        <button type="button" className="ig-friend-profile-primary" onClick={()=>{setShowFriendQuickProfile(false);setCallTarget({friendId:selected.user_id,label:display(selected),mode:"audio"});}}><Phone size={17}/>{tx("اتصال صوتي","Voice call")}</button>
-        <button type="button" className="ig-friend-profile-primary" onClick={()=>{setShowFriendQuickProfile(false);setCallTarget({friendId:selected.user_id,label:display(selected),mode:"video"});}}><Video size={17}/>{tx("مكالمة فيديو","Video call")}</button>
-        <button type="button" onClick={()=>{setShowFriendQuickProfile(false);setShowChatAppearance(true);}}><Palette size={17}/>{tx("مظهر المحادثة","Chat appearance")}</button>
+        <button type="button" onClick={()=>{setShowFriendQuickProfile(false);setShowChatAppearance(true);}}><Palette size={17}/>{tx("الثيم والخلفية","Theme & wallpaper")}</button>
+        <button type="button" onClick={()=>{setShowFriendQuickProfile(false);setShowMuteOptions(true);}}>{muted?<Volume2 size={17}/>:<VolumeX size={17}/>} {muted?tx("إلغاء الكتم / تغيير المدة","Unmute / change duration"):tx("كتم الرسائل والمكالمات","Mute messages and calls")}</button>
         <button type="button" onClick={()=>{setShowFriendQuickProfile(false);setShowShareAccountPicker(true);}}><Share2 size={17}/>{tx("مشاركة الحساب","Share account")}</button>
-        <button type="button" onClick={()=>{setShowFriendQuickProfile(false);onShowProfile?.(selected);}}><Eye size={17}/>{tx("الملف الشخصي","Profile")}</button>
-        <button type="button" onClick={()=>{setShowFriendQuickProfile(false);setShowMuteOptions(true);}}>{muted?<Volume2 size={17}/>:<VolumeX size={17}/>} {muted?tx("إلغاء الكتم / تغيير المدة","Unmute / change duration"):tx("كتم المحادثة","Mute chat")}</button>
         <button type="button" className="danger" onClick={()=>{setShowFriendQuickProfile(false);void toggleBlockUser();}}>{blocked?<ShieldCheck size={17}/>:<Ban size={17}/>} {blocked?tx("فك الحظر","Unblock"):tx("حظر","Block")}</button>
       </div>
     </section></div>}
