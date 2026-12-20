@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { registerPlugin } from "@capacitor/core";
-import { Search, UserPlus, Check, X, MessageCircle, Send, ArrowLeft, Users, ImagePlus, Film, Mic, Square, Paperclip, Eye, Download, Trash2, Camera, Copy, Forward, Zap, SwitchCamera, Video, Aperture, RotateCcw, Sticker, Share2, VolumeX, Volume2, Ban, ShieldCheck, Palette, Phone } from "lucide-react";
+import { Search, UserPlus, Check, X, MessageCircle, Send, ArrowLeft, Users, ImagePlus, Film, Mic, Square, Paperclip, Eye, Download, Trash2, Camera, Copy, Forward, Zap, SwitchCamera, Video, Aperture, RotateCcw, Sticker, Share2, VolumeX, Volume2, Ban, ShieldCheck, Palette, Phone, PhoneOff } from "lucide-react";
 import LiveKitCallPanel from "./LiveKitCallPanel";
 
 type Profile = { user_id:string; username?:string|null; display_name:string|null; bio:string|null; avatar_url:string|null; banner_url?:string|null };
