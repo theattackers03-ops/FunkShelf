@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" role="img" aria-label="17 Bucks V-Slice cover">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#080b1a"/><stop offset=".5" stop-color="#1a0c32"/><stop offset="1" stop-color="#071b36"/></linearGradient>
+ <linearGradient id="violet" x2="1" y2="1"><stop stop-color="#a855f7"/><stop offset="1" stop-color="#24d7ff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="600" height="760" rx="34" fill="url(#bg)"/>
+<g stroke="#a855f7" stroke-width="5" opacity=".45"><path d="M20 250L220 30M85 340L340 40M420 760L590 510M470 180L600 25"/></g>
+<g fill="#24d7ff" opacity=".16"><path d="M0 350L210 220L150 430Z"/><path d="M600 300L390 200L470 440Z"/></g>
+<rect x="18" y="18" width="564" height="724" rx="28" fill="none" stroke="url(#violet)" stroke-width="8" filter="url(#glow)"/>
+<g fill="#111226" stroke="#a78bfa" stroke-width="5"><path d="M52 590Q60 440 160 420Q260 440 270 590V660H52Z"/><path d="M330 590Q345 425 450 400Q545 430 550 590V660H330Z"/></g>
+<g fill="#7c3aed"><circle cx="160" cy="490" r="55"/><circle cx="450" cy="470" r="58"/></g>
+<g fill="#f8f8ff"><path d="M112 478L151 462L140 495Z"/><path d="M171 462L210 478L187 500Z"/><path d="M400 458L438 445L426 482Z"/><path d="M464 445L503 460L480 486Z"/></g>
+<g transform="translate(266 420) rotate(16)"><rect x="0" y="0" width="62" height="132" rx="26" fill="#10172b" stroke="#24d7ff" stroke-width="8"/><path d="M12 25H50M12 43H50M12 61H50" stroke="#a5f3fc" stroke-width="6"/></g>
+<g fill="#facc15" filter="url(#glow)"><path d="M270 65L290 30L310 65L340 52L332 90H248L240 52Z"/></g>
+<text x="300" y="180" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="900" fill="#fff" stroke="#130c24" stroke-width="5" paint-order="stroke">17 BUCKS</text>
+<text x="300" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" font-weight="900" fill="url(#violet)" stroke="#0b1022" stroke-width="5" paint-order="stroke">V-SLICE</text>
+<path d="M90 675H510" stroke="url(#violet)" stroke-width="5" filter="url(#glow)"/>
+<text x="300" y="715" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="5" fill="#d8e6ff">FUNK SHELF • FNF MOD</text>
+</svg>
