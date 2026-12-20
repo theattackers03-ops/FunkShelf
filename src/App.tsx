@@ -679,7 +679,7 @@ export default function App(){
   if(!APP_THEME_PALETTES[themeId]){setNotice(tx("هذا الثيم غير متاح حالياً.","This theme is unavailable."));return;}
   if(DEVELOPER_THEME_IDS.includes(themeId as any)&&!isDeveloperProfile(user)){setNotice(tx("هذا الثيم مخصص لحساب المطوّر فقط.","This theme is reserved for the developer account."));return;}
   if(!DEVELOPER_THEME_IDS.includes(themeId as any)&&!ownedCosmetics.includes(themeId)&&!vipActive){setNotice(tx("اشترِ هذا الثيم من المتجر أولاً.","Purchase this theme from the store first."));return;}
-  if(!user||!supabase){setNotice(tx("سجّل الدخول لحفظ الثيم في حسابك.","Sign in to save the theme to your account."));return;}
+  if(!user||!supabase){setNotice(tx("سجّل الدخول أولاً لتطبيق الثيم وحفظه في حسابك.","Sign in first to apply the theme and save it to your account."));setModal("login");return;}
   setThemeApplyBusy(true);
   try{
     const temporaryAccess=vipActive||DEVELOPER_THEME_IDS.includes(themeId as any);
@@ -742,13 +742,22 @@ async function saveProfile(e:FormEvent){e.preventDefault();if(!supabase||!user)r
   setTokenBalance(Number(data?.balance??tokenBalance));setOwnedIcons(v=>[...v,iconId]);setNotice(tx("تم شراء الأيقونة بنجاح!","Icon purchased successfully!")); 
  }
  async function chooseIcon(iconId:string){
-  if(!supabase||!user)return;
-  if(Capacitor.isNativePlatform()){
-   try{await LauncherIcon.setIcon({iconId});launcherIconRestoreRef.current={userId:user.id,iconId};}
-   catch(error:any){setNotice(tx("تعذر تغيير أيقونة الشاشة: ","Could not change the app icon: ")+(error?.message||tx("خطأ غير معروف","Unknown error")));return;}
+  if(!supabase||!user){setNotice(tx("سجّل الدخول أولاً لتطبيق أيقونة الشاشة الرئيسية.","Sign in first to apply a home-screen icon."));setModal("login");return;}
+  if(!LAUNCHER_ICON_IDS.includes(iconId)){setNotice(tx("هذه الأيقونة غير متاحة حالياً.","This icon is not available right now."));return;}
+  if(selectedIcon===iconId){setNotice(tx("هذه الأيقونة مُطبّقة بالفعل.","This icon is already selected."));return;}
+  try{
+   const {data:saved,error}=await supabase.from("user_icon_preferences").upsert({user_id:user.id,selected_icon_id:iconId},{onConflict:"user_id"}).select("selected_icon_id").single();
+   if(error||!saved||saved.selected_icon_id!==iconId){console.warn("Could not save launcher icon preference",error);setNotice(tx("تعذر حفظ اختيار الأيقونة: ","Could not save the icon choice: ")+(error?.message||"Save could not be verified."));return;}
+   if(Capacitor.isNativePlatform()){
+    try{await LauncherIcon.setIcon({iconId});launcherIconRestoreRef.current={userId:user.id,iconId};}
+    catch(error:any){setNotice(tx("تم حفظ اختيارك، لكن تعذر تغيير أيقونة الشاشة على هذا الجهاز: ","Your choice was saved, but the home-screen icon could not be changed on this device: ")+(error?.message||tx("خطأ غير معروف","Unknown error")));return;}
+   }
+   setSelectedIcon(iconId);
+   setNotice(Capacitor.isNativePlatform()?tx("تم تطبيق أيقونة FunkShelf على الشاشة الرئيسية!","FunkShelf home-screen icon applied!"):tx("تم حفظ اختيارك. سيظهر تغيير أيقونة الشاشة عند استخدام نسخة Android المدعومة.","Your choice is saved. The home-screen icon change appears in a supported Android build."));
+  }catch(error:any){
+   console.warn("Launcher icon apply failed",error);
+   setNotice(tx("حدث خطأ أثناء تطبيق الأيقونة: ","An error occurred while applying the icon: ")+(error?.message||"Unknown error"));
   }
-  const {error}=await supabase.from("user_icon_preferences").upsert({user_id:user.id,selected_icon_id:iconId});
-  if(error){console.warn("FunkShelf backend request failed",error.message);setNotice(tx("تعذّر إكمال العملية. حاول مرة أخرى.","The operation failed. Please try again."));return;}setSelectedIcon(iconId);setNotice(Capacitor.isNativePlatform()?tx("تم تغيير أيقونة FunkShelf على الشاشة الرئيسية!","FunkShelf home-screen icon changed!"):tx("تم حفظ اختيارك. تغيير أيقونة الشاشة يحتاج استخدام نسخة Android من FunkShelf.","Your selection was saved. Changing the home-screen icon requires the Android version of FunkShelf."));
  }
  async function submitTikTok(e:FormEvent){
   e.preventDefault();if(!supabase||!user)return;
