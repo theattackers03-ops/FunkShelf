@@ -176,27 +176,18 @@ public class LauncherIconPlugin extends Plugin {{
                 call.resolve(result);
                 return;
             }}
-            if (Build.VERSION.SDK_INT >= 33) {{
-                List<PackageManager.ComponentEnabledSetting> changes = new ArrayList<>();
-                for (String id : ICONS) {{
-                    String cls = pkg + ".Launcher" + componentSuffix(id);
-                    int state = id.equals(iconId)
-                        ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-                        : PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
-                    changes.add(new PackageManager.ComponentEnabledSetting(
-                        new ComponentName(pkg, cls), state, PackageManager.DONT_KILL_APP));
-                }}
-                pm.setComponentEnabledSettings(changes);
-            }} else {{
-                // Older Android versions: disable other aliases first, then enable the chosen one.
-                for (String id : ICONS) {{
-                    if (id.equals(iconId)) continue;
-                    String cls = pkg + ".Launcher" + componentSuffix(id);
-                    pm.setComponentEnabledSetting(new ComponentName(pkg, cls),
-                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
-                }}
-                pm.setComponentEnabledSetting(new ComponentName(pkg, selected),
-                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+            // Enable the new launcher entry first so Android never temporarily has
+            // zero enabled launcher activities (important on Samsung One UI launchers).
+            pm.setComponentEnabledSetting(new ComponentName(pkg, selected),
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+            // Then disable every other alias. This ordered path is compatible with
+            // Android 13 through newer releases and avoids launcher refresh races
+            // caused by a large batch of simultaneous component changes.
+            for (String id : ICONS) {{
+                if (id.equals(iconId)) continue;
+                String cls = pkg + ".Launcher" + componentSuffix(id);
+                pm.setComponentEnabledSetting(new ComponentName(pkg, cls),
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
             }}
             JSObject result = new JSObject();
             result.put("iconId", iconId);
