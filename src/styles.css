@@ -2483,3 +2483,12 @@ button,a{-webkit-tap-highlight-color:transparent}
 .modal{border-radius:24px;box-shadow:0 25px 90px #0008}
 @media(max-width:800px){.mod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mod-cover{aspect-ratio:1/1}.mod-info{padding:11px}.mod-info h3{font-size:14px}.mod-info p{font-size:10px}.mod-footer{font-size:8px}}
 @media(max-width:520px){.mod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mod-cover{aspect-ratio:1/1}.mod-card{border-radius:14px}.mod-info{padding:9px}.mod-info h3{font-size:13px}.mod-info p{font-size:10px;-webkit-line-clamp:2}.mod-footer{gap:6px;flex-wrap:wrap}.mod-tag{top:8px;left:8px;padding:5px 7px;font-size:8px}.download-fab{width:34px;height:34px;bottom:8px;right:8px}}
+
+
+/* Custom chat wallpaper with adjustable blur, while keeping messages sharp */
+.ig-chat-scroll{position:relative;isolation:isolate;background-image:none!important}
+.ig-chat-scroll::before{content:"";position:absolute;z-index:-1;inset:-28px;background-image:var(--chat-wallpaper,none);background-size:cover;background-position:center;filter:blur(var(--chat-wallpaper-blur,0px));transform:scale(1.08);pointer-events:none}
+.ig-wallpaper-blur-control{display:grid;gap:7px;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.ig-wallpaper-blur-control label{font-size:12px;font-weight:800;color:var(--text)}
+.ig-wallpaper-blur-control input[type=range]{width:100%;accent-color:var(--fs-violet,#8b20ff);min-height:24px}
+.ig-wallpaper-blur-control>div{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
