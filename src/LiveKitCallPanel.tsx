@@ -6,6 +6,33 @@ import { PhoneOff, Mic, MicOff, Video, VideoOff, MonitorUp, MonitorOff, Users, X
 type Target = { friendId?: string; groupId?: string; label: string };
 type Props = { client: SupabaseClient | null; target: Target; initialMode?: "audio" | "video"; isIncoming?: boolean; inviteId?: string; language: "ar" | "en"; onClose: () => void; onNotice: (message: string) => void };
 
+function RemoteAudio({ participant }: { participant: Participant }) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  useEffect(() => {
+    const element = audioRef.current;
+    if (!element) return;
+    element.autoplay = true;
+    element.muted = false;
+    element.volume = 1;
+    const attached: ReturnType<NonNullable<TrackPublication["track"]>["attach"]>[] = [];
+    for (const publication of participant.audioTrackPublications.values()) {
+      if (publication.source !== Track.Source.Microphone || !publication.track) continue;
+      const track = publication.track;
+      track.attach(element);
+      attached.push(element);
+      void element.play().catch((error) => console.warn("Remote call audio playback needs a user gesture:", error));
+    }
+    return () => {
+      for (const element of attached) {
+        for (const publication of participant.audioTrackPublications.values()) {
+          if (publication.track) publication.track.detach(element);
+        }
+      }
+    };
+  }, [participant]);
+  return <audio ref={audioRef} autoPlay playsInline />;
+}
+
 function MediaTile({ participant, local = false, cameraOn = true }: { participant: Participant; local?: boolean; cameraOn?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasVideo, setHasVideo] = useState(false);
@@ -129,7 +156,7 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
       {status === "idle" && <div className="fs-call-start"><div className="fs-call-logo"><PhoneOff size={30}/></div><b>{t("ابدأ مكالمتك","Start your call")}</b><p>{t("اختر مكالمة صوتية أو مكالمة فيديو.","Choose an audio or video call.")}</p><button type="button" onClick={() => void startCall("audio")}><Mic size={18}/>{t("مكالمة صوتية","Voice call")}</button><button type="button" onClick={() => void startCall("video")}><Video size={18}/>{t("مكالمة فيديو","Video call")}</button></div>}
       {status === "connecting" && <div className="fs-call-state">{t("جارٍ الاتصال بغرفة المكالمة...","Connecting to call room...")}</div>}
       {status === "error" && <div className="fs-call-state fs-call-error"><p>{error}</p><button type="button" onClick={() => setStatus("idle")}>{t("حاول مجدداً","Try again")}</button></div>}
-      {status === "connected" && <><div className="fs-call-grid">{participants.map((participant) => <MediaTile key={participant.identity + "-" + trackRevision} participant={participant} local={participant === room?.localParticipant} cameraOn={participant === room?.localParticipant ? cameraOn : true}/>)}</div><div className="fs-call-controls">
+      {status === "connected" && <><div className="fs-call-grid">{participants.map((participant) => <><MediaTile key={participant.identity + "-" + trackRevision} participant={participant} local={participant === room?.localParticipant} cameraOn={participant === room?.localParticipant ? cameraOn : true}/>{participant !== room?.localParticipant && <RemoteAudio key={"audio-" + participant.identity + "-" + trackRevision} participant={participant}/>}</>)}</div><div className="fs-call-controls">
         <button type="button" onClick={() => void toggleMic()} title={muted ? t("تشغيل الميكروفون","Unmute") : t("كتم الميكروفون","Mute")}>{muted ? <MicOff/> : <Mic/>}</button>
         <button type="button" onClick={() => void toggleCamera()} title={cameraOn ? t("إيقاف الكاميرا","Turn camera off") : t("تشغيل الكاميرا","Turn camera on")}>{cameraOn ? <VideoOff/> : <Video/>}</button>
         <button type="button" onClick={() => void toggleScreen()} title={sharing ? t("إيقاف مشاركة الشاشة","Stop screen share") : t("مشاركة الشاشة","Share screen")}>{sharing ? <MonitorOff/> : <MonitorUp/>}</button>
