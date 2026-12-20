@@ -2576,3 +2576,28 @@ button,a{-webkit-tap-highlight-color:transparent}
 .fs-community-story-viewer>button{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));inset-inline-end:18px;width:42px;height:42px;border:1px solid #ffffff44;border-radius:50%;background:#ffffff18;color:white}
 .fs-community-story-viewer strong{color:white}
 @media(max-width:520px){.fs-community-feed{padding:13px;border-radius:18px}.fs-feed-heading h3{font-size:16px}.fs-note-card{gap:7px;padding:8px}.fs-note-card time{font-size:7px}}
+
+
+/* Instagram-style conversation details sheet */
+.ig-chat-details-backdrop{position:fixed;inset:0;z-index:1500;display:flex;justify-content:center;align-items:stretch;padding:0;background:#020617b8;backdrop-filter:blur(8px)}
+.ig-chat-details-panel{width:min(520px,100%);height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--bg,#080e19);color:var(--text);border-inline:1px solid var(--line);box-shadow:0 20px 70px #0008}
+.ig-chat-details-header{height:58px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);z-index:2}
+.ig-chat-details-header>button{width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--text)}
+.ig-chat-details-header>b{text-align:center;font-size:15px;font-weight:850}
+.ig-chat-details-profile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 20px 24px;border-bottom:7px solid color-mix(in srgb,var(--panel2) 70%,transparent);gap:7px}
+.ig-chat-details-profile .ig-friend-profile-avatar{width:88px;height:88px;margin-bottom:6px}
+.ig-chat-details-profile .ig-friend-profile-name{font-size:18px}
+.ig-chat-details-profile .ig-friend-profile-username{font-size:12px}
+.ig-chat-details-profile p{max-width:340px;margin:3px 0;color:var(--muted);font-size:12px;line-height:1.5}
+.ig-chat-details-view{min-width:170px;margin-top:8px;padding:10px 20px;border:0;border-radius:9px;background:var(--panel2);color:var(--text);font-weight:800;font-size:12px}
+.ig-chat-details-section{padding:20px 18px 12px;border-bottom:7px solid color-mix(in srgb,var(--panel2) 70%,transparent)}
+.ig-chat-details-section>small{display:block;margin:0 5px 10px;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.8px}
+.ig-chat-details-section>button{width:100%;min-height:66px;display:flex;align-items:center;gap:13px;padding:9px 5px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:start}
+.ig-chat-details-section>button:last-child{border-bottom:0}
+.ig-details-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:50%;background:var(--panel2);color:var(--neon-cyan,#38bdf8)}
+.ig-chat-details-section>button>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.ig-chat-details-section>button b{font-size:13px;font-weight:800}
+.ig-chat-details-section>button small{font-size:10px;color:var(--muted);line-height:1.4}
+.ig-details-chevron{transform:rotate(180deg);color:var(--muted);flex:0 0 auto}
+.ig-chat-details-danger .ig-details-icon,.ig-chat-details-danger>button b{color:#fb7185}
+@media(max-width:520px){.ig-chat-details-backdrop{padding:0}.ig-chat-details-panel{width:100%;border:0}.ig-chat-details-profile{padding-top:26px}.ig-chat-details-section{padding-inline:16px}}
