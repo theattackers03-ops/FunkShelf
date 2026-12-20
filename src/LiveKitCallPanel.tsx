@@ -107,7 +107,19 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
       nextRoom.on(RoomEvent.LocalTrackUnpublished, refresh);
       nextRoom.on(RoomEvent.Disconnected, () => { setStatus("idle"); setRoom(null); setParticipants([]); });
       await nextRoom.connect(data.serverUrl, data.token);
+      // Request microphone permission explicitly before publishing, then verify
+      // that LiveKit actually published a microphone track.
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error(t("هذا الجهاز لا يتيح الوصول إلى الميكروفون من التطبيق.", "This device does not expose microphone access to the app."));
+      }
+      const permissionStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      permissionStream.getTracks().forEach((track) => track.stop());
       await nextRoom.localParticipant.setMicrophoneEnabled(true);
+      const microphonePublished = Array.from(nextRoom.localParticipant.audioTrackPublications.values())
+        .some((publication) => publication.source === Track.Source.Microphone && publication.track && publication.track.isMuted === false);
+      if (!microphonePublished) {
+        throw new Error(t("لم يتم تشغيل الميكروفون. تحقق من إذن الميكروفون ثم أعد المحاولة.", "The microphone did not start. Check microphone permission and try again."));
+      }
       if (callMode === "video") {
         await nextRoom.localParticipant.setCameraEnabled(true);
         setCameraOn(true);
