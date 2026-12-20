@@ -2469,3 +2469,17 @@ button,a{-webkit-tap-highlight-color:transparent}
 .fs-new-label{display:inline-flex;align-items:center;padding:2px 6px;margin-inline-start:4px;border-radius:999px;background:linear-gradient(110deg,#0891b2,#2563eb);color:#fff;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.4px;vertical-align:middle}
 .ig-chat .ig-message-bubble[style*="Press Start 2P"]{font-size:10px;line-height:1.9;letter-spacing:-.4px}
 .ig-chat-font-grid button:has(span[style*="Press Start 2P"]) span{font-size:12px;line-height:1.6}
+
+/* Visual-first refresh: image-led discovery and compact Instagram-like cards */
+:root{--bg:#050914;--panel:#0a1220;--panel2:#101d30;--text:#f4f8ff;--muted:#91a4bb;--line:#1c3550;--lime:#38bdf8;--pink:#60a5fa}
+:root[data-theme=light]{--bg:#f4f8fc;--panel:#fff;--panel2:#eaf2fb;--text:#102033;--muted:#60758d;--line:#d4e2f0;--lime:#087fc1;--pink:#2563eb}
+.mod-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mod-card{border-color:color-mix(in srgb,var(--line) 78%,transparent);border-radius:18px;box-shadow:0 10px 32px #00000012}
+.mod-cover{height:auto;aspect-ratio:1.28/1;background:linear-gradient(135deg,#10243b,#0a1220)}
+.mod-info{padding:13px 14px}.mod-info h3{font-size:16px;line-height:1.25;margin:6px 0}
+.mod-info p{font-size:11px;line-height:1.45;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mod-footer{font-size:9px;margin-top:10px;padding-top:10px}
+.category-row{scrollbar-width:none;padding:20px 0}.category-row::-webkit-scrollbar{display:none}
+.modal{border-radius:24px;box-shadow:0 25px 90px #0008}
+@media(max-width:800px){.mod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mod-cover{aspect-ratio:1/1}.mod-info{padding:11px}.mod-info h3{font-size:14px}.mod-info p{font-size:10px}.mod-footer{font-size:8px}}
+@media(max-width:520px){.mod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mod-cover{aspect-ratio:1/1}.mod-card{border-radius:14px}.mod-info{padding:9px}.mod-info h3{font-size:13px}.mod-info p{font-size:10px;-webkit-line-clamp:2}.mod-footer{gap:6px;flex-wrap:wrap}.mod-tag{top:8px;left:8px;padding:5px 7px;font-size:8px}.download-fab{width:34px;height:34px;bottom:8px;right:8px}}
