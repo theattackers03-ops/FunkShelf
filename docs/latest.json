@@ -1,8 +1,8 @@
 {
   "app": "FunkShelf",
   "channel": "stable",
-  "versionName": "1.1.845",
-  "versionCode": 845,
-  "apkUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/download/v1.1.845/FunkShelf.apk",
-  "releaseUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/download/v1.1.845/FunkShelf.apk"
+  "versionName": "1.1.846",
+  "versionCode": 846,
+  "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk",
+  "releaseUrl": "https://github.com/theattackers03-ops/FunkShelf/releases/download/v1.1.846/FunkShelf.apk"
 }
