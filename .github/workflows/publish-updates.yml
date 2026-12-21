@@ -66,14 +66,30 @@ jobs:
           files: FunkShelf.apk
           fail_on_unmatched_files: true
 
-      - name: Write latest version metadata
+      - name: Commit latest version metadata
         if: steps.version.outputs.publish == 'true'
         env:
           VERSION_CODE: ${{ github.event.workflow_run.run_number }}
           VERSION_NAME: 1.1.${{ github.event.workflow_run.run_number }}
           TAG_NAME: v1.1.${{ github.event.workflow_run.run_number }}
         run: |
-          python3 - <<'PY'
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Other contributors can push to main while an APK is publishing.
+          # Always rebuild the metadata commit on the latest main, and never
+          # replace a newer stable version with an older workflow run.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            CURRENT_VERSION=$(python3 -c "import json,os; p='docs/latest.json'; print(int(json.load(open(p)).get('versionCode',0)) if os.path.exists(p) else 0)")
+            if [ "$CURRENT_VERSION" -ge "$VERSION_CODE" ]; then
+              echo "Stable version $CURRENT_VERSION is already published; skipping stale version $VERSION_CODE."
+              exit 0
+            fi
+
+            python3 - <<'PY'
           import json, os
           from pathlib import Path
           version = int(os.environ["VERSION_CODE"])
@@ -87,17 +103,18 @@ jobs:
           }
           Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
           PY
-
-      - name: Commit latest version metadata
-        if: steps.version.outputs.publish == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/latest.json
-          if ! git diff --cached --quiet; then
+            git add docs/latest.json
             git commit -m "Publish FunkShelf stable release metadata"
-            git push origin HEAD:main
-          fi
+            if git push origin HEAD:main; then
+              echo "Stable release metadata committed."
+              exit 0
+            fi
+            echo "main changed during publish attempt $attempt; retrying with the latest main."
+            sleep "$attempt"
+          done
+
+          echo "::error::Could not publish stable release metadata after 5 attempts."
+          exit 1
 
       - name: Deploy latest APK and metadata to Cloudflare Pages
         if: steps.version.outputs.publish == 'true'
