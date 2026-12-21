@@ -2812,3 +2812,39 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   .ig-message-list{padding-left:7px!important;padding-right:7px!important}
   .ig-compose{gap:2px!important}
 }
+
+
+/* Voice messages with the waveform treatment shown in the reference. */
+.fs-chat-voice{display:flex;align-items:center;gap:10px;width:min(300px,68vw);min-height:54px;padding:5px 9px;border-radius:16px;background:#3a3836;color:#fff;box-sizing:border-box}
+.fs-chat-voice audio{display:none}
+.fs-chat-voice.own{background:#f0dfca;color:#191817}
+.fs-chat-voice-play{width:29px;height:34px;flex:0 0 29px;border:0!important;border-radius:50%!important;background:transparent!important;color:inherit!important;font-size:20px!important;padding:0!important;box-shadow:none!important}
+.fs-chat-voice-wave{height:36px;display:flex;align-items:center;justify-content:center;gap:2px;flex:1;min-width:0;cursor:pointer;overflow:hidden}
+.fs-chat-voice-wave i{display:block;width:3px;min-width:2px;max-height:32px;border-radius:5px;background:currentColor}
+.fs-chat-voice>small{font-size:10px;white-space:nowrap;opacity:.85}
+.ig-chat-details-profile{
+ position:relative;isolation:isolate;overflow:hidden;margin:12px 14px 16px;padding:0 18px 20px;
+ border:1px solid #ffffff20;border-radius:22px;
+ background:linear-gradient(180deg,#173b48 0 48%,#141c25 48% 100%);
+ text-align:center;color:#f5f8fb;
+}
+.ig-chat-details-profile:before{
+ content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:48%;
+ background:radial-gradient(ellipse at 50% 20%,#6bb8c455,transparent 65%),linear-gradient(145deg,#245766,#183541 60%,#172b38);
+}
+.ig-chat-details-profile:after{
+ content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:48%;opacity:.23;
+ background-image:linear-gradient(30deg,transparent 48%,#b8d7df 49%,transparent 50%),linear-gradient(145deg,transparent 47%,#b8d7df 48%,transparent 49%);
+ background-size:130px 90px,170px 110px;
+}
+.ig-friend-profile-avatar{
+ display:grid!important;place-items:center;width:92px!important;height:92px!important;
+ margin:42px auto 12px!important;border:4px solid #d9e9ed!important;
+ border-radius:50%!important;background:#314a56!important;overflow:hidden;
+ box-shadow:0 8px 24px #0008!important;
+}
+.ig-friend-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.ig-friend-profile-name{display:block;font-size:21px!important;font-weight:850;letter-spacing:.2px}
+.ig-friend-profile-username{display:block;margin-top:4px;color:#b9cbd1!important}
+.ig-chat-details-profile p{margin:10px 0;color:#d5e1e5;font-size:13px}
+.ig-chat-details-view{margin-top:12px!important;border-radius:12px!important;background:#4058e9!important;color:white!important}
