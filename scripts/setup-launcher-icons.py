@@ -110,7 +110,7 @@ for idx, (icon_id, glyph) in enumerate(ICONS):
     el = ET.Element("activity-alias", {
         A+"name": "."+alias,
         A+"targetActivity": ".MainActivity",
-        A+"icon": "@mipmap/"+resname,
+        A+"icon": "@drawable/"+resname,
         A+"label": "FunkShelf",
         A+"exported": "true",
         A+"enabled": "true" if idx == 0 else "false"
