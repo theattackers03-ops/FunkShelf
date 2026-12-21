@@ -210,8 +210,8 @@ Deno.serve(async (req: Request) => {
     const { data: caller } = await admin.from("user_profiles").select("display_name,username").eq("user_id", user.id).maybeSingle();
     const callerName = String(caller?.username ? "@" + caller.username : caller?.display_name || "FunkShelf user").trim().slice(0, 70);
     targetUserIds = [invitation.callee_id];
-    title = "Incoming FunkShelf call";
-    body = callerName + (invitation.call_type === "video" ? " is starting a video call." : " is calling you.");
+    title = "Incoming call from " + callerName;
+    body = invitation.call_type === "video" ? "Video call on FunkShelf." : "Voice call on FunkShelf.";
     data = { kind: "call_invitation", senderId: invitation.caller_id, callId: invitation.id, callType: invitation.call_type };
   } else if (kind === "test") {
     if (isInternal || !user) return json({ error: "User authentication required" }, 403);
@@ -320,8 +320,8 @@ Deno.serve(async (req: Request) => {
     const accessToken = await getGoogleAccessToken(serviceAccount);
     const results = await Promise.all(recipients.map(async (item) => {
       const arabic = item.locale === "ar";
-      const localizedTitle = kind === "bug_report" ? (arabic ? "بلاغ جديد عن مشكلة" : "New app feedback") : kind === "messages" ? (arabic ? "رسالة من " + title.slice("Message from ".length) : title) : kind === "call_invitation" ? (arabic ? "مكالمة واردة من " + title.replace(/^Incoming call from /,"") : title) : kind === "test" ? (arabic ? "إشعار تجريبي من FunkShelf" : "FunkShelf test notification") : kind === "points" && arabic ? "تمت إضافة توكنات إلى رصيدك" : arabic ? (request.title_ar || title) : (request.title_en || title);
-      const localizedBody = kind === "bug_report" ? (arabic ? "وصل بلاغ جديد إلى FunkShelf. افتح لوحة الإدارة لمراجعته." : "A user submitted a new report. Open the admin panel to review it.") : kind === "messages" && (!body || !body.trim()) ? (arabic ? "أرسل لك " + title.slice("Message from ".length) + " مرفقاً جديداً." : title.slice("Message from ".length) + " sent you an attachment.") : kind === "messages" ? body : kind === "call_invitation" ? (arabic ? (request.body_ar || body) : (request.body_en || body)) : kind === "test" ? (arabic ? "إذا ظهر هذا الإشعار، فإن استقبال الإشعارات يعمل على هاتفك." : "If you can see this, push notifications are working on your phone.") : kind === "points" && arabic ? `تمت إضافة ${request.points} توكن إلى رصيدك. رصيدك الحالي: ${request.balance}.` : arabic ? (request.body_ar || body) : (request.body_en || body);
+      const localizedTitle = kind === "bug_report" ? (arabic ? "بلاغ جديد عن مشكلة" : "New app feedback") : kind === "messages" ? (arabic ? "رسالة من " + title.slice("Message from ".length) : title) : kind === "call_invitation" ? (arabic ? "مكالمة واردة من " + title.slice("Incoming call from ".length) : title) : kind === "test" ? (arabic ? "إشعار تجريبي من FunkShelf" : "FunkShelf test notification") : kind === "points" && arabic ? "تمت إضافة توكنات إلى رصيدك" : arabic ? (request.title_ar || title) : (request.title_en || title);
+      const localizedBody = kind === "bug_report" ? (arabic ? "وصل بلاغ جديد إلى FunkShelf. افتح لوحة الإدارة لمراجعته." : "A user submitted a new report. Open the admin panel to review it.") : kind === "messages" && (!body || !body.trim()) ? (arabic ? "أرسل لك " + title.slice("Message from ".length) + " مرفقاً جديداً." : title.slice("Message from ".length) + " sent you an attachment.") : kind === "messages" ? body : kind === "call_invitation" ? (arabic ? (data.callType === "video" ? "مكالمة فيديو واردة عبر FunkShelf." : "مكالمة صوتية واردة عبر FunkShelf.") : body) : kind === "test" ? (arabic ? "إذا ظهر هذا الإشعار، فإن استقبال الإشعارات يعمل على هاتفك." : "If you can see this, push notifications are working on your phone.") : kind === "points" && arabic ? `تمت إضافة ${request.points} توكن إلى رصيدك. رصيدك الحالي: ${request.balance}.` : arabic ? (request.body_ar || body) : (request.body_en || body);
       const selectedIcon = iconByUser.get(item.user_id) ?? "fs-boyfriend";
       const imageUrl = "https://funkshelf-download.pages.dev/launcher-icons/" + selectedIcon + ".png";
       return { user_id: item.user_id, ...(await sendToDevice(serviceAccount.project_id, accessToken, item.token, pushPreview(localizedTitle, 100), pushPreview(localizedBody, 240), data, imageUrl)) };
