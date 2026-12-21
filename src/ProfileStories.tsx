@@ -29,9 +29,11 @@ export default function ProfileStories({client,userId,profileId,language}:{clien
   if(file.size>30*1024*1024){alert(tx("الحد الأقصى 30 ميغابايت.","Maximum file size is 30 MB."));return;}
   const video=file.type.startsWith("video/");if(!video&&!file.type.startsWith("image/")){alert(tx("اختر صورة أو فيديو.","Choose an image or video."));return;}
   setBusy(true);
+  let uploadedPath:string|null=null;
   try{
    const path=profileId+"/stories/"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
    const {error:upErr}=await client.storage.from("profile-stories").upload(path,file,{contentType:file.type,upsert:false});if(upErr)throw upErr;
+   uploadedPath=path;
    const media_type=video?"video":"image";
    if(highlightId){
     const {error}=await client.from("profile_highlight_items").insert({highlight_id:highlightId,user_id:profileId,media_path:path,media_type,caption});if(error)throw error;
@@ -39,7 +41,16 @@ export default function ProfileStories({client,userId,profileId,language}:{clien
     const {error}=await client.from("profile_stories").insert({user_id:profileId,media_path:path,media_type,caption});if(error)throw error;
    }
    await load();
-  }catch(e:any){alert(tx("تعذر رفع القصة: ","Could not upload story: ")+(e?.message||""));}finally{setBusy(false);}
+  }catch(e:any){
+   // A later refresh can fail after the row was saved; never delete media that is already referenced.
+   if(uploadedPath){
+    const table=highlightId?"profile_highlight_items":"profile_stories";
+    const {data:stored,error:lookupError}=await client.from(table).select("id").eq("media_path",uploadedPath).maybeSingle();
+    if(lookupError)console.warn("Could not check whether failed story upload was saved",lookupError.message);
+    else if(!stored){const {error:cleanupError}=await client.storage.from("profile-stories").remove([uploadedPath]);if(cleanupError)console.warn("Could not clean up failed story upload",cleanupError.message);}
+   }
+   alert(tx("تعذر رفع القصة: ","Could not upload story: ")+(e?.message||""));
+  }finally{setBusy(false);}
  }
  async function createHighlight(){
   if(!own||!draftTitle.trim())return;setBusy(true);
