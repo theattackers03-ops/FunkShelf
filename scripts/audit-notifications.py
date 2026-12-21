@@ -5,12 +5,17 @@ import re
 
 app = Path("src/App.tsx").read_text(encoding="utf-8")
 social = Path("src/SocialHub.tsx").read_text(encoding="utf-8")
+calls = Path("src/LiveKitCallPanel.tsx").read_text(encoding="utf-8")
 edge = Path("supabase/functions/send-push-notification/index.ts").read_text(encoding="utf-8")
 icon_export = Path("scripts/publish-notification-icons.py").read_text(encoding="utf-8")
-required_kinds = ["messages", "friend_request", "new_mod", "app_updates", "announcements", "points", "bug_report", "test", "token_topup"]
+required_kinds = ["messages", "friend_request", "new_mod", "app_updates", "announcements", "points", "bug_report", "test", "token_topup", "call_invitation"]
+allowed_match = re.search(r'if \(!\[(.*?)\]\.includes\(kind \?\? ""\)\)', edge, re.S)
+if not allowed_match:
+    raise SystemExit("Could not locate the explicit Edge Function notification allowlist")
+allowed_kinds = set(re.findall(r'"([a-z_]+)"', allowed_match.group(1)))
 for kind in required_kinds:
-    if f'"{kind}"' not in edge:
-        raise SystemExit(f"Edge Function does not accept notification kind: {kind}")
+    if kind not in allowed_kinds:
+        raise SystemExit(f"Edge Function notification allowlist rejects kind: {kind}")
 for fragment, label in [
     ('kind:"messages"', "message trigger"),
     ('kind:"friend_request"', "friend request trigger"),
@@ -25,6 +30,14 @@ for fragment, label in [
         raise SystemExit(f"Missing {label}")
 if 'kind === "app_updates"' not in edge:
     raise SystemExit("Missing app update notification route")
+if 'kind === "token_topup"' not in edge:
+    raise SystemExit("Manual voucher top-up route is missing")
+if 'kind === "call_invitation"' not in edge or "invitation.caller_id !== user.id" not in edge:
+    raise SystemExit("Incoming call notifications must validate the caller and invitation")
+if 'kind:"call_invitation"' not in calls or "call_id:invite.id" not in calls:
+    raise SystemExit("Outgoing calls are not sending authenticated push invitations")
+if 'data.kind==="call_invitation"' not in app:
+    raise SystemExit("Tapping an incoming call push does not open the caller chat")
 for preference in ["app_updates", "new_mods", "messages", "friend_requests", "announcements", "points"]:
     if preference not in edge:
         raise SystemExit(f"Missing server preference gate: {preference}")
@@ -58,4 +71,4 @@ for fragment, label in [
 ]:
     if fragment not in workflow:
         raise SystemExit(f"Missing {label}")
-print("Notification routes, six user preferences, recipient-specific FCM artwork, manual voucher top-up notifications, and 48 icon assets verified.")
+print("Notification allowlist and call-invitation auth verified; top-up, call, message, update routes, six preferences, recipient FCM artwork, and 48 launcher icons verified.")
