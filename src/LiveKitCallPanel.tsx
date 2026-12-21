@@ -138,6 +138,7 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
         const {data:invite,error:inviteError}=await client.from("call_invitations").insert({caller_id:(await client.auth.getUser()).data.user?.id,callee_id:target.friendId,call_type:callMode}).select("id").single();
         if(inviteError||!invite){throw inviteError||new Error("Could not create call invitation");}
         inviteRef.current=invite.id;
+        void client.functions.invoke("send-push-notification",{body:{kind:"call_invitation",call_id:invite.id}}).then(({data:pushData,error:pushError})=>{if(pushError||pushData?.error||Number(pushData?.failed??0)>0)console.warn("Incoming call notification delivery was incomplete",pushError?.message??pushData);});
       }
       const body = target.groupId ? { group_id: target.groupId } : { friend_id: target.friendId };
       const { data, error: tokenError } = await client.functions.invoke("livekit-token", { body });
