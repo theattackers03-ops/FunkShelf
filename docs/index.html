@@ -24,6 +24,9 @@ h1{font-size:clamp(30px,8vw,42px);letter-spacing:-1px;margin:0}h1 span{backgroun
 .secondary{display:block;color:var(--accent2);text-decoration:none;margin:17px auto 0;font-size:13px}.secondary:hover{color:#ff75df}
 .status{min-height:22px;margin-top:13px;color:var(--muted);font-size:13px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:25px 0 0}
+.download-stat{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:10px;padding:12px}
+.download-stat b{display:inline-block;font-size:22px;margin:0}
+.download-stat span{font-size:13px;color:var(--muted)}
 .feature{padding:12px 5px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);font-size:12px}
 .feature b{display:block;color:var(--accent2);font-size:18px;margin-bottom:4px}
 footer{margin-top:23px;color:var(--muted);font-size:11px;line-height:1.8;white-space:pre-line}
@@ -64,6 +67,7 @@ footer{margin-top:23px;color:var(--muted);font-size:11px;line-height:1.8;white-s
 <div class="status" id="status" aria-live="polite"></div>
 <section id="changelog" class="feature" style="margin-top:14px;text-align:right"><b id="changelog-title" style="font-size:15px">تفاصيل التحديث</b><p id="release-notes" style="margin:8px 0 0;line-height:1.8">يتم تنزيل ملف APK مباشرة من موقع FunkShelf. يمكنك تثبيته فوق الإصدار السابق دون حذف التطبيق.</p><p id="release-channel" style="margin:6px 0 0">قناة التحديث: رسمية Stable</p></section>
 <div class="features"><div class="feature"><b>FNF</b><span id="feature-mods">مودات وإضافات</span></div><div class="feature"><b>FS</b><span id="feature-community">مجتمع اللاعبين</span></div><div class="feature"><b>↻</b><span id="feature-updates">تحديثات مستمرة</span></div></div>
+<section class="feature download-stat" id="download-stat" aria-live="polite"><b id="app-download-count">—</b><span id="app-download-label">عدد تنزيلات التطبيق</span></section>
 <footer id="footer-note">FunkShelf · THE FNF MOD UNIVERSE<br>إذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.</footer>
 </main>
 <script>
@@ -81,7 +85,9 @@ const translations={
   mods:"مودات وإضافات",community:"مجتمع اللاعبين",updates:"تحديثات مستمرة",
   footer:"FunkShelf · THE FNF MOD UNIVERSE\nإذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.",
   profileFooter:"بعد تثبيت FunkShelf، افتح رابط الملف الشخصي مرة أخرى داخل التطبيق لعرض الحساب مباشرة.",
-  channelBeta:"تجريبية Beta",channelStable:"رسمية Stable"
+  channelBeta:"تجريبية Beta",channelStable:"رسمية Stable",
+  downloadCountLabel:"تنزيلات ملفات APK الرسمية",
+  downloadCountLoading:"جارٍ تحميل العدد…"
  },
  en:{
   language:"عربي",preferences:"Page preferences",brandLabel:"FunkShelf logo",metaDescription:"Download the latest FunkShelf Android app.",changelogTitle:"Release details",themeAuto:"◐ System",themeLight:"☀ Light",themeDark:"☾ Dark",
@@ -96,7 +102,9 @@ const translations={
   mods:"Mods & add-ons",community:"Player community",updates:"Regular updates",
   footer:"FunkShelf · THE FNF MOD UNIVERSE\nIf the download does not start, tap the download button again. Allow installs from this source when Android asks.",
   profileFooter:"After installing FunkShelf, open the profile link again inside the app to view the account directly.",
-  channelBeta:"Beta",channelStable:"Stable"
+  channelBeta:"Beta",channelStable:"Stable",
+  downloadCountLabel:"Official APK downloads",
+  downloadCountLoading:"Loading count…"
  }
 };
 const byId=id=>document.getElementById(id);
@@ -105,6 +113,50 @@ const safeProfile=(requestedProfile||"").replace(/[&<>"']/g,"");
 let language=localStorage.getItem('fs-language')==='en'?'en':'ar';
 let themeMode=['light','dark','system'].includes(localStorage.getItem('fs-theme'))?localStorage.getItem('fs-theme'):'system';
 let latest=null,versionFailed=false;
+const DOWNLOAD_COUNT_CACHE_KEY="fs-app-download-count-v1";
+let appDownloadCount=null;
+let appDownloadCountUpdatedAt=0;
+try{
+ const saved=JSON.parse(localStorage.getItem(DOWNLOAD_COUNT_CACHE_KEY)||"null");
+ if(saved&&Number.isSafeInteger(saved.count)&&saved.count>=0&&Number.isFinite(saved.updatedAt)){
+  appDownloadCount=saved.count;
+  appDownloadCountUpdatedAt=saved.updatedAt;
+ }
+}catch{}
+function renderDownloadCount(){
+ const t=translations[language];
+ byId('app-download-label').textContent=t.downloadCountLabel;
+ byId('app-download-count').textContent=appDownloadCount===null?t.downloadCountLoading:new Intl.NumberFormat(language==='ar'?'ar':'en').format(appDownloadCount);
+}
+async function refreshDownloadCount(force=false){
+ if(!force&&appDownloadCount!==null&&Date.now()-appDownloadCountUpdatedAt<30*60*1000)return;
+ let total=0,page=1;
+ try{
+  while(page<=20){
+   const response=await fetch('https://api.github.com/repos/theattackers03-ops/FunkShelf/releases?per_page=100&page='+page,{
+    headers:{Accept:'application/vnd.github+json'},
+    cache:'no-store'
+   });
+   if(!response.ok)throw Error('GitHub release count unavailable (HTTP '+response.status+')');
+   const releases=await response.json();
+   if(!Array.isArray(releases))throw Error('Invalid release count response');
+   for(const release of releases){
+    for(const asset of (Array.isArray(release.assets)?release.assets:[])){
+     if(asset.name==='FunkShelf.apk')total+=Math.max(0,Number(asset.download_count)||0);
+    }
+   }
+   if(releases.length<100)break;
+   page++;
+  }
+  appDownloadCount=total;
+  appDownloadCountUpdatedAt=Date.now();
+  try{localStorage.setItem(DOWNLOAD_COUNT_CACHE_KEY,JSON.stringify({count:total,updatedAt:appDownloadCountUpdatedAt}));}catch{}
+  renderDownloadCount();
+ }catch(error){
+  console.warn('FunkShelf APK download count could not be refreshed',error);
+  renderDownloadCount();
+ }
+}
 function applyTheme(){
  const systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
  const dark=themeMode==='system'?systemDark:themeMode==='dark';
@@ -131,9 +183,10 @@ function render(){
  byId('release-notes').textContent=latest?t.notesVersion.replace('{version}',latest.versionName):t.notes;
  byId('feature-mods').textContent=t.mods;byId('feature-community').textContent=t.community;byId('feature-updates').textContent=t.updates;
  byId('footer-note').textContent=requestedProfile?t.profileFooter:t.footer;
+ renderDownloadCount();
  const versionText=latest?t.version.replace('{version}',latest.versionName):versionFailed?t.unavailable:t.checking;
  byId('version').textContent=versionText;
- byId('download').href=latest?(latest.apkUrl||'https://funkshelf-download.pages.dev/FunkShelf.apk'):'https://funkshelf-download.pages.dev/FunkShelf.apk';
+ byId('download').href=latest?(latest.releaseUrl||latest.apkUrl||'https://funkshelf-download.pages.dev/FunkShelf.apk'):'https://funkshelf-download.pages.dev/FunkShelf.apk';
  byId('download').textContent=requestedProfile?t.profileDownload:latest?t.downloadVersion.replace('{version}',latest.versionName):t.download;
  byId('download').setAttribute('aria-label',t.download);
  byId('release-notes').dir=language==='ar'?'rtl':'ltr';
@@ -146,7 +199,7 @@ function render(){
 byId('language-toggle').addEventListener('click',()=>{language=language==='ar'?'en':'ar';localStorage.setItem('fs-language',language);render();});
 byId('theme-toggle').addEventListener('click',()=>{themeMode=themeMode==='system'?'light':themeMode==='light'?'dark':'system';localStorage.setItem('fs-theme',themeMode);render();});
 if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeMode==='system')render();});
-if(requestedProfile){byId('download').href='https://funkshelf-download.pages.dev/FunkShelf.apk';}
 render();
+void refreshDownloadCount();
 fetch('./latest.json?cache='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('no version');return r.json();}).then(d=>{latest=d;render();}).catch(()=>{versionFailed=true;render();});
 </script></body></html>
