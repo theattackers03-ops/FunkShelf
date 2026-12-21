@@ -62,7 +62,7 @@ footer{margin-top:23px;color:var(--muted);font-size:11px;line-height:1.8;white-s
 <h1>Funk<span>Shelf</span></h1>
 <p class="tag" id="tagline">كل موداتك المفضلة في مكان واحد.<br>حمّل أحدث إصدار من تطبيق FunkShelf للأندرويد.</p>
 <div class="pill" id="version">قناة الإصدار الرسمي Stable · جارٍ التحقق من أحدث إصدار…</div>
-<a class="download" id="download" href="https://funkshelf-download.pages.dev/FunkShelf.apk" aria-label="تحميل تحديث FunkShelf APK">⬇ تحميل التحديث الآن APK</a>
+<a class="download" id="download" href="https://github.com/theattackers03-ops/FunkShelf/releases/download/v1.1.845/FunkShelf.apk" aria-label="تحميل تحديث FunkShelf APK">⬇ تحميل التحديث الآن APK</a>
 <a class="secondary" id="release" href="#changelog">تفاصيل التحديث</a>
 <div class="status" id="status" aria-live="polite"></div>
 <section id="changelog" class="feature" style="margin-top:14px;text-align:right"><b id="changelog-title" style="font-size:15px">تفاصيل التحديث</b><p id="release-notes" style="margin:8px 0 0;line-height:1.8">يتم تنزيل ملف APK مباشرة من موقع FunkShelf. يمكنك تثبيته فوق الإصدار السابق دون حذف التطبيق.</p><p id="release-channel" style="margin:6px 0 0">قناة التحديث: رسمية Stable</p></section>
@@ -78,7 +78,7 @@ const translations={
   profileStart:"هذا رابط ملف ",profileEnd:" على FunkShelf.\nحمّل التطبيق لفتح الملف الشخصي مباشرة.",
   checking:"قناة الإصدار الرسمي Stable · جارٍ التحقق من أحدث إصدار…",unavailable:"معلومات الإصدار غير متاحة مؤقتاً",
   download:"⬇ تحميل التحديث الآن APK",downloadVersion:"⬇ تحميل التحديث {version} APK",
-  profileDownload:"⬇ تحميل FunkShelf لفتح الملف الشخصي",release:"تفاصيل التحديث",notes:"يتم تنزيل ملف APK مباشرة من موقع FunkShelf. يمكنك تثبيته فوق الإصدار السابق دون حذف التطبيق.",
+  profileDownload:"⬇ تحميل FunkShelf لفتح الملف الشخصي",release:"تفاصيل التحديث",notes:"يتم تنزيل ملف APK من رابط إصدار FunkShelf الرسمي. يمكنك تثبيته فوق الإصدار السابق دون حذف التطبيق.",
   version:"الإصدار الرسمي: {version}",notesVersion:"الإصدار {version} متاح الآن. يتم تنزيل ملف APK مباشرة من موقع FunkShelf.",
   channel:"قناة التحديث: {channel} · رقم البناء {code}",status:"ملف APK الرسمي متاح. ثبّت التحديث فوق النسخة الحالية ولا تحذفها.",
   error:"تعذّر جلب معلومات الإصدار. يمكنك المحاولة مجدداً لاحقاً.",
@@ -86,7 +86,7 @@ const translations={
   footer:"FunkShelf · THE FNF MOD UNIVERSE\nإذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.",
   profileFooter:"بعد تثبيت FunkShelf، افتح رابط الملف الشخصي مرة أخرى داخل التطبيق لعرض الحساب مباشرة.",
   channelBeta:"تجريبية Beta",channelStable:"رسمية Stable",
-  downloadCountLabel:"تنزيلات ملفات APK الرسمية",
+  downloadCountLabel:"تنزيلات APK الرسمية · كل الإصدارات",
   downloadCountLoading:"جارٍ تحميل العدد…"
  },
  en:{
@@ -95,7 +95,7 @@ const translations={
   profileStart:"This is the FunkShelf profile link for ",profileEnd:".\nInstall the app to open this profile directly.",
   checking:"Stable channel · Checking the latest version…",unavailable:"Version information is temporarily unavailable",
   download:"⬇ Download APK",downloadVersion:"⬇ Download update {version} APK",
-  profileDownload:"⬇ Download FunkShelf to open profile",release:"Release details",notes:"The APK is downloaded directly from the FunkShelf site. Install it over your previous version without uninstalling the app.",
+  profileDownload:"⬇ Download FunkShelf to open profile",release:"Release details",notes:"The APK is downloaded from the official FunkShelf release link. Install it over your previous version without uninstalling the app.",
   version:"Stable version: {version}",notesVersion:"Version {version} is now available. The APK is downloaded directly from the FunkShelf site.",
   channel:"Update channel: {channel} · Build {code}",status:"Stable APK is available. Install over your current version; do not uninstall it.",
   error:"Could not retrieve version information. Please try again later.",
@@ -103,7 +103,7 @@ const translations={
   footer:"FunkShelf · THE FNF MOD UNIVERSE\nIf the download does not start, tap the download button again. Allow installs from this source when Android asks.",
   profileFooter:"After installing FunkShelf, open the profile link again inside the app to view the account directly.",
   channelBeta:"Beta",channelStable:"Stable",
-  downloadCountLabel:"Official APK downloads",
+  downloadCountLabel:"Official APK downloads · all releases",
   downloadCountLoading:"Loading count…"
  }
 };
@@ -186,7 +186,7 @@ function render(){
  renderDownloadCount();
  const versionText=latest?t.version.replace('{version}',latest.versionName):versionFailed?t.unavailable:t.checking;
  byId('version').textContent=versionText;
- byId('download').href=latest?(latest.releaseUrl||latest.apkUrl||'https://funkshelf-download.pages.dev/FunkShelf.apk'):'https://funkshelf-download.pages.dev/FunkShelf.apk';
+ byId('download').href=latest?(latest.releaseUrl||latest.apkUrl||'https://github.com/theattackers03-ops/FunkShelf/releases/download/v1.1.845/FunkShelf.apk'):'https://github.com/theattackers03-ops/FunkShelf/releases/download/v1.1.845/FunkShelf.apk';
  byId('download').textContent=requestedProfile?t.profileDownload:latest?t.downloadVersion.replace('{version}',latest.versionName):t.download;
  byId('download').setAttribute('aria-label',t.download);
  byId('release-notes').dir=language==='ar'?'rtl':'ltr';
