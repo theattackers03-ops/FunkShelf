@@ -100,16 +100,28 @@ export default function App(){
  // The Check Update button opens the official download page; native update checks run automatically too.
  useEffect(()=>{void loadRatingSummary();},[user?.id]);
  useEffect(()=>{if(!user?.id||!supabase)return;const promptKey="fs-rating-prompted-v1:"+user.id;if(localStorage.getItem(promptKey))return;let active=true;void (async()=>{const {data,error}=await supabase!.from("app_ratings").select("rating").eq("user_id",user.id).maybeSingle();if(!active||error)return;localStorage.setItem(promptKey,"1");if(!data){setDraftRating(5);setModal("rating");}})();return()=>{active=false;};},[user?.id]);
+  const pushRegistrationSyncRef=useRef({userId:"",token:"",locale:""});
+  const pushLanguageRef=useRef(language);
+  const pushIconRef=useRef(selectedIcon);
+  pushLanguageRef.current=language;
+  pushIconRef.current=selectedIcon;
   useEffect(()=>{
   if(!Capacitor.isNativePlatform())return;
   let active=true;let handles:any[]=[];
   const syncToken=async(value:string)=>{
    if(!value||!active)return;
    localStorage.setItem("fs-fcm-token",value);
-   if(user?.id&&supabase){
-    const {error}=await supabase.functions.invoke("register-push-token",{body:{token:value,platform:"android",locale:language}});
-    if(error)console.warn("FCM account token sync failed",error.message);
+   const currentUserId=user?.id??"";
+   const locale=pushLanguageRef.current;
+   const previous=pushRegistrationSyncRef.current;
+   if(!currentUserId||!supabase)return;
+   if(previous.userId===currentUserId&&previous.token===value&&previous.locale===locale)return;
+   const {error}=await supabase.functions.invoke("register-push-token",{body:{token:value,platform:"android",locale}});
+   if(error){
+    console.warn("FCM account token sync failed",error.message);
+    return;
    }
+   pushRegistrationSyncRef.current={userId:currentUserId,token:value,locale};
   };
   const registerDevice=async()=>{
    if(!active)return;
@@ -122,10 +134,7 @@ export default function App(){
     if(localPermission.display==="prompt")await LocalNotifications.requestPermissions();
     await PushNotifications.register();
     const saved=localStorage.getItem("fs-fcm-token");
-    if(saved&&user?.id&&supabase){
-     const {error}=await supabase.functions.invoke("register-push-token",{body:{token:saved,platform:"android",locale:language}});
-     if(error)console.warn("FCM saved token re-sync failed",error.message);
-    }
+    if(saved)await syncToken(saved);
    }catch(error){console.warn("FCM re-registration failed",error);}
   };
   void (async()=>{
@@ -150,7 +159,7 @@ export default function App(){
     }));
     handles.push(await PushNotifications.addListener("pushNotificationReceived",event=>{
      const notification=event.notification;
-     void (async()=>{try{const permission=await LocalNotifications.checkPermissions();if(permission.display==="granted")await LocalNotifications.schedule({notifications:[{id:Math.floor(Date.now()%2147483000),title:notification.title||"FunkShelf",body:notification.body||"",schedule:{at:new Date(Date.now()+300)},channelId:"fs_alerts_v1",smallIcon:"ic_stat_funkshelf",largeIcon:"fs_launcher_"+(selectedIcon||"fs-boyfriend").replace(/-/g,"_"),extra:notification.data??{}}]});}catch(error){console.warn("Foreground notification display failed",error);}})();
+     void (async()=>{try{const permission=await LocalNotifications.checkPermissions();if(permission.display==="granted")await LocalNotifications.schedule({notifications:[{id:Math.floor(Date.now()%2147483000),title:notification.title||"FunkShelf",body:notification.body||"",schedule:{at:new Date(Date.now()+300)},channelId:"fs_alerts_v1",smallIcon:"ic_stat_funkshelf",largeIcon:"fs_launcher_"+(pushIconRef.current||"fs-boyfriend").replace(/-/g,"_"),extra:notification.data??{}}]});}catch(error){console.warn("Foreground notification display failed",error);}})();
     }));
     const permission=await PushNotifications.checkPermissions();
     if(active&&(permission.receive==="prompt"||permission.receive==="prompt-with-rationale")){
@@ -164,11 +173,16 @@ export default function App(){
     }else if(active&&permission.receive==="denied"){
      setNotice(tx("إشعارات FunkShelf متوقفة. فعّلها من إعدادات إشعارات التطبيق في Android.","FunkShelf notifications are disabled. Enable them in Android app notification settings."));
     }
-    handles.push(await CapacitorApp.addListener("appStateChange",({isActive})=>{if(isActive)void registerDevice();}));
+    handles.push(await CapacitorApp.addListener("appStateChange",({isActive})=>{
+     if(!isActive)return;
+     const saved=localStorage.getItem("fs-fcm-token");
+     if(saved)void syncToken(saved);
+     else void registerDevice();
+    }));
    }catch(error){console.warn("FCM setup failed",error);}
   })();
   return()=>{active=false;for(const handle of handles)void handle.remove();};
- },[user?.id,language,selectedIcon]);
+ },[user?.id,language]);
  const UPDATE_PAGE_URL="https://funkshelf-download.pages.dev/";
  const UPDATE_INFO_URL=UPDATE_PAGE_URL+"latest.json";
  const CURRENT_APP_VERSION_CODE=Number.MAX_SAFE_INTEGER;
