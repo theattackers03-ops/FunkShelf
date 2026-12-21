@@ -747,14 +747,46 @@ export default function App(){
 async function buyCosmetic(item:any){
   if(!item?.id||!supabase||!user){setNotice(tx("سجّل الدخول أولاً لشراء العناصر.","Sign in first to purchase items."));return;}
   if(!(await enforceMfaIfNeeded()))return;
-  const {data,error}=await supabase.rpc("purchase_cosmetic",{p_cosmetic_id:item.id});if(error){console.warn("FunkShelf backend request failed",error.message);setNotice(tx("تعذّر إكمال العملية. حاول مرة أخرى.","The operation failed. Please try again."));return;}
-  setTokenBalance(Number(data?.balance??tokenBalance));setOwnedCosmetics(v=>v.includes(item.id)?v:[...v,item.id]);
-  if(item.slot==="app_theme"){
-    const {data:saved,error:saveError}=await supabase.from("user_cosmetic_preferences").upsert({user_id:user.id,slot:"app_theme",cosmetic_id:item.id},{onConflict:"user_id,slot"}).select("slot,cosmetic_id").single();
-    if(saveError||!saved||saved.cosmetic_id!==item.id){setNotice(tx("تم الشراء، لكن لم يتم حفظ اختيار الثيم. أعد تجهيزه بعد إكمال التحقق الأمني.","Purchased, but the theme selection was not saved. Equip it again after completing security verification."));return;}
-    localStorage.setItem("fs-app-theme",item.id);setSelectedThemeId(item.id);setEquippedCosmetics((v:any)=>({...v,app_theme:item.id}));setNotice(tx("تم شراء الثيم وتطبيقه بنجاح!","Theme purchased and applied successfully!"));return;
+  const {data,error}=await supabase.rpc("purchase_cosmetic",{p_cosmetic_id:item.id});
+  if(error){console.warn("Cosmetic purchase failed",error);setNotice(tx("تعذّر إكمال العملية: ","The purchase failed: ")+(error.message||"Unknown error"));return;}
+
+  // Never show a purchase as owned until the server confirms the ownership row.
+  const {data:ownership,error:ownershipError}=await supabase
+    .from("user_owned_cosmetics")
+    .select("cosmetic_id")
+    .eq("user_id",user.id)
+    .eq("cosmetic_id",item.id)
+    .maybeSingle();
+
+  if(ownershipError||!ownership){
+    console.error("Cosmetic ownership could not be confirmed after purchase",ownershipError);
+    await loadEconomy(false);
+    setNotice(tx("لم أتمكن من تأكيد ملكية العنصر بعد الشراء. حدّث ممتلكاتك قبل محاولة الشراء مرة أخرى.","The purchase response was received, but ownership could not be confirmed. Refresh your collection before trying to buy it again."));
+    return;
   }
-  setNotice(tx("تم شراء الزينة بنجاح!","Cosmetic purchased successfully!"));
+
+  setTokenBalance(Number(data?.balance??tokenBalance));
+  setOwnedCosmetics(v=>v.includes(item.id)?v:[...v,item.id]);
+
+  if(item.slot==="app_theme"){
+    const {data:saved,error:saveError}=await supabase
+      .from("user_cosmetic_preferences")
+      .upsert({user_id:user.id,slot:"app_theme",cosmetic_id:item.id},{onConflict:"user_id,slot"})
+      .select("slot,cosmetic_id")
+      .single();
+    if(saveError||!saved||saved.cosmetic_id!==item.id){
+      setNotice(tx("تم الشراء، لكن لم يتم حفظ اختيار الثيم. العنصر محفوظ ويمكنك تجهيزه من ممتلكاتي.","The theme was purchased, but its selection was not saved. It remains in your collection and can be equipped from My Collection."));
+      return;
+    }
+    localStorage.setItem("fs-app-theme",item.id);
+    setSelectedThemeId(item.id);
+    setEquippedCosmetics((v:any)=>({...v,app_theme:item.id}));
+    setNotice(tx("تم شراء الثيم وتطبيقه بنجاح!","Theme purchased and applied successfully!"));
+    return;
+  }
+  setNotice(data?.already_owned
+    ? tx("هذا العنصر موجود بالفعل في ممتلكاتك.","This item is already in your collection.")
+    : tx("تم شراء الزينة بنجاح!","Cosmetic purchased successfully!"));
 }
 async function equipCosmetic(item:any){
   if(item?.slot==="app_theme"){await applyAppTheme(item.id);return;}
