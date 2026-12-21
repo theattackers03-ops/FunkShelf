@@ -136,7 +136,7 @@ export default function App(){
      const data=event.notification.data??{};
      if(data.kind==="bug_report"){setPendingAdminNotification(true);return;}
      if(data.kind==="app_updates"){void inspectAppUpdate(true);return;}
-     if(data.kind==="messages"&&typeof data.senderId==="string"){setPendingChatUserId(data.senderId);setModal("social");return;}
+     if((data.kind==="messages"||data.kind==="call_invitation")&&typeof data.senderId==="string"){setPendingChatUserId(data.senderId);setModal("social");return;}
      if(data.kind==="friend_request"){setModal("social");return;}
      void openNotifications();
     }));
@@ -144,7 +144,7 @@ export default function App(){
      const data=event.notification.extra??{};
      if(data.kind==="app_updates"||data.versionCode){void inspectAppUpdate(true);return;}
      if(data.kind==="bug_report"){setPendingAdminNotification(true);return;}
-     if(data.kind==="messages"&&typeof data.senderId==="string"){setPendingChatUserId(data.senderId);setModal("social");return;}
+     if((data.kind==="messages"||data.kind==="call_invitation")&&typeof data.senderId==="string"){setPendingChatUserId(data.senderId);setModal("social");return;}
      if(data.kind==="friend_request"){setModal("social");return;}
      void openNotifications();
     }));
