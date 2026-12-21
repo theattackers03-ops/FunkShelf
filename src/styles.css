@@ -2684,3 +2684,53 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(prefers-reduced-motion:no-preference){
   .mod-card,.shop-icon-card,.modal,.community{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
 }
+
+
+/* Decorative chat bubble presets inspired by the reference video. */
+.ig-message-bubble.bubble-shape-whee-sketch{
+  position:relative;border:2px dashed #38bdf8!important;border-radius:18px 18px 18px 7px!important;
+  background:linear-gradient(145deg,#e0f7ff,#b9ecff)!important;color:#12344a!important;
+  box-shadow:0 0 0 2px #38bdf833,inset 0 0 18px #fff9!important;
+}
+.ig-message-row.outgoing .ig-message-bubble.bubble-shape-whee-sketch{border-radius:18px 18px 7px 18px!important}
+.ig-message-bubble.bubble-shape-whee-sketch:after{content:"✦";position:absolute;right:7px;top:2px;color:#0891b2;font-size:12px}
+.ig-message-bubble.bubble-shape-chimney-santa{
+  position:relative;border:3px solid #b91c1c!important;border-radius:13px 13px 13px 5px!important;
+  background:linear-gradient(145deg,#fff7ed,#fee2e2)!important;color:#47151a!important;
+  box-shadow:inset 0 0 0 2px #fca5a5,0 3px 12px #7f1d1d44!important;
+}
+.ig-message-row.outgoing .ig-message-bubble.bubble-shape-chimney-santa{border-radius:13px 13px 5px 13px!important}
+.ig-message-bubble.bubble-shape-chimney-santa:after{content:"🎅";position:absolute;right:-5px;top:-13px;font-size:19px;filter:drop-shadow(0 1px 2px #0005)}
+.ig-message-bubble.bubble-shape-cozy-elf{
+  position:relative;border:3px solid #059669!important;border-radius:15px 15px 15px 5px!important;
+  background:linear-gradient(145deg,#ecfdf5,#d1fae5)!important;color:#064e3b!important;
+  box-shadow:inset 0 0 0 2px #a7f3d0,0 3px 12px #064e3b33!important;
+}
+.ig-message-row.outgoing .ig-message-bubble.bubble-shape-cozy-elf{border-radius:15px 15px 5px 15px!important}
+.ig-message-bubble.bubble-shape-cozy-elf:after{content:"🧝";position:absolute;right:-5px;top:-13px;font-size:18px}
+.ig-message-bubble.bubble-shape-snowman{
+  position:relative;border:2px solid #60a5fa!important;border-radius:20px 20px 20px 6px!important;
+  background:linear-gradient(145deg,#eff6ff,#bfdbfe)!important;color:#172554!important;
+  box-shadow:inset 0 0 0 2px #fff,0 3px 12px #1d4ed833!important;
+}
+.ig-message-row.outgoing .ig-message-bubble.bubble-shape-snowman{border-radius:20px 20px 6px 20px!important}
+.ig-message-bubble.bubble-shape-snowman:after{content:"☃️";position:absolute;right:-5px;top:-14px;font-size:18px}
+.ig-message-bubble.bubble-shape-golden-holly{
+  position:relative;border:2px solid #d6a84d!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#fff8dc,#fef3c7)!important;color:#422006!important;
+  box-shadow:inset 0 0 0 2px #fef9c3,0 3px 12px #a1620744!important;
+}
+.ig-message-bubble.bubble-shape-golden-holly:after{content:"✦ ❋";position:absolute;right:7px;top:1px;color:#a16207;font-size:11px;letter-spacing:2px}
+.ig-message-bubble.bubble-shape-jolly-santa{
+  position:relative;border:2px solid #fb7185!important;border-radius:17px 17px 17px 6px!important;
+  background:linear-gradient(135deg,#991b1b,#dc2626 58%,#7f1d1d)!important;color:#fff!important;
+  box-shadow:inset 0 0 0 2px #fecaca55,0 4px 14px #991b1b55!important;
+}
+.ig-message-row.outgoing .ig-message-bubble.bubble-shape-jolly-santa{border-radius:17px 17px 6px 17px!important}
+.ig-message-bubble.bubble-shape-jolly-santa:after{content:"🎄";position:absolute;right:-4px;top:-14px;font-size:17px}
+.bubble-shape-preview.bubble-shape-whee-sketch{background:#d9f5ff;border:2px dashed #38bdf8;border-radius:8px}
+.bubble-shape-preview.bubble-shape-chimney-santa{background:#fff1f2;border:2px solid #b91c1c;border-radius:6px}
+.bubble-shape-preview.bubble-shape-cozy-elf{background:#d1fae5;border:2px solid #059669;border-radius:7px}
+.bubble-shape-preview.bubble-shape-snowman{background:#dbeafe;border:2px solid #60a5fa;border-radius:10px}
+.bubble-shape-preview.bubble-shape-golden-holly{background:#fef3c7;border:2px solid #d6a84d;border-radius:7px}
+.bubble-shape-preview.bubble-shape-jolly-santa{background:linear-gradient(135deg,#991b1b,#ef4444);border:2px solid #fb7185;border-radius:9px}
