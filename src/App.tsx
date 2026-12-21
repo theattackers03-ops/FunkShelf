@@ -116,12 +116,14 @@ export default function App(){
    const previous=pushRegistrationSyncRef.current;
    if(!currentUserId||!supabase)return;
    if(previous.userId===currentUserId&&previous.token===value&&previous.locale===locale)return;
+   pushRegistrationSyncRef.current={userId:currentUserId,token:value,locale};
    const {error}=await supabase.functions.invoke("register-push-token",{body:{token:value,platform:"android",locale}});
    if(error){
     console.warn("FCM account token sync failed",error.message);
-    return;
+    if(pushRegistrationSyncRef.current.userId===currentUserId&&pushRegistrationSyncRef.current.token===value&&pushRegistrationSyncRef.current.locale===locale){
+     pushRegistrationSyncRef.current=previous;
+    }
    }
-   pushRegistrationSyncRef.current={userId:currentUserId,token:value,locale};
   };
   const registerDevice=async()=>{
    if(!active)return;
