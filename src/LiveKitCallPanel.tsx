@@ -64,6 +64,7 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
   const [muted, setMuted] = useState(false);
   const [cameraOn, setCameraOn] = useState(false);
   const [sharing, setSharing] = useState(false);
+  const [screenShareBusy, setScreenShareBusy] = useState(false);
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [trackRevision, setTrackRevision] = useState(0);
   const roomRef = useRef<Room | null>(null);
@@ -198,13 +199,27 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
     try{await room.localParticipant.setCameraEnabled(next);setCameraOn(next);}catch(error){onNotice(t("تعذر تغيير حالة الكاميرا. تحقق من إذن الكاميرا.","Could not change camera state. Check camera permission."));}
   };
   const toggleScreen = async () => {
-    if (!room) return;
+    if (!room || screenShareBusy) return;
+    const next = !sharing;
+    if (next && typeof navigator !== "undefined" && !navigator.mediaDevices?.getDisplayMedia) {
+      onNotice(t(
+        "هذا الإصدار من FunkShelf لا يستطيع التقاط شاشة أندرويد من داخل التطبيق بعد. جرّب نسخة المتصفح المدعومة؛ دعم أندرويد الأصلي يحتاج إضافة MediaProjection.",
+        "This FunkShelf build cannot capture the Android screen from inside the app yet. Try a supported browser build; native Android sharing needs a MediaProjection bridge."
+      ));
+      return;
+    }
+    setScreenShareBusy(true);
     try {
-      const next = !sharing;
       await room.localParticipant.setScreenShareEnabled(next);
       setSharing(next);
+      setTrackRevision(value => value + 1);
     } catch (e) {
-      onNotice(t("مشاركة الشاشة غير مدعومة على هذا الجهاز أو المتصفح.", "Screen sharing is not supported on this device or browser."));
+      const message = e instanceof Error ? e.message : String(e);
+      onNotice(next
+        ? t("لم تبدأ مشاركة الشاشة. اسمح بالتقاط الشاشة من نافذة أندرويد ثم أعد المحاولة: ", "Screen sharing did not start. Approve Android's screen-capture prompt and try again: ") + message
+        : t("تعذر إيقاف مشاركة الشاشة: ", "Could not stop screen sharing: ") + message);
+    } finally {
+      setScreenShareBusy(false);
     }
   };
   const endCall = async () => { try{await cleanup();}finally{onClose();} };
@@ -218,7 +233,7 @@ export default function LiveKitCallPanel({ client, target, initialMode, isIncomi
       {status === "connected" && <>{ringingBack && participants.filter((participant) => participant !== room?.localParticipant).length === 0 && <div className="fs-call-ringing"><span><Phone size={18}/></span><b>{t("يرنّ لدى الطرف الآخر...","Ringing the other person...")}</b><small>{t("بانتظار الرد","Waiting for an answer")}</small></div>}<div className="fs-call-grid">{participants.map((participant) => <><MediaTile key={participant.identity + "-" + trackRevision} participant={participant} local={participant === room?.localParticipant} cameraOn={participant === room?.localParticipant ? cameraOn : true}/>{participant !== room?.localParticipant && <RemoteAudio key={"audio-" + participant.identity + "-" + trackRevision} participant={participant}/>}</>)}</div><div className="fs-call-controls">
         <button type="button" onClick={() => void toggleMic()} title={muted ? t("تشغيل الميكروفون","Unmute") : t("كتم الميكروفون","Mute")}>{muted ? <MicOff/> : <Mic/>}</button>
         <button type="button" onClick={() => void toggleCamera()} title={cameraOn ? t("إيقاف الكاميرا","Turn camera off") : t("تشغيل الكاميرا","Turn camera on")}>{cameraOn ? <VideoOff/> : <Video/>}</button>
-        <button type="button" onClick={() => void toggleScreen()} title={sharing ? t("إيقاف مشاركة الشاشة","Stop screen share") : t("مشاركة الشاشة","Share screen")}>{sharing ? <MonitorOff/> : <MonitorUp/>}</button>
+        <button type="button" onClick={() => void toggleScreen()} disabled={screenShareBusy} aria-busy={screenShareBusy} title={screenShareBusy ? t("جارٍ تجهيز مشاركة الشاشة","Preparing screen share") : sharing ? t("إيقاف مشاركة الشاشة","Stop screen share") : t("مشاركة الشاشة","Share screen")}>{sharing ? <MonitorOff/> : <MonitorUp/>}</button>
         <button type="button" className="danger" onClick={() => void endCall()} title={t("إنهاء المكالمة","End call")}><PhoneOff/></button>
       </div></>}
       <footer>{t("تحتاج المكالمة إلى اتصال إنترنت وإذن الميكروفون/الكاميرا.","Calls require internet and microphone/camera permission.")}</footer>
