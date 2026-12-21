@@ -130,8 +130,8 @@ Deno.serve(async (req: Request) => {
       const body = await req.json();
       const fileId = String(body.file_id || "");
       if (!/^\d+$/.test(fileId)) return json({ error: "Invalid Box file ID." }, 400);
-      const { data: mod, error: modError } = await userClient.from("mods").select("id").eq("box_file_id", fileId).eq("status", "approved").eq("is_archived", false).maybeSingle();
-      if (modError || !mod) return json({ error: "This Box file is not attached to an available mod." }, 404);
+      const { data: mod, error: modError } = await userClient.from("mods").select("id,redistribution_approved").eq("box_file_id", fileId).eq("status", "approved").eq("is_archived", false).eq("redistribution_approved", true).maybeSingle();
+      if (modError || !mod || mod.redistribution_approved !== true) return json({ error: "This Box file is not attached to a mod approved for redistribution." }, 404);
       const response = await fetch(`https://api.box.com/2.0/files/${fileId}/content`, { headers: boxHeaders, redirect: "manual" });
       const location = response.headers.get("Location");
       if (response.status !== 302 && response.status !== 301 && response.status !== 202 || !location) {
