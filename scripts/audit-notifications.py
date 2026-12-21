@@ -59,6 +59,18 @@ for fragment, label in [
 ]:
     if fragment not in app:
         raise SystemExit(f"Missing {label}")
+# Redistribution must be explicitly approved before a mod is shown or downloaded.
+box_gateway = Path("supabase/functions/box-storage/index.ts").read_text(encoding="utf-8")
+if 'redistribution_approved' not in app or 'name="redistribution_approved"' not in app:
+    raise SystemExit("Admin mod upload is missing its explicit redistribution approval control")
+if '.eq("redistribution_approved",true)' not in app:
+    raise SystemExit("Mod library query does not filter unapproved packages")
+if '.eq("redistribution_approved", true)' not in box_gateway or 'approved for redistribution' not in box_gateway:
+    raise SystemExit("Box download gateway does not enforce redistribution approval")
+migration_files = list(Path("supabase/migrations").glob("*gate_mod_downloads_on_redistribution_approval.sql"))
+if not migration_files or "redistribution_approved = true" not in migration_files[0].read_text(encoding="utf-8"):
+    raise SystemExit("Database download RPC does not require explicit redistribution approval")
+
 if "x-funkshelf-github-oidc" not in edge:
     raise SystemExit("Update publisher OIDC header is not allowed by the push function CORS policy")
 if "verifyGithubActionsPublisher" not in edge or "githubOidcToken" not in edge:
