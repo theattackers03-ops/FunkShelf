@@ -2734,3 +2734,81 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .bubble-shape-preview.bubble-shape-snowman{background:#dbeafe;border:2px solid #60a5fa;border-radius:10px}
 .bubble-shape-preview.bubble-shape-golden-holly{background:#fef3c7;border:2px solid #d6a84d;border-radius:7px}
 .bubble-shape-preview.bubble-shape-jolly-santa{background:linear-gradient(135deg,#991b1b,#ef4444);border:2px solid #fb7185;border-radius:9px}
+
+
+/* Reference-inspired direct chat layout: charcoal header, wallpaper canvas,
+   warm voice-note cards, compact media and a dark rounded composer. */
+.modal-backdrop:has(.ig-chat)>.modal,
+.modal-backdrop:has(.ig-chat){background:#0b1015!important}
+.ig-chat{background:#0b1015!important;color:#f4f5f6!important}
+.ig-chat-header{
+  background:linear-gradient(180deg,#26343e 0%,#202b34 100%)!important;
+  border-bottom:1px solid #ffffff12!important;
+  box-shadow:0 3px 14px #0003!important;
+}
+.ig-chat-header .ig-back,.ig-chat-header .ig-header-actions button{color:#f3f6f8!important}
+.ig-chat-person b{color:#fff!important;font-size:13px!important}
+.ig-chat-person small{color:#c0cbd2!important}
+.ig-chat-scroll{
+  background-color:#101820!important;
+  background-image:var(--chat-wallpaper)!important;
+  background-size:cover!important;background-position:center!important;
+  background-attachment:local!important;
+}
+.ig-message-list{gap:10px!important;padding:12px 10px 18px!important}
+.ig-message-row{align-items:flex-end!important;gap:6px!important}
+.ig-message-row.incoming:before{
+  content:"";width:20px;height:20px;flex:0 0 20px;border-radius:50%;
+  background:linear-gradient(145deg,#657d91,#263b50);
+  border:1px solid #ffffff2b;box-shadow:0 1px 4px #0005;
+}
+.ig-message-bubble{
+  max-width:min(80%,430px)!important;padding:10px 13px 7px!important;
+  border:0!important;border-radius:16px!important;
+  background:#3a3b3b!important;color:#fff!important;
+  box-shadow:0 2px 7px #0003!important;
+}
+.ig-message-row.incoming .ig-message-bubble{
+  background:rgba(59,59,58,.96)!important;color:#fff!important;
+  border-radius:17px 17px 17px 5px!important;
+}
+.ig-message-row.outgoing .ig-message-bubble{
+  background:#f1dfc9!important;color:#171717!important;
+  border-radius:17px 17px 5px 17px!important;
+}
+.ig-message-bubble p{font-size:13px!important;line-height:1.45!important}
+.ig-message-time{font-size:9px!important;opacity:.65!important}
+.ig-message-bubble .chat-attachment-audio{
+  display:block;width:min(260px,65vw)!important;height:42px!important;
+  max-width:100%!important;border-radius:9px!important;
+  filter:contrast(1.08) saturate(.8)!important;
+}
+.ig-message-row.incoming .chat-attachment-audio{accent-color:#eee}
+.ig-message-row.outgoing .chat-attachment-audio{accent-color:#292929}
+.ig-message-bubble .chat-attachment-image{
+  max-height:310px!important;border-radius:12px!important;
+}
+.ig-compose{
+  background:#202a32!important;border-top:1px solid #ffffff18!important;
+  padding:8px 9px calc(8px + env(safe-area-inset-bottom,0px))!important;
+  gap:5px!important;
+}
+.ig-compose>fieldset>button{
+  color:#d6e0e6!important;min-width:33px!important;
+}
+.ig-input-wrap{
+  background:#303b44!important;border:0!important;border-radius:22px!important;
+  padding:3px 5px 3px 13px!important;
+}
+.ig-input-wrap input{color:#fff!important;font-size:13px!important}
+.ig-input-wrap input::placeholder{color:#aeb9c1!important}
+.ig-input-wrap button{
+  background:transparent!important;color:#f1dfc9!important;
+  box-shadow:none!important;width:34px!important;height:34px!important;
+}
+.ig-chat-header .ig-avatar{border:1px solid #ffffff38!important}
+@media(max-width:600px){
+  .ig-message-bubble{max-width:83%!important;padding:9px 11px 7px!important}
+  .ig-message-list{padding-left:7px!important;padding-right:7px!important}
+  .ig-compose{gap:2px!important}
+}
