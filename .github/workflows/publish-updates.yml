@@ -67,6 +67,7 @@ jobs:
           fail_on_unmatched_files: true
 
       - name: Commit latest version metadata
+        id: metadata
         if: steps.version.outputs.publish == 'true'
         env:
           VERSION_CODE: ${{ github.event.workflow_run.run_number }}
@@ -83,8 +84,10 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
+            cp FunkShelf.apk docs/FunkShelf.apk
             CURRENT_VERSION=$(python3 -c "import json,os; p='docs/latest.json'; print(int(json.load(open(p)).get('versionCode',0)) if os.path.exists(p) else 0)")
             if [ "$CURRENT_VERSION" -ge "$VERSION_CODE" ]; then
+              echo "publish=false" >> "$GITHUB_OUTPUT"
               echo "Stable version $CURRENT_VERSION is already published; skipping stale version $VERSION_CODE."
               exit 0
             fi
@@ -106,6 +109,8 @@ jobs:
             git add docs/latest.json
             git commit -m "Publish FunkShelf stable release metadata"
             if git push origin HEAD:main; then
+              cp FunkShelf.apk docs/FunkShelf.apk
+              echo "publish=true" >> "$GITHUB_OUTPUT"
               echo "Stable release metadata committed."
               exit 0
             fi
@@ -117,7 +122,7 @@ jobs:
           exit 1
 
       - name: Deploy latest APK and metadata to Cloudflare Pages
-        if: steps.version.outputs.publish == 'true'
+        if: steps.version.outputs.publish == 'true' && steps.metadata.outputs.publish == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -129,7 +134,7 @@ jobs:
           npx --yes wrangler@4 pages deploy docs --project-name=funkshelf-download --branch=main
 
       - name: Send app update notification
-        if: steps.version.outputs.publish == 'true'
+        if: steps.version.outputs.publish == 'true' && steps.metadata.outputs.publish == 'true'
         env:
           VERSION_NAME: 1.1.${{ github.event.workflow_run.run_number }}
         run: |
