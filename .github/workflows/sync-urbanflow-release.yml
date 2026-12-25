@@ -54,7 +54,7 @@ jobs:
           data = {
               "app": "UrbanFlow",
               "displayName": "UrbanFlow",
-              "channel": "stable",
+              "channel": "prototype",
               "status": "in_development",
               "versionName": "Prototype",
               "versionCode": 0,
