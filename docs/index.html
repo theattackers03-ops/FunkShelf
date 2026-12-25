@@ -1,205 +1,87 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b12"><meta name="description" content="حمّل أحدث إصدار من FunkShelf، مكتبة مودات Friday Night Funkin.">
-<title>FunkShelf — مركز التحميل</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="The Trackers — الموقع الرسمي لتحميل تطبيقات وألعاب The Trackers.">
+<title>The Trackers — Official Downloads</title>
 <style>
-:root{color-scheme:dark;--bg:#050914;--panel:#0c1527;--panel2:#12223b;--line:#28415f;--purple:#3989ff;--pink:#29d7f2;--muted:#a8bad1;--cyan:#43d9ff;--text:#f4f8ff;--accent:#3989ff;--accent2:#29d7f2}
-:root[data-theme="light"]{color-scheme:light;--bg:#edf4ff;--panel:#ffffff;--panel2:#e4efff;--line:#ccd9ec;--purple:#2366cf;--pink:#078da9;--muted:#536780;--cyan:#087fba;--text:#15243a;--accent:#2366cf;--accent2:#078da9}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 28%,transparent) 0,transparent 48%),radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--accent2) 15%,transparent) 0,transparent 55%),linear-gradient(180deg,var(--bg),var(--panel2));color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
-main{width:min(100%,500px);text-align:center;padding:30px 24px 26px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(155deg,color-mix(in srgb,var(--panel) 96%,transparent),color-mix(in srgb,var(--panel2) 96%,transparent));box-shadow:0 28px 100px #000b,0 0 55px #b52cff18}
-.mark{width:138px;height:138px;margin:0 auto 18px;display:block;filter:drop-shadow(0 0 18px #b52cff77) drop-shadow(0 12px 22px #0008)}
-h1{font-size:clamp(30px,8vw,42px);letter-spacing:-1px;margin:0}h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{color:var(--muted);line-height:1.9;white-space:pre-line;margin:10px 0 20px}
-.pill{display:inline-flex;padding:8px 14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;font-size:13px;margin:0 0 18px}
-.download{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:17px;background:linear-gradient(100deg,var(--accent),var(--accent2));color:#061321;text-decoration:none;font-weight:900;font-size:17px;box-shadow:0 10px 30px #b52cff44}
-.download:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.preferences{display:flex;justify-content:flex-end;gap:8px;margin:0 0 18px}
-.preference{min-height:38px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font:700 12px system-ui;cursor:pointer}
-.preference:focus-visible,.download:focus-visible,.secondary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-:root[dir="rtl"] .features{direction:rtl}
-:root[dir="ltr"] .features{direction:ltr}
-.secondary{display:block;color:var(--accent2);text-decoration:none;margin:17px auto 0;font-size:13px}.secondary:hover{color:#ff75df}
-.status{min-height:22px;margin-top:13px;color:var(--muted);font-size:13px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:25px 0 0}
-.download-stat{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:10px;padding:12px}
-.download-stat b{display:inline-block;font-size:22px;margin:0}
-.download-stat span{font-size:13px;color:var(--muted)}
-.feature{padding:12px 5px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);font-size:12px}
-.feature b{display:block;color:var(--accent2);font-size:18px;margin-bottom:4px}
-footer{margin-top:23px;color:var(--muted);font-size:11px;line-height:1.8;white-space:pre-line}
-@media(max-width:420px){body{padding:13px}main{padding:25px 17px 22px;border-radius:24px}.mark{width:124px;height:124px}}
-</style></head>
-<body><main><div class="preferences" id="page-preferences" aria-label="تفضيلات الصفحة"><button class="preference" id="language-toggle" type="button">EN</button><button class="preference" id="theme-toggle" type="button">◐ Auto</button></div>
-<svg class="mark" id="brand-mark" viewBox="0 0 160 160" role="img" aria-label="شعار FunkShelf">
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2b0750"/><stop offset=".55" stop-color="#8e12d8"/><stop offset="1" stop-color="#160523"/></linearGradient>
- <radialGradient id="flame"><stop stop-color="#ff28c8" stop-opacity=".9"/><stop offset="1" stop-color="#b52cff" stop-opacity="0"/></radialGradient>
- <linearGradient id="headphone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ff4ff"/><stop offset=".5" stop-color="#09b9e9"/><stop offset="1" stop-color="#3152ff"/></linearGradient>
- <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24202f"/><stop offset="1" stop-color="#030208"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<rect x="4" y="4" width="152" height="152" rx="27" fill="#08030f" stroke="#b52cff" stroke-width="3"/>
-<rect x="10" y="10" width="140" height="140" rx="23" fill="url(#bg)"/>
-<circle cx="80" cy="80" r="67" fill="url(#flame)"/>
-<path d="M18 116Q7 92 25 77Q13 54 35 36Q33 18 54 27Q66 8 82 27Q103 7 112 29Q139 21 133 49Q154 69 137 86Q151 111 126 124Q112 147 93 130Q74 151 59 130Q34 145 31 120Z" fill="#d31cff" opacity=".46"/>
-<path d="M30 76Q20 33 60 25M130 76Q140 33 100 25" fill="none" stroke="#f45bff" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
-<path d="M34 86Q24 37 80 31Q136 37 126 86" fill="none" stroke="#10091e" stroke-width="15" stroke-linecap="round"/>
-<path d="M34 82Q28 40 80 34Q132 40 126 82" fill="none" stroke="url(#headphone)" stroke-width="9" stroke-linecap="round"/>
-<rect x="20" y="69" width="25" height="48" rx="12" fill="url(#headphone)" stroke="#07101d" stroke-width="4"/>
-<rect x="115" y="69" width="25" height="48" rx="12" fill="url(#headphone)" stroke="#07101d" stroke-width="4"/>
-<rect x="25" y="78" width="15" height="29" rx="7" fill="#19d9f5" stroke="#b5ffff" stroke-width="2"/>
-<rect x="120" y="78" width="15" height="29" rx="7" fill="#19d9f5" stroke="#b5ffff" stroke-width="2"/>
-<path d="M48 58Q80 39 112 58L118 93Q116 133 80 137Q44 133 42 93Z" fill="url(#face)" stroke="#2c1741" stroke-width="4"/>
-<path d="M54 91Q64 77 76 89L69 105Q60 107 54 91Z" fill="#f5eaff" filter="url(#glow)"/>
-<path d="M84 89Q98 77 108 91Q102 107 91 105Z" fill="#f5eaff" filter="url(#glow)"/>
-<path d="M74 116Q80 111 87 116L84 123H77Z" fill="#b52cff"/>
-<path d="M56 126Q80 140 104 126" fill="none" stroke="#6d238f" stroke-width="4" stroke-linecap="round"/>
-<path d="M17 48l8-12 7 13M132 42l7-10 4 14M19 130l9-5M132 128l9 5" fill="none" stroke="#ff28c8" stroke-width="3" stroke-linecap="round"/>
-</svg>
-<h1>Funk<span>Shelf</span></h1>
-<p class="tag" id="tagline">كل موداتك المفضلة في مكان واحد.<br>حمّل أحدث إصدار من تطبيق FunkShelf للأندرويد.</p>
-<div class="pill" id="version">قناة الإصدار الرسمي Stable · جارٍ التحقق من أحدث إصدار…</div>
-<a class="download" id="download" href="https://github.com/theattackers03-ops/FunkShelf/releases/download/v1.1.845/FunkShelf.apk" aria-label="تحميل تحديث FunkShelf APK">⬇ تحميل التحديث الآن APK</a>
-<a class="secondary" id="release" href="#changelog">تفاصيل التحديث</a>
-<div class="status" id="status" aria-live="polite"></div>
-<section id="changelog" class="feature" style="margin-top:14px;text-align:right"><b id="changelog-title" style="font-size:15px">تفاصيل التحديث</b><p id="release-notes" style="margin:8px 0 0;line-height:1.8">يتم تنزيل ملف APK مباشرة من موقع FunkShelf. يمكنك تثبيته فوق الإصدار السابق دون حذف التطبيق.</p><p id="release-channel" style="margin:6px 0 0">قناة التحديث: رسمية Stable</p></section>
-<div class="features"><div class="feature"><b>FNF</b><span id="feature-mods">مودات وإضافات</span></div><div class="feature"><b>FS</b><span id="feature-community">مجتمع اللاعبين</span></div><div class="feature"><b>↻</b><span id="feature-updates">تحديثات مستمرة</span></div></div>
-<section class="feature download-stat" id="download-stat" aria-live="polite"><b id="app-download-count">—</b><span id="app-download-label">عدد تنزيلات التطبيق</span></section>
-<footer id="footer-note">FunkShelf · THE FNF MOD UNIVERSE<br>إذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.</footer>
+:root{color-scheme:dark;--bg:#070b14;--panel:#101a2b;--panel2:#15243a;--line:#2a3d58;--text:#f4f7ff;--muted:#a8b8cf;--blue:#57a6ff;--cyan:#42e1dc;--purple:#a18aff;--green:#6be4a6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#274e8055,transparent 38%),radial-gradient(ellipse at 90% 28%,#4a2c8a38,transparent 34%),linear-gradient(160deg,#070b14,#0b1422 58%,#070b14);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#7ca9d515 1px,transparent 1px),linear-gradient(90deg,#7ca9d515 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+a{color:inherit}.wrap{width:min(1080px,100% - 30px);margin:auto;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:23px 0 18px;border-bottom:1px solid #ffffff18}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brandmark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#58b4ff,#8875ff 58%,#3be0d1);display:grid;place-items:center;color:#061321;font-weight:1000;font-size:21px;box-shadow:0 7px 26px #477aff44}.brand strong{font-size:17px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2.2px;margin-top:2px}
+.header-actions{display:flex;gap:8px}.chip{border:1px solid var(--line);background:#111d2e;color:var(--text);border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer}
+.hero{padding:62px 0 36px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #6baaff55;background:#15243caa;color:#a8d1ff;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:1.2px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(38px,8vw,70px);letter-spacing:-2px;line-height:1.04;margin:20px 0 13px}h1 span{background:linear-gradient(90deg,#71c1ff,#a89bff 54%,#57e5d3);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:600px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.9}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:22px 0 16px}.sectionhead h2{font-size:19px;margin:0}.sectionhead p{font-size:11px;color:var(--muted);margin:0}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;padding-bottom:50px}
+.app{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#14243aee,#0c1728f2);padding:23px;box-shadow:0 18px 55px #0004;min-height:330px}
+.app:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-90px;top:-100px;background:var(--glow);filter:blur(2px);opacity:.18}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}.appicon{width:64px;height:64px;border-radius:19px;display:grid;place-items:center;font-size:24px;font-weight:1000;color:#071321;background:var(--iconbg);box-shadow:0 9px 28px #0005}.appicon.fs{background:linear-gradient(140deg,#55c8ff,#8c7cff)}.appicon.uf{background:linear-gradient(140deg,#58e6c4,#4e9fff)}
+.pill{font-size:10px;font-weight:900;padding:7px 10px;border-radius:999px;border:1px solid #ffffff25;background:#ffffff0c;color:#dbe9ff}.pill.live{color:#a4f5c7;border-color:#4cbd8b66}.pill.soon{color:#ffd28d;border-color:#d99b4e66}
+.app h3{font-size:25px;margin:20px 0 5px;letter-spacing:-.5px}.subtitle{font-size:11px;letter-spacing:1.3px;color:var(--blue);font-weight:900}.desc{color:var(--muted);font-size:13px;line-height:1.8;min-height:49px;margin:13px 0 16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.meta span{font-size:11px;color:#c4d3e6;border:1px solid #ffffff17;background:#ffffff08;border-radius:9px;padding:7px 9px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:47px;padding:0 16px;border-radius:13px;text-decoration:none;font-size:12px;font-weight:950}.primary{background:linear-gradient(100deg,#65c5ff,#68e3d1);color:#061321;flex:1}.secondary{border:1px solid #ffffff2c;background:#ffffff09;color:#e2edff}
+.primary[aria-disabled=true]{opacity:.7;filter:saturate(.5)}
+.note{color:var(--muted);font-size:11px;line-height:1.8;margin-top:13px}
+footer{border-top:1px solid #ffffff18;padding:20px 0 30px;display:flex;justify-content:space-between;gap:12px;color:#91a4bd;font-size:11px}
+footer b{color:#dbeaff;letter-spacing:1px}
+@media(max-width:680px){.hero{padding:45px 0 25px}.apps{grid-template-columns:1fr;gap:13px}.app{min-height:0;padding:20px}.desc{min-height:0}.sectionhead{align-items:start;flex-direction:column;gap:5px}footer{flex-direction:column}.header-actions .chip{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="./" aria-label="The Trackers home"><span class="brandmark">T</span><span><strong>THE TRACKERS</strong><small>OFFICIAL DOWNLOADS</small></span></a>
+<div class="header-actions"><button class="chip" id="language-toggle" type="button">EN</button><span class="chip">● <span id="site-status">LIVE CATALOG</span></span></div>
+</header>
+<section class="hero">
+<div class="eyebrow"><span class="dot"></span><span id="eyebrow">THE TRACKERS ECOSYSTEM</span></div>
+<h1 id="tagline">كل مشاريعنا،<br><span>في مكان واحد.</span></h1>
+<p id="intro">الموقع الرسمي لتحميل تطبيقات وألعاب The Trackers. أحدث الإصدارات وروابط التحميل تجدها هنا تلقائياً.</p>
+</section>
+<div class="sectionhead"><div><h2 id="apps-title">التطبيقات والألعاب</h2><p id="apps-subtitle">إصدارات رسمية من مشاريعنا</p></div><p id="sync-label">تحديثات تلقائية من GitHub</p></div>
+<main class="apps" id="apps-grid">
+<article class="app" style="--glow:#4ea9ff;--iconbg:linear-gradient(140deg,#55c8ff,#8c7cff)">
+<div class="apphead"><div class="appicon fs">FS</div><span class="pill live" id="funk-status">ANDROID APP</span></div>
+<h3>FunkShelf</h3><div class="subtitle">FNF MOD LIBRARY</div><p class="desc" id="funk-desc">مكتبة مودات Friday Night Funkin ومجتمع اللاعبين، مع تحديثات مستمرة.</p>
+<div class="meta"><span id="funk-version">الإصدار: جارٍ التحقق…</span><span id="funk-channel">Stable</span></div>
+<div class="actions"><a class="primary" id="funk-download" href="./FunkShelf.apk">⬇ تحميل FunkShelf APK</a><a class="secondary" id="funk-release" href="https://github.com/theattackers03-ops/FunkShelf/releases/latest">التفاصيل</a></div>
+<p class="note" id="funk-note">يمكن تثبيت التحديث فوق النسخة السابقة دون حذف التطبيق.</p>
+</article>
+<article class="app" style="--glow:#44e1c4;--iconbg:linear-gradient(140deg,#58e6c4,#4e9fff)">
+<div class="apphead"><div class="appicon uf">UF</div><span class="pill soon" id="urban-status">IN DEVELOPMENT</span></div>
+<h3>UrbanFlow</h3><div class="subtitle">OPEN-WORLD PARKOUR GAME</div><p class="desc" id="urban-desc">لعبة باركور ثلاثية الأبعاد بعالم مفتوح، استكشاف حر، وحركة واقعية. يجري تطويرها.</p>
+<div class="meta"><span id="urban-version">نسخة تجريبية قيد التطوير</span><span id="urban-channel">Android · Coming soon</span></div>
+<div class="actions"><a class="primary" id="urban-download" href="https://github.com/theattackers03-ops/UrbanFlow" target="_blank" rel="noopener">متابعة التطوير</a><a class="secondary" id="urban-release" href="https://github.com/theattackers03-ops/UrbanFlow" target="_blank" rel="noopener">المستودع</a></div>
+<p class="note" id="urban-note">سيظهر زر تحميل APK هنا تلقائياً عند نشر نسخة أندرويد رسمية.</p>
+</article>
 </main>
+<footer><span><b>THE TRACKERS</b> · <span id="footer-label">الموقع الرسمي للتحميلات</span></span><span id="footer-note">تُحدّث معلومات الإصدارات تلقائياً عند نشر إصدار جديد.</span></footer>
+</div>
 <script>
-const translations={
- ar:{
-  language:"EN",preferences:"تفضيلات الصفحة",brandLabel:"شعار FunkShelf",metaDescription:"حمّل أحدث إصدار من FunkShelf للأندرويد.",changelogTitle:"تفاصيل التحديث",themeAuto:"◐ تلقائي",themeLight:"☀ فاتح",themeDark:"☾ داكن",
-  title:"FunkShelf — مركز التحميل",tagline:"كل موداتك المفضلة في مكان واحد.\nحمّل أحدث إصدار من تطبيق FunkShelf للأندرويد.",
-  profileStart:"هذا رابط ملف ",profileEnd:" على FunkShelf.\nحمّل التطبيق لفتح الملف الشخصي مباشرة.",
-  checking:"قناة الإصدار الرسمي Stable · جارٍ التحقق من أحدث إصدار…",unavailable:"معلومات الإصدار غير متاحة مؤقتاً",
-  download:"⬇ تحميل التحديث الآن APK",downloadVersion:"⬇ تحميل التحديث {version} APK",
-  profileDownload:"⬇ تحميل FunkShelf لفتح الملف الشخصي",release:"تفاصيل التحديث",notes:"يتم تنزيل ملف APK من رابط إصدار FunkShelf الرسمي. يمكنك تثبيته فوق الإصدار السابق دون حذف التطبيق.",
-  version:"الإصدار الرسمي: {version}",notesVersion:"الإصدار {version} متاح الآن. يتم تنزيل ملف APK مباشرة من موقع FunkShelf.",
-  channel:"قناة التحديث: {channel} · رقم البناء {code}",status:"ملف APK الرسمي متاح. ثبّت التحديث فوق النسخة الحالية ولا تحذفها.",
-  error:"تعذّر جلب معلومات الإصدار. يمكنك المحاولة مجدداً لاحقاً.",
-  mods:"مودات وإضافات",community:"مجتمع اللاعبين",updates:"تحديثات مستمرة",
-  footer:"FunkShelf · THE FNF MOD UNIVERSE\nإذا لم يبدأ التنزيل، اضغط زر التحميل مرة أخرى. اسمح بتثبيت التطبيقات من هذا المصدر عند الحاجة.",
-  profileFooter:"بعد تثبيت FunkShelf، افتح رابط الملف الشخصي مرة أخرى داخل التطبيق لعرض الحساب مباشرة.",
-  channelBeta:"تجريبية Beta",channelStable:"رسمية Stable",
-  downloadCountLabel:"تنزيلات APK الرسمية · كل الإصدارات",
-  downloadCountLoading:"جارٍ تحميل العدد…"
- },
- en:{
-  language:"عربي",preferences:"Page preferences",brandLabel:"FunkShelf logo",metaDescription:"Download the latest FunkShelf Android app.",changelogTitle:"Release details",themeAuto:"◐ System",themeLight:"☀ Light",themeDark:"☾ Dark",
-  title:"FunkShelf — Download Center",tagline:"All your favourite mods in one place.\nDownload the latest FunkShelf Android app.",
-  profileStart:"This is the FunkShelf profile link for ",profileEnd:".\nInstall the app to open this profile directly.",
-  checking:"Stable channel · Checking the latest version…",unavailable:"Version information is temporarily unavailable",
-  download:"⬇ Download APK",downloadVersion:"⬇ Download update {version} APK",
-  profileDownload:"⬇ Download FunkShelf to open profile",release:"Release details",notes:"The APK is downloaded from the official FunkShelf release link. Install it over your previous version without uninstalling the app.",
-  version:"Stable version: {version}",notesVersion:"Version {version} is now available. The APK is downloaded directly from the FunkShelf site.",
-  channel:"Update channel: {channel} · Build {code}",status:"Stable APK is available. Install over your current version; do not uninstall it.",
-  error:"Could not retrieve version information. Please try again later.",
-  mods:"Mods & add-ons",community:"Player community",updates:"Regular updates",
-  footer:"FunkShelf · THE FNF MOD UNIVERSE\nIf the download does not start, tap the download button again. Allow installs from this source when Android asks.",
-  profileFooter:"After installing FunkShelf, open the profile link again inside the app to view the account directly.",
-  channelBeta:"Beta",channelStable:"Stable",
-  downloadCountLabel:"Official APK downloads · all releases",
-  downloadCountLoading:"Loading count…"
- }
-};
-const byId=id=>document.getElementById(id);
-const requestedProfile=new URLSearchParams(location.search).get('profile');
-const safeProfile=(requestedProfile||"").replace(/[&<>"']/g,"");
-let language=localStorage.getItem('fs-language')==='en'?'en':'ar';
-let themeMode=['light','dark','system'].includes(localStorage.getItem('fs-theme'))?localStorage.getItem('fs-theme'):'system';
-let latest=null,versionFailed=false;
-const DOWNLOAD_COUNT_CACHE_KEY="fs-app-download-count-v1";
-let appDownloadCount=null;
-let appDownloadCountUpdatedAt=0;
-try{
- const saved=JSON.parse(localStorage.getItem(DOWNLOAD_COUNT_CACHE_KEY)||"null");
- if(saved&&Number.isSafeInteger(saved.count)&&saved.count>=0&&Number.isFinite(saved.updatedAt)){
-  appDownloadCount=saved.count;
-  appDownloadCountUpdatedAt=saved.updatedAt;
- }
-}catch{}
-function renderDownloadCount(){
- const t=translations[language];
- byId('app-download-label').textContent=t.downloadCountLabel;
- byId('app-download-count').textContent=appDownloadCount===null?t.downloadCountLoading:new Intl.NumberFormat(language==='ar'?'ar':'en').format(appDownloadCount);
-}
-async function refreshDownloadCount(force=false){
- if(!force&&appDownloadCount!==null&&Date.now()-appDownloadCountUpdatedAt<30*60*1000)return;
- let total=0,page=1;
- try{
-  while(page<=20){
-   const response=await fetch('https://api.github.com/repos/theattackers03-ops/FunkShelf/releases?per_page=100&page='+page,{
-    headers:{Accept:'application/vnd.github+json'},
-    cache:'no-store'
-   });
-   if(!response.ok)throw Error('GitHub release count unavailable (HTTP '+response.status+')');
-   const releases=await response.json();
-   if(!Array.isArray(releases))throw Error('Invalid release count response');
-   for(const release of releases){
-    for(const asset of (Array.isArray(release.assets)?release.assets:[])){
-     if(asset.name==='FunkShelf.apk')total+=Math.max(0,Number(asset.download_count)||0);
-    }
-   }
-   if(releases.length<100)break;
-   page++;
-  }
-  appDownloadCount=total;
-  appDownloadCountUpdatedAt=Date.now();
-  try{localStorage.setItem(DOWNLOAD_COUNT_CACHE_KEY,JSON.stringify({count:total,updatedAt:appDownloadCountUpdatedAt}));}catch{}
-  renderDownloadCount();
- }catch(error){
-  console.warn('FunkShelf APK download count could not be refreshed',error);
-  renderDownloadCount();
- }
-}
-function applyTheme(){
- const systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
- const dark=themeMode==='system'?systemDark:themeMode==='dark';
- document.documentElement.dataset.theme=dark?'dark':'light';
- document.documentElement.style.colorScheme=dark?'dark':'light';
- const t=translations[language];
- byId('theme-toggle').textContent=themeMode==='system'?t.themeAuto:themeMode==='light'?t.themeLight:t.themeDark;
- const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#050914':'#edf4ff';
-}
+const $=id=>document.getElementById(id);
+const text={
+ ar:{lang:'EN',site:'LIVE CATALOG',eyebrow:'THE TRACKERS ECOSYSTEM',tag:'كل مشاريعنا،<br><span>في مكان واحد.</span>',intro:'الموقع الرسمي لتحميل تطبيقات وألعاب The Trackers. أحدث الإصدارات وروابط التحميل تجدها هنا تلقائياً.',apps:'التطبيقات والألعاب',sub:'إصدارات رسمية من مشاريعنا',sync:'تحديثات تلقائية من GitHub',funkDesc:'مكتبة مودات Friday Night Funkin ومجتمع اللاعبين، مع تحديثات مستمرة.',funkDownload:'⬇ تحميل FunkShelf APK',details:'تفاصيل الإصدار',funkNote:'يمكن تثبيت التحديث فوق النسخة السابقة دون حذف التطبيق.',funkApp:'تطبيق أندرويد',urbanDesc:'لعبة باركور ثلاثية الأبعاد بعالم مفتوح، استكشاف حر، وحركة واقعية. يجري تطويرها.',coming:'نسخة تجريبية قيد التطوير',urbanSoon:'Android · قريباً',urbanDownload:'متابعة التطوير',repo:'المستودع',urbanNote:'سيظهر زر تحميل APK هنا تلقائياً عند نشر نسخة أندرويد رسمية.',footer:'الموقع الرسمي للتحميلات',footnote:'تُحدّث معلومات الإصدارات تلقائياً عند نشر إصدار جديد.',version:'الإصدار: ',stable:'رسمي Stable',beta:'تجريبي Beta',available:'متاح للتحميل',inDev:'قيد التطوير',urbanAvailable:'⬇ تحميل UrbanFlow APK',urbanRelease:'الإصدار',updated:'آخر إصدار: '},
+ en:{lang:'عربي',site:'LIVE CATALOG',eyebrow:'THE TRACKERS ECOSYSTEM',tag:'All our projects,<br><span>in one place.</span>',intro:'The official home for The Trackers apps and games. Latest versions and download links update here automatically.',apps:'Apps & Games',sub:'Official releases from our projects',sync:'Automatic updates from GitHub',funkDesc:'A Friday Night Funkin mod library and player community, with regular updates.',funkDownload:'⬇ Download FunkShelf APK',details:'Release details',funkNote:'Install over your previous version without uninstalling the app.',funkApp:'ANDROID APP',urbanDesc:'A 3D open-world parkour game with free exploration and realistic movement. Currently in development.',coming:'Prototype in development',urbanSoon:'Android · Coming soon',urbanDownload:'Follow development',repo:'Repository',urbanNote:'An Android APK download button will appear here automatically when an official build is released.',footer:'Official downloads portal',footnote:'Release information updates automatically when a new version is published.',version:'Version: ',stable:'Stable',beta:'Beta',available:'Available to download',inDev:'In development',urbanAvailable:'⬇ Download UrbanFlow APK',urbanRelease:'Release',updated:'Latest: '}}
+let lang=localStorage.getItem('trackers-language')==='en'?'en':'ar';
+let funk=null,urban=null;
 function render(){
- const t=translations[language];
- document.documentElement.lang=language;
- document.documentElement.dir=language==='ar'?'rtl':'ltr';
- document.title=t.title;
- const description=document.querySelector('meta[name="description"]');if(description)description.content=t.metaDescription;
- byId('page-preferences').setAttribute('aria-label',t.preferences);
- byId('brand-mark').setAttribute('aria-label',t.brandLabel);
- byId('changelog-title').textContent=t.changelogTitle;
- byId('language-toggle').setAttribute('aria-label',t.language);
- byId('theme-toggle').setAttribute('aria-label',t.themeAuto+' / '+t.themeLight+' / '+t.themeDark);
- byId('language-toggle').textContent=t.language;
- byId('tagline').textContent=requestedProfile?t.profileStart+'@'+safeProfile+t.profileEnd:t.tagline;
- byId('release').textContent=t.release;
- byId('release-notes').textContent=latest?t.notesVersion.replace('{version}',latest.versionName):t.notes;
- byId('feature-mods').textContent=t.mods;byId('feature-community').textContent=t.community;byId('feature-updates').textContent=t.updates;
- byId('footer-note').textContent=requestedProfile?t.profileFooter:t.footer;
- renderDownloadCount();
- const versionText=latest?t.version.replace('{version}',latest.versionName):versionFailed?t.unavailable:t.checking;
- byId('version').textContent=versionText;
- byId('download').href=latest?(latest.releaseUrl||latest.apkUrl||'https://github.com/theattackers03-ops/FunkShelf/releases/download/v1.1.845/FunkShelf.apk'):'https://github.com/theattackers03-ops/FunkShelf/releases/download/v1.1.845/FunkShelf.apk';
- byId('download').textContent=requestedProfile?t.profileDownload:latest?t.downloadVersion.replace('{version}',latest.versionName):t.download;
- byId('download').setAttribute('aria-label',t.download);
- byId('release-notes').dir=language==='ar'?'rtl':'ltr';
- byId('changelog').style.textAlign=language==='ar'?'right':'left';
- const channel=latest?.channel==='stable'?t.channelStable:t.channelBeta;
- byId('release-channel').textContent=latest?t.channel.replace('{channel}',channel).replace('{code}',latest.versionCode):'';
- byId('status').textContent=latest?t.status:versionFailed?t.error:'';
- applyTheme();
+ const t=text[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('language-toggle').textContent=t.lang;$('site-status').textContent=t.site;$('eyebrow').textContent=t.eyebrow;$('tagline').innerHTML=t.tag;$('intro').textContent=t.intro;$('apps-title').textContent=t.apps;$('apps-subtitle').textContent=t.sub;$('sync-label').textContent=t.sync;
+ $('funk-desc').textContent=t.funkDesc;$('funk-download').textContent=t.funkDownload;$('funk-note').textContent=t.funkNote;$('funk-status').textContent=t.funkApp;$('funk-release').textContent=t.details;
+ $('urban-desc').textContent=t.urbanDesc;$('urban-version').textContent=t.coming;$('urban-channel').textContent=t.urbanSoon;$('urban-download').textContent=t.urbanDownload;$('urban-release').textContent=t.repo;$('urban-note').textContent=t.urbanNote;$('urban-status').textContent=t.inDev;
+ $('footer-label').textContent=t.footer;$('footer-note').textContent=t.footnote;
+ if(funk){$('funk-version').textContent=t.version+(funk.versionName||'—');$('funk-channel').textContent=funk.channel==='stable'?t.stable:t.beta;$('funk-download').href=funk.apkUrl||funk.releaseUrl||'./FunkShelf.apk';$('funk-release').href=funk.releaseUrl||'https://github.com/theattackers03-ops/FunkShelf/releases/latest';}
+ if(urban){$('urban-version').textContent=t.version+(urban.versionName||t.coming);if(urban.status==='available'&&urban.downloadUrl){$('urban-status').textContent=t.available;$('urban-status').className='pill live';$('urban-channel').textContent=urban.channel||'Android APK';$('urban-download').textContent=t.urbanAvailable;$('urban-download').href=urban.downloadUrl;$('urban-download').removeAttribute('target');$('urban-note').textContent=urban.notes||t.urbanNote;$('urban-release').textContent=t.urbanRelease;$('urban-release').href=urban.releaseUrl||urban.repositoryUrl||'https://github.com/theattackers03-ops/UrbanFlow';}else{$('urban-status').textContent=t.inDev;$('urban-status').className='pill soon';$('urban-download').textContent=t.urbanDownload;$('urban-download').href=urban.repositoryUrl||'https://github.com/theattackers03-ops/UrbanFlow';$('urban-download').target='_blank';$('urban-release').href=urban.releaseUrl||urban.repositoryUrl||'https://github.com/theattackers03-ops/UrbanFlow';}}
 }
-byId('language-toggle').addEventListener('click',()=>{language=language==='ar'?'en':'ar';localStorage.setItem('fs-language',language);render();});
-byId('theme-toggle').addEventListener('click',()=>{themeMode=themeMode==='system'?'light':themeMode==='light'?'dark':'system';localStorage.setItem('fs-theme',themeMode);render();});
-if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeMode==='system')render();});
+$('language-toggle').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('trackers-language',lang);render()});
 render();
-void refreshDownloadCount();
-fetch('./latest.json?cache='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('no version');return r.json();}).then(d=>{latest=d;render();}).catch(()=>{versionFailed=true;render();});
-</script></body></html>
+Promise.all([fetch('./latest.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('./urbanflow.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([f,u])=>{funk=f;urban=u;render();});
+</script>
+</body>
+</html>
