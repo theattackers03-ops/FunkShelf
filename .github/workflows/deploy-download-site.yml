@@ -9,6 +9,10 @@ on:
       - "FunkShelf-48-launcher-icons.zip"
       - "scripts/publish-notification-icons.py"
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Sync ROOFTYX release to The Trackers portal"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -19,6 +23,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout latest The Trackers portal
