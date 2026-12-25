@@ -31,6 +31,55 @@ jobs:
           unzip -o FunkShelf-48-launcher-icons.zip -d .
           python3 scripts/publish-notification-icons.py
 
+      - name: Restore the latest official FunkShelf APK into the Pages output
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+          from pathlib import Path
+
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "The-Trackers-download-portal",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+          token = os.environ.get("GH_TOKEN", "")
+          if token:
+              headers["Authorization"] = "Bearer " + token
+          request = urllib.request.Request(
+              "https://api.github.com/repos/theattackers03-ops/FunkShelf/releases/latest",
+              headers=headers,
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              release = json.load(response)
+
+          metadata = json.loads(Path("docs/latest.json").read_text(encoding="utf-8"))
+          if metadata.get("versionName") != str(release.get("tag_name", "")).removeprefix("v"):
+              raise SystemExit("Latest FunkShelf APK release does not match docs/latest.json; refusing to publish a mismatched update.")
+
+          asset = next(
+              (item for item in release.get("assets", []) if item.get("name") == "FunkShelf.apk"),
+              None,
+          )
+          if not asset or not asset.get("browser_download_url"):
+              raise SystemExit("The latest stable FunkShelf release has no FunkShelf.apk asset.")
+
+          download_request = urllib.request.Request(
+              asset["browser_download_url"],
+              headers={"User-Agent": "The-Trackers-download-portal"},
+          )
+          with urllib.request.urlopen(download_request, timeout=180) as response:
+              apk = response.read()
+          if len(apk) != int(asset.get("size", -1)) or len(apk) < 1_000_000:
+              raise SystemExit("Downloaded FunkShelf APK failed its size check.")
+
+          Path("docs/FunkShelf.apk").write_bytes(apk)
+          print(f"Restored FunkShelf {metadata['versionName']} APK ({len(apk)} bytes) for this Pages deployment.")
+          PY
+
       - name: Validate The Trackers portal markup and JavaScript
         run: |
           python3 - <<'PY'
