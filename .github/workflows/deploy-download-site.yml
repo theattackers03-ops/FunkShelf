@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: funkshelf-download-site
+  group: the-trackers-download-site
   cancel-in-progress: false
 
 jobs:
@@ -127,4 +127,4 @@ jobs:
             echo "::error::Missing Cloudflare Pages deployment credentials."
             exit 1
           fi
-          npx --yes wrangler@4 pages deploy docs --project-name=funkshelf-download --branch=main
+          npx --yes wrangler@4 pages deploy docs --project-name=the-trackers --branch=main
