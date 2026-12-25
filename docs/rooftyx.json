@@ -1,0 +1,13 @@
+{
+  "app": "ROOFTYX",
+  "displayName": "ROOFTYX: City Parkour",
+  "channel": "Android APK · Test",
+  "status": "available",
+  "versionName": "rooftopx-v1.0.7",
+  "versionCode": 497610045,
+  "downloadUrl": "https://github.com/theattackers03-ops/UrbanFlow/releases/download/rooftopx-v1.0.7/app-debug.apk",
+  "releaseUrl": "https://github.com/theattackers03-ops/UrbanFlow/releases/tag/rooftopx-v1.0.7",
+  "repositoryUrl": "https://github.com/theattackers03-ops/UrbanFlow",
+  "notes": "Official ROOFTYX Android test APK. Download directly from The Trackers portal.",
+  "updatedAt": "2026-12-25T18:34:22Z"
+}
