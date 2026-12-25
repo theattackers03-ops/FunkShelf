@@ -79,21 +79,17 @@ jobs:
               "versionName": "First test build",
               "versionCode": 0,
               "downloadUrl": None,
-              "releaseUrl": "https://github.com/theattackers03-ops/UrbanFlow/releases",
-              "repositoryUrl": "https://github.com/theattackers03-ops/UrbanFlow",
               "notes": "The first Android test APK is being prepared.",
               "updatedAt": None,
           }
 
           if release:
               tag = str(release.get("tag_name") or release.get("name") or "ROOFTYX test build")
-              release_url = release.get("html_url") or data["releaseUrl"]
               assets = release.get("assets") if isinstance(release.get("assets"), list) else []
               apk = next((asset for asset in assets if str(asset.get("name", "")).lower().endswith(".apk")), None)
               data.update({
                   "versionName": tag,
                   "versionCode": int(release.get("id") or 0),
-                  "releaseUrl": release_url,
                   "updatedAt": release.get("published_at") or release.get("created_at"),
                   "notes": "Official ROOFTYX Android test APK. Download directly from The Trackers portal." if apk else "A release exists, but an Android APK asset has not been attached yet.",
               })
