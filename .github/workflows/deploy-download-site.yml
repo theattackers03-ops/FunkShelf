@@ -109,7 +109,7 @@ jobs:
               "language-toggle", "tagline", "apps-grid", "funk-version",
               "funk-download", "funk-release", "urban-version",
               "urban-download", "urban-release", "urban-status",
-              "footer-note", "site-status", "apps-title", "intro"
+              "footer-note", "site-status", "apps-title", "intro", "art-credits"
           }
           missing = sorted(required - set(parser.ids))
           duplicates = sorted({value for value in parser.ids if parser.ids.count(value) > 1})
@@ -119,7 +119,12 @@ jobs:
           if not match:
               raise SystemExit("The Trackers portal script block is missing")
           Path("/tmp/funkshelf-download-page.js").write_text(match.group(1), encoding="utf-8")
-          print("The Trackers portal markup validated.")
+          for asset in ["docs/funkshelf-icon.svg", "docs/rooftyx-icon.svg", "docs/rooftyx-cover.svg"]:
+              if not Path(asset).is_file():
+                  raise SystemExit(f"Required portal artwork is missing: {asset}")
+          if "images.unsplash.com" in source:
+              raise SystemExit("External stock artwork must not be used on the portal.")
+          print("The Trackers portal markup and original artwork validated.")
           PY
           node --check /tmp/funkshelf-download-page.js
 
