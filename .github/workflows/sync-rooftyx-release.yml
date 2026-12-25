@@ -59,12 +59,17 @@ jobs:
           # The /releases/latest endpoint
           # excludes prereleases, so choose the newest tagged ROOFTYX release
           # that actually contains an APK.
-          release = next((
+          candidates = [
               item for item in releases
               if str(item.get("tag_name", "")).startswith("rooftopx-v")
               and any(str(asset.get("name", "")).lower().endswith(".apk")
                       for asset in item.get("assets", []))
-          ), None)
+          ]
+          release = max(
+              candidates,
+              key=lambda item: str(item.get("published_at") or item.get("created_at") or ""),
+              default=None,
+          )
 
           data = {
               "app": "ROOFTYX",
