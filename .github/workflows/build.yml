@@ -37,11 +37,11 @@ jobs:
           parser = PageAudit()
           parser.feed(source)
           required = {
-              "language-toggle", "theme-toggle", "tagline", "version",
-              "download", "release", "status", "release-notes",
-              "release-channel", "feature-mods", "feature-community",
-              "feature-updates", "footer-note"
-          }
+              "language-toggle", "tagline", "apps-grid", "funk-version",
+              "funk-download", "funk-release", "urban-version", "urban-download",
+              "urban-release", "urban-status", "footer-note", "site-status",
+              "apps-title", "intro", "art-credits"
+          }}
           missing = sorted(required - set(parser.ids))
           duplicates = sorted({value for value in parser.ids if parser.ids.count(value) > 1})
           if missing or duplicates:
@@ -50,7 +50,12 @@ jobs:
           if not match:
               raise SystemExit("Download page script block is missing")
           Path("/tmp/funkshelf-download-page.js").write_text(match.group(1), encoding="utf-8")
-          print("Download page controls and required IDs validated.")
+          for asset in ["docs/funkshelf-icon.svg", "docs/rooftyx-icon.svg", "docs/rooftyx-cover.svg"]:
+              if not Path(asset).is_file():
+                  raise SystemExit(f"Required portal artwork is missing: {asset}")
+          if "images.unsplash.com" in source:
+              raise SystemExit("External stock artwork must not be used on the portal.")
+          print("The Trackers portal markup, artwork and required IDs validated.")
           PY
           node --check /tmp/funkshelf-download-page.js
       - name: Audit Arabic and English separation
@@ -75,7 +80,7 @@ jobs:
               'ar:{', 'en:{',
               "document.documentElement.lang=language",
               "document.documentElement.dir=language==='ar'?'rtl':'ltr'",
-              "localStorage.setItem('fs-language',language)"
+              "localStorage.setItem('trackers-language',lang)"
           ]
           missing = [item for item in required_site if item not in site]
           if missing:
