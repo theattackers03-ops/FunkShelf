@@ -55,7 +55,7 @@ jobs:
               if error.code != 404:
                   raise
 
-          # Always choose the newest successful ROOFTYX APK release; these builds are prereleases.
+          # Always choose the newest successful ROOFTYX APK release by its published timestamp.
           # The /releases/latest endpoint
           # excludes prereleases, so choose the newest tagged ROOFTYX release
           # that actually contains an APK.
