@@ -1,4 +1,4 @@
-name: Publish FunkShelf Stable release
+name: Publish FunkShelf Stable release to The Trackers portal
 
 on:
   workflow_run:
@@ -121,7 +121,7 @@ jobs:
           echo "::error::Could not publish stable release metadata after 5 attempts."
           exit 1
 
-      - name: Deploy latest APK and metadata to Cloudflare Pages
+      - name: Deploy latest FunkShelf APK and portal metadata to The Trackers
         if: steps.version.outputs.publish == 'true' && steps.metadata.outputs.publish == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
