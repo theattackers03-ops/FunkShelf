@@ -102,7 +102,7 @@ jobs:
           rendered = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
           old = path.read_text(encoding="utf-8") if path.exists() else ""
           if old == rendered:
-              print("UrbanFlow catalog is already current; no commit needed.")
+              print("ROOFTYX catalog is already current; no commit needed.")
           else:
               path.write_text(rendered, encoding="utf-8")
               print("Updated The Trackers catalog:", data["status"], data["versionName"])
@@ -112,7 +112,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/urbanflow.json
+          git add docs/rooftyx.json
           if git diff --cached --quiet; then
             echo "No catalog changes to publish."
             exit 0
