@@ -72,7 +72,6 @@ jobs:
         env:
           VERSION_CODE: ${{ github.event.workflow_run.run_number }}
           VERSION_NAME: 1.1.${{ github.event.workflow_run.run_number }}
-          TAG_NAME: v1.1.${{ github.event.workflow_run.run_number }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -101,8 +100,7 @@ jobs:
               "channel": "stable",
               "versionName": os.environ["VERSION_NAME"],
               "versionCode": version,
-              "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk",
-              "releaseUrl": f"https://github.com/theattackers03-ops/FunkShelf/releases/download/{os.environ['TAG_NAME']}/FunkShelf.apk"
+              "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk"
           }
           Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
           PY
