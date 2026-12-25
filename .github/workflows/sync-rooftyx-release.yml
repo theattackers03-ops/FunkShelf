@@ -1,0 +1,121 @@
+name: Sync ROOFTYX release to The Trackers portal
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-rooftyx-release.yml"
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rooftyx-portal-catalog
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portal metadata
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Read the latest ROOFTYX APK release and update the catalog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+          from pathlib import Path
+          from urllib.error import HTTPError
+
+          url = "https://api.github.com/repos/theattackers03-ops/UrbanFlow/releases?per_page=30"
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "The-Trackers-release-sync",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+          token = os.environ.get("GH_TOKEN", "")
+          if token:
+              headers["Authorization"] = "Bearer " + token
+
+          releases = []
+          try:
+              request = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  releases = json.load(response)
+          except HTTPError as error:
+              if error.code != 404:
+                  raise
+
+          # ROOFTYX builds are prereleases. The /releases/latest endpoint
+          # excludes prereleases, so choose the newest tagged ROOFTYX release
+          # that actually contains an APK.
+          release = next((
+              item for item in releases
+              if str(item.get("tag_name", "")).startswith("rooftopx-v")
+              and any(str(asset.get("name", "")).lower().endswith(".apk")
+                      for asset in item.get("assets", []))
+          ), None)
+
+          data = {
+              "app": "ROOFTYX",
+              "displayName": "ROOFTYX: City Parkour",
+              "channel": "android-test",
+              "status": "in_development",
+              "versionName": "First test build",
+              "versionCode": 0,
+              "downloadUrl": None,
+              "releaseUrl": "https://github.com/theattackers03-ops/UrbanFlow/releases",
+              "repositoryUrl": "https://github.com/theattackers03-ops/UrbanFlow",
+              "notes": "The first Android test APK is being prepared.",
+              "updatedAt": None,
+          }
+
+          if release:
+              tag = str(release.get("tag_name") or release.get("name") or "ROOFTYX test build")
+              release_url = release.get("html_url") or data["releaseUrl"]
+              assets = release.get("assets") if isinstance(release.get("assets"), list) else []
+              apk = next((asset for asset in assets if str(asset.get("name", "")).lower().endswith(".apk")), None)
+              data.update({
+                  "versionName": tag,
+                  "versionCode": int(release.get("id") or 0),
+                  "releaseUrl": release_url,
+                  "updatedAt": release.get("published_at") or release.get("created_at"),
+                  "notes": "Official ROOFTYX Android test APK. Download directly from The Trackers portal." if apk else "A release exists, but an Android APK asset has not been attached yet.",
+              })
+              if apk:
+                  data.update({
+                      "status": "available",
+                      "downloadUrl": apk.get("browser_download_url"),
+                      "channel": "Android APK · Test",
+                  })
+
+          path = Path("docs/rooftyx.json")
+          rendered = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+          old = path.read_text(encoding="utf-8") if path.exists() else ""
+          if old == rendered:
+              print("UrbanFlow catalog is already current; no commit needed.")
+          else:
+              path.write_text(rendered, encoding="utf-8")
+              print("Updated The Trackers catalog:", data["status"], data["versionName"])
+          PY
+
+      - name: Commit catalog changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/urbanflow.json
+          if git diff --cached --quiet; then
+            echo "No catalog changes to publish."
+            exit 0
+          fi
+          git commit -m "Sync ROOFTYX release metadata for The Trackers"
+          git push origin HEAD:main
