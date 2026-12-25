@@ -1,4 +1,4 @@
-name: Deploy FunkShelf download website
+name: Deploy The Trackers download portal
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout latest website
+      - name: Checkout latest The Trackers portal
         uses: actions/checkout@v4
         with:
           ref: main
@@ -31,7 +31,7 @@ jobs:
           unzip -o FunkShelf-48-launcher-icons.zip -d .
           python3 scripts/publish-notification-icons.py
 
-      - name: Validate download page markup and JavaScript
+      - name: Validate The Trackers portal markup and JavaScript
         run: |
           python3 - <<'PY'
           from html.parser import HTMLParser
@@ -52,22 +52,20 @@ jobs:
           parser = PageAudit()
           parser.feed(source)
           required = {
-              "language-toggle", "theme-toggle", "tagline", "version",
-              "download", "release", "status", "release-notes",
-              "release-channel", "feature-mods", "feature-community",
-              "feature-updates", "footer-note", "brand-mark",
-              "page-preferences", "changelog-title", "app-download-count",
-              "app-download-label"
+              "language-toggle", "tagline", "apps-grid", "funk-version",
+              "funk-download", "funk-release", "urban-version",
+              "urban-download", "urban-release", "urban-status",
+              "footer-note", "site-status", "apps-title", "intro"
           }
           missing = sorted(required - set(parser.ids))
           duplicates = sorted({value for value in parser.ids if parser.ids.count(value) > 1})
           if missing or duplicates:
-              raise SystemExit(f"Download page markup check failed. Missing={missing}; duplicates={duplicates}")
+              raise SystemExit(f"The Trackers portal markup check failed. Missing={missing}; duplicates={duplicates}")
           match = re.search(r"<script>(.*?)</script>", source, re.S)
           if not match:
-              raise SystemExit("Download page script block is missing")
+              raise SystemExit("The Trackers portal script block is missing")
           Path("/tmp/funkshelf-download-page.js").write_text(match.group(1), encoding="utf-8")
-          print("Download page markup validated.")
+          print("The Trackers portal markup validated.")
           PY
           node --check /tmp/funkshelf-download-page.js
 
