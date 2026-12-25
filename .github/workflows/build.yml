@@ -78,8 +78,8 @@ jobs:
               raise SystemExit(f"App language switch/direction checks failed: {missing}")
           required_site = [
               'ar:{', 'en:{',
-              "document.documentElement.lang=language",
-              "document.documentElement.dir=language==='ar'?'rtl':'ltr'",
+              "document.documentElement.lang=lang;",
+              "document.documentElement.dir=lang==='ar'?'rtl':'ltr'",
               "localStorage.setItem('trackers-language',lang)"
           ]
           missing = [item for item in required_site if item not in site]
