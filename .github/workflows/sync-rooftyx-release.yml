@@ -7,6 +7,8 @@ on:
       - ".github/workflows/sync-rooftyx-release.yml"
   schedule:
     - cron: "*/5 * * * *"
+  repository_dispatch:
+    types: [rooftyx-release-published]
   workflow_dispatch:
 
 permissions:
