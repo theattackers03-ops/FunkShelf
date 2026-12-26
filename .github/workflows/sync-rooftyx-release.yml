@@ -89,7 +89,7 @@ jobs:
               tag = str(release.get("tag_name") or release.get("name") or "ROOFTYX test build")
               assets = release.get("assets") if isinstance(release.get("assets"), list) else []
               apk = next((asset for asset in assets if str(asset.get("name", "")).lower().endswith(".apk")), None)
-              version_match = __import__("re").search(r"\\.(\\d+)$", tag)
+              version_match = __import__("re").search(r"\.(\d+)$", tag)
               if not version_match:
                   raise SystemExit("ROOFTYX release tag has no numeric Android versionCode: " + tag)
               android_version = tag.removeprefix("rooftopx-v")
