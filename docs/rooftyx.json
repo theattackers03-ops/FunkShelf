@@ -1,14 +1,14 @@
 {
   "app": "ROOFTYX",
-  "displayName": "ROOFTYX: Open World Action Adventure",
+  "displayName": "ROOFTYX: City Parkour",
   "channel": "Android APK",
   "status": "available",
-  "versionName": "1.0.84",
-  "versionCode": 84,
-  "downloadUrl": "./ROOFTYX.apk?v=1.0.84",
+  "versionName": "1.0.93",
+  "versionCode": 93,
+  "downloadUrl": "./ROOFTYX.apk?v=1.0.93",
   "notes": "Official ROOFTYX Android APK. Download directly from The Trackers portal.",
-  "updatedAt": "2026-12-26T21:07:57Z",
-  "releaseTag": "rooftopx-v1.0.84",
-  "sourceUrl": "https://github.com/theattackers03-ops/UrbanFlow/releases/download/rooftopx-v1.0.84/ROOFTYX.apk",
-  "apkSize": 6416049
+  "updatedAt": "2026-12-26T22:04:35Z",
+  "releaseTag": "rooftopx-v1.0.93",
+  "sourceUrl": "https://github.com/theattackers03-ops/UrbanFlow/releases/download/rooftopx-v1.0.93/ROOFTYX.apk",
+  "apkSize": 6424534
 }
