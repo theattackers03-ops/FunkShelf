@@ -111,7 +111,12 @@ function render(){
  if(urban){$('urban-version').textContent=t.version+(urban.versionName||t.coming);if(urban.status==='available'&&urban.downloadUrl){$('urban-status').textContent=t.available;$('urban-status').className='status live';$('urban-channel').textContent=urban.channel||'Android APK';$('urban-download').textContent=t.urbanAPK;$('urban-download').href=urban.downloadUrl;$('urban-download').removeAttribute('target');$('urban-note').textContent=urban.notes||t.urbanNote;$('urban-release').textContent=t.release;$('urban-release').href='#urban-version';}else{$('urban-status').textContent=t.urbanStatus;$('urban-status').className='status soon';$('urban-download').textContent=t.urbanDownload;$('urban-download').href='#urban-version';$('urban-download').removeAttribute('target');$('urban-release').href='#urban-version';}}
 }
 
-const downloadCountLabels={ar:{loading:'التنزيلات: جارٍ التحميل…',unavailable:'التنزيلات: غير متاحة',label:'التنزيلات: '},en:{loading:'Downloads: loading…',unavailable:'Downloads: unavailable',label:'Downloads: '}};
+const downloadCountLabels={ar:{loading:'تنزيلات APK: جارٍ التحميل…',unavailable:'تنزيلات APK: غير متاحة',label:'تنزيلات APK: '},en:{loading:'APK downloads: loading…',unavailable:'APK downloads: unavailable',label:'APK downloads: '}};
+let projectDownloadTotals={funk:undefined,urban:undefined};
+function renderDownloadCounts(){
+ const ids=[['funk-download-count','funk'],['urban-download-count','urban']];
+ for(const [id,key] of ids){const value=projectDownloadTotals[key];$(id).textContent=value===undefined?downloadCountLabels[lang].loading:value===null?downloadCountLabels[lang].unavailable:downloadCountLabels[lang].label+new Intl.NumberFormat(lang==='ar'?'ar':'en').format(value)}
+}
 async function fetchProjectDownloads(repo){
  let page=1,total=0;
  try{
@@ -130,13 +135,11 @@ async function fetchProjectDownloads(repo){
  }catch(error){console.warn('Could not load APK download totals for',repo,error);return null}
 }
 async function updateDownloadCounts(){
- const ids=[['funk-download-count','theattackers03-ops/FunkShelf'],['urban-download-count','theattackers03-ops/UrbanFlow']];
- for(const [id] of ids)$(id).textContent=downloadCountLabels[lang].loading;
- const results=await Promise.all(ids.map(([,repo])=>fetchProjectDownloads(repo)));
- ids.forEach(([id],i)=>{const value=results[i];$(id).textContent=value===null?downloadCountLabels[lang].unavailable:downloadCountLabels[lang].label+new Intl.NumberFormat(lang==='ar'?'ar':'en').format(value)});
+ const results=await Promise.all([fetchProjectDownloads('theattackers03-ops/FunkShelf'),fetchProjectDownloads('theattackers03-ops/UrbanFlow')]);
+ projectDownloadTotals={funk:results[0],urban:results[1]};renderDownloadCounts();
 }
 
-$('language-toggle').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('trackers-language',lang);render()});
+$('language-toggle').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('trackers-language',lang);render();renderDownloadCounts()});
 render();
 updateDownloadCounts();
 Promise.all([fetch('./latest.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('./rooftyx.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([f,u])=>{funk=f;urban=u;render()});
