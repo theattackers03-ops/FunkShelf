@@ -75,8 +75,8 @@ jobs:
 
           data = {
               "app": "ROOFTYX",
-              "displayName": "ROOFTYX: City Parkour",
-              "channel": "android-test",
+              "displayName": "ROOFTYX — Realistic Open World Action Adventure",
+              "channel": "Android APK",
               "status": "in_development",
               "versionName": "First test build",
               "versionCode": 0,
