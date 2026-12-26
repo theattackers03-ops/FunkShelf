@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  actions: read
+  actions: write
   contents: write
   id-token: write
 
@@ -100,7 +100,7 @@ jobs:
               "channel": "stable",
               "versionName": os.environ["VERSION_NAME"],
               "versionCode": version,
-              "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk"
+              "apkUrl": "https://the-trackers-bef.pages.dev/FunkShelf.apk"
           }
           Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
           PY
@@ -119,17 +119,42 @@ jobs:
           echo "::error::Could not publish stable release metadata after 5 attempts."
           exit 1
 
-      - name: Deploy latest FunkShelf APK and portal metadata to The Trackers
+      - name: Trigger and verify The Trackers portal deployment
         if: steps.version.outputs.publish == 'true' && steps.metadata.outputs.publish == 'true'
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID GitHub Actions secret."
+          set -euo pipefail
+          started_epoch=$(date -u +%s)
+          gh workflow run deploy-download-site.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+          run_id=""
+          for attempt in $(seq 1 30); do
+            run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-download-site.yml/runs?branch=main&event=workflow_dispatch&per_page=10" --jq ".workflow_runs | map(select((.created_at | fromdateiso8601) >= $started_epoch)) | sort_by(.created_at) | last | .id // empty")
+            if [ -n "$run_id" ]; then break; fi
+            sleep 2
+          done
+          if [ -z "$run_id" ]; then
+            echo "::error::The Trackers deployment workflow was not created after dispatch."
             exit 1
           fi
-          npx --yes wrangler@4 pages deploy docs --project-name=funkshelf-download --branch=main
+
+          for attempt in $(seq 1 120); do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq '.status')
+            conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq '.conclusion // ""')
+            if [ "$status" = "completed" ] && [ "$conclusion" = "success" ]; then
+              echo "The Trackers portal deployment $run_id completed successfully."
+              exit 0
+            fi
+            if [ "$status" = "completed" ]; then
+              echo "::error::The Trackers portal deployment $run_id finished with conclusion: $conclusion"
+              exit 1
+            fi
+            sleep 5
+          done
+
+          echo "::error::Timed out waiting for The Trackers portal deployment $run_id."
+          exit 1
 
       - name: Send app update notification
         if: steps.version.outputs.publish == 'true' && steps.metadata.outputs.publish == 'true'
