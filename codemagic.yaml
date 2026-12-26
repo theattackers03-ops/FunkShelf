@@ -235,8 +235,8 @@ workflows:
               "channel": "stable",
               "versionName": os.environ["VERSION_NAME"],
               "versionCode": int(os.environ["VERSION_CODE"]),
-              "apkUrl": "https://funkshelf-download.pages.dev/FunkShelf.apk",
-              "releaseUrl": "https://funkshelf-download.pages.dev/"
+              "apkUrl": "https://the-trackers-bef.pages.dev/FunkShelf.apk",
+              "releaseUrl": "https://the-trackers-bef.pages.dev/"
           }
           Path("docs/latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
           print("Prepared website update metadata for " + data["versionName"])
