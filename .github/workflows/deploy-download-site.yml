@@ -162,6 +162,22 @@ jobs:
                   raise SystemExit("ROOFTYX APK SHA-256 does not match the release asset digest.")
 
           Path("docs/ROOFTYX.apk").write_bytes(apk)
+          metadata.update({
+              "versionName": expected_version,
+              "versionCode": int(expected_version.rsplit(".", 1)[1]),
+              "releaseTag": tag,
+              "sourceUrl": download_url,
+              "apkSize": len(apk),
+              "status": "available",
+              "channel": "Android APK",
+              "downloadUrl": "./ROOFTYX.apk?v=" + expected_version,
+              "notes": "Official ROOFTYX Android APK. Download directly from The Trackers portal.",
+              "updatedAt": release.get("published_at") or release.get("created_at"),
+          })
+          Path("docs/rooftyx.json").write_text(
+              json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n",
+              encoding="utf-8",
+          )
           print(
               f"Published ROOFTYX {expected_version} as a same-origin direct APK "
               f"({len(apk)} bytes, sha256={hashlib.sha256(apk).hexdigest()})."
