@@ -1,6 +1,6 @@
 # FunkShelf
 
-FunkShelf is one of the official products in **The Trackers** download portal, alongside the UrbanFlow game project.
+FunkShelf is one of the official products in **The Trackers** download portal, alongside the ROOFTYX game project.
 
 FunkShelf is a mobile-first Friday Night Funkin' mod library built with React, Vite, Capacitor and Supabase. The primary product is the Android APK.
 
