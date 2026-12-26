@@ -1,14 +1,14 @@
 {
   "app": "ROOFTYX",
-  "displayName": "ROOFTYX — Realistic Open World Action Adventure",
+  "displayName": "ROOFTYX: City Parkour",
   "channel": "Android APK",
   "status": "available",
-  "versionName": "1.0.93",
-  "versionCode": 93,
-  "downloadUrl": "./ROOFTYX.apk?v=1.0.93",
-  "notes": "Official ROOFTYX Android APK. Realistic open-world action-adventure set in Nova Heights. Download directly from The Trackers portal.",
-  "updatedAt": "2026-12-26T22:04:35Z",
-  "releaseTag": "rooftopx-v1.0.93",
-  "sourceUrl": "https://github.com/theattackers03-ops/UrbanFlow/releases/download/rooftopx-v1.0.93/ROOFTYX.apk",
-  "apkSize": 6424534
+  "versionName": "1.0.97",
+  "versionCode": 97,
+  "downloadUrl": "./ROOFTYX.apk?v=1.0.97",
+  "notes": "Official ROOFTYX Android APK. Download directly from The Trackers portal.",
+  "updatedAt": "2026-12-26T22:17:34Z",
+  "releaseTag": "rooftopx-v1.0.97",
+  "sourceUrl": "https://github.com/theattackers03-ops/UrbanFlow/releases/download/rooftopx-v1.0.97/ROOFTYX.apk",
+  "apkSize": 6425250
 }
