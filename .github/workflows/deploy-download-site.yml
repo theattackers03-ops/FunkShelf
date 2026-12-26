@@ -175,7 +175,7 @@ jobs:
               "updatedAt": release.get("published_at") or release.get("created_at"),
           })
           Path("docs/rooftyx.json").write_text(
-              json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n",
+              json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8",
           )
           print(
