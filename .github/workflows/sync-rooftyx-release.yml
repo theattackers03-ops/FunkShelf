@@ -89,17 +89,24 @@ jobs:
               tag = str(release.get("tag_name") or release.get("name") or "ROOFTYX test build")
               assets = release.get("assets") if isinstance(release.get("assets"), list) else []
               apk = next((asset for asset in assets if str(asset.get("name", "")).lower().endswith(".apk")), None)
+              version_match = __import__("re").search(r"\\.(\\d+)$", tag)
+              if not version_match:
+                  raise SystemExit("ROOFTYX release tag has no numeric Android versionCode: " + tag)
+              android_version = tag.removeprefix("rooftopx-v")
               data.update({
-                  "versionName": tag,
-                  "versionCode": int(release.get("id") or 0),
+                  "versionName": android_version,
+                  "versionCode": int(version_match.group(1)),
+                  "releaseTag": tag,
+                  "sourceUrl": apk.get("browser_download_url") if apk else None,
+                  "apkSize": int(apk.get("size") or 0) if apk else 0,
                   "updatedAt": release.get("published_at") or release.get("created_at"),
-                  "notes": "Official ROOFTYX Android test APK. Download directly from The Trackers portal." if apk else "A release exists, but an Android APK asset has not been attached yet.",
+                  "notes": "Official ROOFTYX Android APK. Download directly from The Trackers portal." if apk else "A release exists, but an Android APK asset has not been attached yet.",
               })
               if apk:
                   data.update({
                       "status": "available",
-                      "downloadUrl": apk.get("browser_download_url"),
-                      "channel": "Android APK · Test",
+                      "downloadUrl": "./ROOFTYX.apk?v=" + android_version,
+                      "channel": "Android APK",
                   })
 
           path = Path("docs/rooftyx.json")
