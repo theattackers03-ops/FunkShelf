@@ -3,12 +3,12 @@
   "displayName": "ROOFTYX — Realistic Open World Action Adventure",
   "channel": "Android APK",
   "status": "available",
-  "versionName": "1.0.100",
-  "versionCode": 100,
-  "downloadUrl": "./ROOFTYX.apk?v=1.0.100",
+  "versionName": "1.0.101",
+  "versionCode": 101,
+  "downloadUrl": "./ROOFTYX.apk?v=1.0.101",
   "notes": "Official ROOFTYX Android APK. Download directly from The Trackers portal.",
-  "updatedAt": "2026-12-30T20:10:47Z",
-  "releaseTag": "rooftopx-v1.0.100",
-  "sourceUrl": "https://github.com/theattackers03-ops/UrbanFlow/releases/download/rooftopx-v1.0.100/ROOFTYX.apk",
-  "apkSize": 6426047
+  "updatedAt": "2026-12-30T21:19:03Z",
+  "releaseTag": "rooftopx-v1.0.101",
+  "sourceUrl": "https://github.com/theattackers03-ops/UrbanFlow/releases/download/rooftopx-v1.0.101/ROOFTYX.apk",
+  "apkSize": 6426052
 }
